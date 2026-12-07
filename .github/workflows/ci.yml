@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install test dependencies
-        run: python -m pip install --upgrade pip pandas biopython pyyaml pytest ruff lxml
+        run: python -m pip install --upgrade pip pandas biopython pyyaml pytest ruff lxml requests
       - name: Lint
         run: ruff check genbargo tests
       - name: Run tests

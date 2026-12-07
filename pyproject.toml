@@ -19,7 +19,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest", "ruff", "lxml"]
+dev = ["pytest", "ruff", "lxml", "requests"]
 curation = ["requests", "lxml", "openpyxl"]
 
 [project.urls]
