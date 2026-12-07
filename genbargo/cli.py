@@ -101,6 +101,7 @@ def cmd_filter(args):
         no_dashboard=args.no_dashboard,
     )
     ns.as_of = args.as_of
+    ns.citation_claims = args.citation_claims
     for tsv in ns.tsvs:
         if not os.path.exists(tsv):
             raise IOError("The file {} does not exist.".format(tsv))
@@ -176,6 +177,7 @@ def build_parser():
     p.add_argument("-d", "--output_directory", default=os.getcwd())
     p.add_argument("--dashboard-dir", default=embargo.DEFAULT_DASHBOARD_DIR)
     p.add_argument("--no-dashboard", action="store_true", default=False)
+    p.add_argument("--citation-claims", help="Chrombase assembly_claims.tsv with exact-build literature leads")
     p.add_argument("--query-publications", action="store_true", default=False)
     p.add_argument("--email", default=None)
     p.add_argument("--api-key", default=None)
@@ -183,7 +185,7 @@ def build_parser():
 
     p = sub.add_parser("pubs", help="Build/refresh the publication cache.")
     p.add_argument("-t", "--tsvs", nargs="+", required=True)
-    p.add_argument("-e", "--email", required=True)
+    p.add_argument("-e", "--email", help="NCBI contact email for uncached assemblies")
     p.add_argument("--api-key", default=None)
     p.add_argument("-o", "--output", default="assembly_specifications/publications_cache.tsv")
     p.set_defaults(func=cmd_pubs)

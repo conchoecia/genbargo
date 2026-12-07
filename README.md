@@ -4,28 +4,13 @@
 [![weekly dashboard](https://github.com/conchoecia/genbargo/actions/workflows/weekly.yml/badge.svg)](https://github.com/conchoecia/genbargo/actions/workflows/weekly.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**genbargo** works out whether a genome assembly is still under embargo.
+**genbargo** checks publication priority for third-party genome-wide analyses of public assemblies. Each versioned accession receives a status, decision basis and supporting evidence. The tool checks project membership, dated policy terms and papers that present the build. Missing evidence goes to review.
 
-Many genome consortia (the Vertebrate Genomes Project and affiliates, the
-Wellcome Sanger Institute, DNA Zoo, …) release assemblies publicly *before*
-publishing on them, under data-use policies that embargo third-party
-genome-wide analyses for a period of time. genbargo reads assembly metadata from
-NCBI/ENA, applies each submitter's policy, links assemblies to the publications
-that release them early, and reports which assemblies are safe to use.
+The filter handles VGP, Sanger 25, Darwin Tree of Life, Aquatic Symbiosis Genomics and DNA Zoo, and flags affiliate terms for review. The VGP policy changed on May 1, 2024 according to when work on the genome started. A public deposit before the cutoff establishes the older cohort. Later deposits sometimes need a start date. [Policy history and input fields](docs/embargo_policies.md)
 
-➡️ **[See the current embargo dashboard](dashboard/README.md)** (updated weekly).
+The offline publication lookup covers 3,942 exact versions with producer journal papers. The animal-wide search added 2,224 versions to the original approvals and established earlier journal dates for 70 builds. Both commands resolve approved builds before contacting Entrez. Each approval includes the DOI, article date and evidence locator. The lookup also covers 304 exact builds from two VGP preprints. The publication builder prefers a journal record when both exist for a build. [Animal index and lookup examples](docs/animal_publications.md) · [Animal journal approvals](assembly_specifications/animal_journal_approvals.tsv) · [Original journal approvals](assembly_specifications/publication_approvals.tsv)
 
-## What it does
-
-1. **Scrape** assembly metadata from NCBI (`genbargo scrape`).
-2. **Annotate** each assembly's embargo status from its submitter's policy
-   (`genbargo filter`). See [`docs/embargo_policies.md`](docs/embargo_policies.md).
-3. **Link publications** — a published VGP assembly is released from its embargo
-   (`genbargo pubs`; manual table + cached NCBI Entrez lookups). Curating which
-   paper published each genome is a manual, per-assembly research task — see
-   [`docs/publication_curation_handoff.md`](docs/publication_curation_handoff.md).
-4. **Report** — write per-status spreadsheets, a text report, and a Markdown
-   dashboard (`genbargo report`).
+The source tables include exact ENA declarations for the 55 bundled Sanger builds, curated producer papers and the VGP Phase I accession supplement. Pass a Chrombase validation table with `--citation-claims assembly_claims.tsv` to display additional producer and reuse candidates. [Publication evidence and refresh commands](docs/publication_curation_handoff.md)
 
 ## Install
 
@@ -64,8 +49,9 @@ genbargo filter -t input/33208_YYYYMMDD.tsv -c -d output
 `genbargo filter` is also available as the backward-compatible script
 `filter_assemblies.py` (same flags: `-t -c -p -d -r -n`).
 
-Key outputs:
-- `dashboard/README.md` — the human-readable dashboard (+ `all.tsv`, `embargoed.tsv`).
+Key outputs
+
+- `dashboard/README.md` — the human-readable dashboard (+ `all.tsv`, `embargoed.tsv` and `review.tsv`).
 - `output/<prefix>_{all,embargoed,notembargoed}_<date>.tsv` — full spreadsheets.
 - `output/<prefix>_report_<date>.txt` — text summary.
 
