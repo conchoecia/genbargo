@@ -50,54 +50,60 @@ def test_vgp_pre2024_unannotated_still_embargoed():
     df = make_df([{"Assembly Release Date": pd.Timestamp("2020-01-01")}])
     out = annotate(df, today="2021-01-01")
     assert out.loc[0, "Embargo"] == "Embargoed"
-    # 2-year embargo from a pre-May-2024 release.
-    assert out.loc[0, "EmbargoLiftDate"] == "2022-01-01"
+    assert out.loc[0, "EmbargoLiftDate"] == ""
 
 
-def test_vgp_pre2024_unannotated_expired():
-    df = make_df([{"Assembly Release Date": pd.Timestamp("2020-01-01")}])
-    out = annotate(df, today="2023-01-01")
-    assert out.loc[0, "Embargo"] == "Not Embargoed"
-    assert out.loc[0, "EmbargoLiftDate"] == "2022-01-01"
+def test_legacy_two_year_target_is_not_an_observed_release():
+    out = annotate(make_df([{}]), today="2025-01-01")
+    assert out.loc[0, "EmbargoBasis"] == "legacy_release_unverified"
+    assert out.loc[0, "Embargo"] == "Embargo Ambiguous"
 
 
-def test_vgp_post2024_unannotated_one_year():
-    df = make_df([{"Assembly Release Date": pd.Timestamp("2024-06-01")}])
-    out = annotate(df, today="2024-09-01")
-    assert out.loc[0, "Embargo"] == "Embargoed"
-    # 1-year embargo for post-May-2024 releases.
-    assert out.loc[0, "EmbargoLiftDate"] == "2025-06-01"
+@pytest.mark.parametrize("start,basis", [
+    ("2024-04-30", "legacy_release_unverified"),
+    ("2024-05-01", "policy_clock"),
+    (None, "start_date_missing"),
+    ("2024-08-01", "invalid_dates"),
+])
+def test_policy_cutover_uses_start_not_deposit(start, basis):
+    out = annotate(make_df([{"Genome Project Start Date": start, "Assembly Release Date": "2024-06-01"}]), "2026-06-01")
+    assert out.loc[0, "EmbargoBasis"] == basis
+    if basis == "policy_clock":
+        assert out.loc[0, "EmbargoLiftDate"] == "2025-06-01"
+        assert out.loc[0, "Embargo"] == "Not Embargoed"
 
 
-def test_vgp_annotation_within_window_runs_from_annotation():
-    df = make_df([{
-        "Assembly Release Date": pd.Timestamp("2020-01-01"),
-        "Annotation Release Date": pd.Timestamp("2020-07-01"),
-    }])
-    out = annotate(df, today="2021-01-01")
-    # Annotation within the 2-year window -> lift is 2 years after annotation.
-    assert out.loc[0, "EmbargoLiftDate"] == "2022-07-01"
+def test_vgp_annotation_anniversary_and_as_of():
+    row = {"Genome Project Start Date": "2024-05-01", "Assembly Release Date": "2024-06-01",
+           "Annotation Release Date": "2025-06-01"}
+    for day, status in [("2026-05-31", "Embargoed"), ("2026-06-01", "Not Embargoed")]:
+        out = annotate(make_df([row]), day)
+        assert out.loc[0, "EmbargoLiftDate"] == "2026-06-01"
+        assert out.loc[0, "Embargo"] == status
+    assert annotate(make_df([row]), "2024-12-01").loc[0, "EmbargoLiftDate"] == "2025-06-01"
 
 
-def test_dtol_never_embargoed():
-    df = make_df([{
-        "Assembly Submitter": "Wellcome Sanger Institute",
-        "Assembly Accession": "GCA_999999999.1",  # not a Sanger-25 assembly
-        "Assembly Release Date": pd.Timestamp("2023-01-01"),
-    }])
-    out = annotate(df, today="2023-06-01")
-    assert out.loc[0, "Embargo"] == "Not Embargoed"
-    assert "Darwin Tree of Life" in out.loc[0, "EmbargoPolicy"]
+def test_sanger_submitter_and_umbrella_require_project_evidence():
+    base = {"Assembly Submitter": "Wellcome Sanger Institute", "Assembly Release Date": "2023-01-01"}
+    df = make_df([base, dict(base, **{"Assembly BioProject Lineage Accession": "PRJEB40665,PRJNA489243"}),
+                  dict(base, **{"Assembly Accession": "GCA_963576595.1"}),
+                  dict(base, **{"Assembly BioProject Lineage Accession": "PRJEB406650"})])
+    out = annotate(df, "2026-12-06")
+    assert list(out.Embargo) == ["Embargo Ambiguous", "Not Embargoed", "Not Embargoed", "Embargo Ambiguous"]
+    assert "ebi.ac.uk" in out.loc[2, "PolicyMembershipEvidence"]
 
 
-def test_dnazoo_open_with_citation():
-    df = make_df([{
-        "Assembly Submitter": "DNA Zoo",
-        "Assembly Release Date": pd.Timestamp("2022-01-01"),
-    }])
-    out = annotate(df, today="2023-01-01")
-    assert out.loc[0, "Embargo"] == "Not Embargoed"
-    assert out.loc[0, "EmbargoLiftPublicationPMID"] == "28336562"
+def test_dna_zoo_citation_and_draft_provenance():
+    base = {"Assembly Submitter": "DNA Zoo", "Assembly Release Date": "2022-01-01"}
+    records = [base, dict(base, **{"DNA Zoo Draft Status": "published draft",
+                                   "DNA Zoo Draft Release Date": "2023-02-01",
+                                   "DNA Zoo Draft Evidence": "https://example.org/draft"})]
+    for day, status in [("2023-01-01", "Embargo Ambiguous"), ("2023-02-01", "Not Embargoed")]:
+        out = annotate(make_df(records), day)
+        assert out.loc[0, "EmbargoBasis"] == "draft_terms_unverified"
+        assert out.loc[0, "EmbargoLiftPublicationDOI"] == ""
+        assert "aal3327" in out.loc[0, "CitationGuidance"]
+        assert out.loc[1, "Embargo"] == status
 
 
 def test_publication_lifts_embargo(tmp_path):
@@ -129,12 +135,12 @@ def test_publication_lifts_embargo(tmp_path):
     assert merged.loc[0, "EmbargoLiftDate"] == "2026-01-01"
 
 
-def test_conservative_doubles_unannotated_window():
-    df = make_df([{"Assembly Release Date": pd.Timestamp("2020-01-01")}])
-    out = annotate(df, today="2021-01-01", conservative=True)
-    # Conservative doubles the 2-year window -> 4 years.
-    assert out.loc[0, "EmbargoLiftDate"] == "2024-01-01"
-    assert out.loc[0, "Embargo"] == "Embargoed"
+def test_conservative_upper_bound_for_missing_2024_annotation():
+    df = make_df([{"Assembly Release Date": "2024-06-01", "Genome Project Start Date": "2024-05-01"}])
+    out = annotate(df, "2025-06-01", conservative=True)
+    assert out.loc[0, "EmbargoLiftDate"] == ""
+    assert out.loc[0, "EmbargoBasis"] == "annotation_window_unverified"
+    assert "2026-06-01" in out.loc[0, "EmbargoReason"]
 
 
 def test_historical_snapshot_requires_dated_reviewed_policy_evidence(tmp_path):
@@ -168,3 +174,55 @@ def test_refresh_revisits_stale_negative_results(monkeypatch):
                                            today_string="2025-02-02", delay=0)
     assert visited == ["stale.1"]
     assert updated.set_index("Assembly Accession").at["stale.1","PMID"] == "456"
+
+
+def test_phase1_listing_does_not_publish_an_unrelated_build():
+    rows = [{"Assembly Accession": a, "Assembly Submitter": "Genome centre", "Assembly Release Date": "2023-08-01"}
+            for a in ["GCA_028571685.1", "GCF_000001405.40", "GCA_949987685.1", "GCA_028571685.2"]]
+    for day, status in [("2026-06-24", "Embargo Ambiguous"), ("2026-06-25", "Not Embargoed")]:
+        df = annotate(make_df(rows), day)
+        out = publications.merge_publications(df, today=pd.Timestamp(day))
+        assert out.loc[0, "Embargo"] == status
+        assert (out.loc[1:, "Embargo"] == "Embargo Ambiguous").all()
+        if day == "2026-06-25":
+            assert out.loc[1, "AssemblyPublicationRole"] == "resource_listing"
+            assert out.loc[2, "AssemblyPublicationDOI"] == ""
+
+
+def test_record_notice_and_missing_date_survive_paper_lookup():
+    rows = [{"Assembly Accession": "GCA_902652985.1", "Assembly BioSample Description Comment": "Review EMBARGO notice"},
+            {"Assembly Accession": "GCA_003957555.2", "Assembly Release Date": None}]
+    df = annotate(make_df(rows), "2026-12-06")
+    out = publications.merge_publications(df, embargo.DEFAULT_MANUAL_PUBS, today=pd.Timestamp("2026-12-06"))
+    assert list(out.EmbargoBasis) == ["record_notice", "unavailable_release_date"]
+    assert (out.Embargo == "Embargo Ambiguous").all()
+
+
+def test_chrombase_leads_preserve_embargo_and_build_version(tmp_path):
+    df = annotate(make_df([{"Assembly Accession": "GCA_900496995.4"}, {"Assembly Accession": "GCA_900496995.3"}]),
+                  "2020-02-01")
+    path = tmp_path / "claims.tsv"
+    path.write_text("assembly_accession\tprimary_doi\tprimary_pmid\ttext_evidence_status\n"
+                    "GCA_900496995.4\t10.1093/jhered/esag022\t\tDOWNSTREAM_USE_TEXT\n")
+    out = publications.attach_citation_claims(df, path)
+    assert list(out.LiteratureLeadEvidence) == ["DOWNSTREAM_USE_TEXT", ""]
+    assert not (out.Embargo == "Not Embargoed").any()
+
+
+def test_asg_project_has_its_own_open_policy():
+    df = make_df([{"Assembly Submitter": "SC", "Assembly BioProject Lineage Accession": "PRJEB43743,PRJNA533106"}])
+    out = annotate(df, "2025-09-06")
+    assert out.loc[0, "EmbargoPolicy"] == "Aquatic Symbiosis Genomics"
+    assert out.loc[0, "Embargo"] == "Not Embargoed"
+
+
+def test_conflicting_rows_stay_out_of_cli_clearance(tmp_path):
+    from genbargo import cli
+
+    base = {"Assembly Accession": "GCA_999999999.1", "Assembly Release Date": "2024-01-01"}
+    path = tmp_path / "input.tsv"
+    pd.DataFrame([dict(base, **{"Assembly BioProject Lineage Accession": "PRJEB40665"}), base]).to_csv(path, sep="\t", index=False)
+    cli.main(["filter", "-t", str(path), "--as-of", "2026-08-10", "-d", str(tmp_path), "--no-dashboard"])
+    assert pd.read_csv(tmp_path / "spreadsheet_genomes_notembargoed_20260810.tsv", sep="\t").empty
+    held = pd.read_csv(tmp_path / "spreadsheet_genomes_all_20260810.tsv", sep="\t")
+    assert set(held.EmbargoBasis) == {"conflicting_records"}

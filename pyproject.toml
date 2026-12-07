@@ -42,3 +42,6 @@ ignore = ["E501", "E741"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.setuptools.data-files]
+"share/genbargo/assembly_specifications" = ["assembly_specifications/Sanger_25_genomes.tsv", "assembly_specifications/publications_manual.tsv", "assembly_specifications/vgp_phase1.tsv", "assembly_specifications/study_policies.tsv"]

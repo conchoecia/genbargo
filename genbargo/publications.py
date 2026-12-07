@@ -82,7 +82,7 @@ def fetch_pmids_for_accession(accession, email, api_key, max_retries=5, delay=1)
     Entrez = _entrez(email, api_key)
     for attempt in range(max_retries):
         try:
-            with Entrez.esearch(db="assembly", term=accession) as handle:
+            with Entrez.esearch(db="assembly", term=f'"{accession}"[Assembly Accession]') as handle:
                 record = Entrez.read(handle)
             ids = record.get("IdList", [])
             if not ids:
@@ -95,6 +95,8 @@ def fetch_pmids_for_accession(accession, email, api_key, max_retries=5, delay=1)
                     summary = Entrez.read(handle, validate=False)
                 docs = summary["DocumentSummarySet"]["DocumentSummary"]
                 for doc in docs:
+                    if str(doc.get("AssemblyAccession", "")) != accession:
+                        continue
                     pmids.extend([str(p) for p in doc.get("PubMedIds", [])])
             return sorted(set(pmids))
         except Exception as e:  # noqa: BLE001 - retry on any transient error
@@ -118,9 +120,13 @@ def fetch_pubmed_details(pmids, email, api_key, max_retries=5, delay=1):
             best = None
             for rec in records:
                 doi = ""
-                for aid in rec.get("ArticleIds", []):
-                    if aid.get("IdType") == "doi":
-                        doi = str(aid.get("Value", ""))
+                article_ids = rec.get("ArticleIds", {})
+                if isinstance(article_ids, dict):
+                    doi = str(article_ids.get("doi", ""))
+                else:
+                    for aid in article_ids:
+                        if aid.get("IdType") == "doi":
+                            doi = str(aid.get("Value", ""))
                 title = str(rec.get("Title", ""))
                 date = str(rec.get("PubDate", "") or rec.get("EPubDate", ""))
                 if doi:
@@ -175,7 +181,7 @@ def build_lookup(candidate_accessions, manual_df, cache_df, email, api_key,
     # Cache first (may be overwritten by manual below).
     for acc, row in cache_map.items():
         lookup[acc] = row
-    if manual_df["Assembly Accession"].duplicated().any():
+    if manual_df["Assembly Accession"].str.strip().duplicated().any():
         raise ValueError("Duplicate assembly accession in curated publication table")
     # Manual overrides.
     for _, row in manual_df.iterrows():
@@ -183,6 +189,7 @@ def build_lookup(candidate_accessions, manual_df, cache_df, email, api_key,
         if acc:
             entry = dict(row)
             entry.setdefault("Source", "manual")
+            entry["ReviewedSource"] = entry.get("Source") or "manual"
             entry["Source"] = "manual"
             lookup[acc] = entry
 
@@ -218,6 +225,18 @@ def build_lookup(candidate_accessions, manual_df, cache_df, email, api_key,
 
 
 # --------------------------------------------------------------------------- #
+def attach_citation_claims(df, path):
+    """Join the published Chrombase literature audit for bibliographic review only."""
+    fields = {"primary_doi": "LiteratureLeadDOI", "primary_pmid": "LiteratureLeadPMID",
+              "text_evidence_status": "LiteratureLeadEvidence"}
+    claims = pd.read_csv(path, sep="\t", dtype=str, keep_default_na=False,
+                         usecols=["assembly_accession", *fields])
+    claims = claims.set_index("assembly_accession", verify_integrity=True)
+    for source, target in fields.items():
+        df[target] = df["Assembly Accession"].map(claims[source]).fillna("")
+    return df
+
+
 # Merge into the embargo dataframe (fills the step-5 TODO in the pipeline)
 # --------------------------------------------------------------------------- #
 def merge_publications(df, manual_path=None, cache_path=None, email=None,
@@ -237,7 +256,11 @@ def merge_publications(df, manual_path=None, cache_path=None, email=None,
     manual_df = load_pub_table(manual_path)
     cache_df = load_pub_table(cache_path)
 
-    candidates = df[df["Embargo"].isin(_EMBARGOED_STATES)]["Assembly Accession"]
+    # A producer paper can resolve first-publication priority for these policies.
+    # The standalone pubs command can retrieve candidates for any assembly.
+    candidates = df.loc[df["Embargo"].isin(_EMBARGOED_STATES) & (
+        df["EmbargoPolicy"].str.startswith("VGP,") | df["EmbargoPolicy"].eq("Sanger 25 Genomes")
+    ), "Assembly Accession"]
     candidate_accessions = sorted(set(candidates.astype(str)))
 
     lookup, updated_cache = build_lookup(
@@ -249,43 +272,49 @@ def merge_publications(df, manual_path=None, cache_path=None, email=None,
         save_pub_table(updated_cache, cache_path)
 
     reviewed = set(manual_df["Assembly Accession"].str.strip())
-    n_lifted = 0
+    eligible = {"start_date_missing", "initial_deposit_missing", "first_publication", "overlapping_first_publication",
+                "legacy_release_unverified", "policy_clock", "missing_annotation_date", "annotation_window_unverified"}
     for index, row in df.iterrows():
-        if row["Embargo"] not in _EMBARGOED_STATES:
-            continue
         acc = str(row["Assembly Accession"])
-        pub = lookup.get(acc)
-        # A linked publication can concern a project or reuse these data. Only
-        # the reviewed table establishes express publication of this assembly.
-        if row["Embargo"] != "Embargoed" or not str(row.get("EmbargoPolicy", "")).startswith("VGP,"):
+        if row.get("EmbargoBasis") == "unavailable_release_date":
             continue
-        if acc not in reviewed or pub is None or not _has_publication(pub):
+        paper = lookup.get(acc) if acc in reviewed else None
+        if paper and _has_publication(paper):
+            date = pd.to_datetime(paper["PublicationDate"], format="%Y-%m-%d", errors="coerce")
+            if pd.isna(date) or date > today:
+                paper = None
+        else:
+            paper = None
+        phase_primary = (row.get("AssemblyPublicationRole") == "consortium_primary"
+                         and str(row["EmbargoPolicy"]).startswith("VGP,"))
+        if phase_primary and (paper is None or row["AssemblyPublicationDate"] < paper["PublicationDate"]):
+            paper = {"PublicationDate": row["AssemblyPublicationDate"], "DOI": row["AssemblyPublicationDOI"],
+                     "PMID": "42395566", "Publication": "The Vertebrate Genomes Project Phase I: A global reference genome resource",
+                     "Source": row["AssemblyPublicationEvidence"]}
+        if paper is None:
             continue
-
-        pub_date = str(pub.get("PublicationDate", "")).strip()
-        lift_date = pd.to_datetime(pub_date, format="%Y-%m-%d", errors="coerce")
-        if pd.isna(lift_date) or lift_date > today:
+        date = pd.Timestamp(paper["PublicationDate"])
+        if date > today:
             continue
-        days_until = int((lift_date - today).days)
-
+        df.at[index, "AssemblyPublicationDOI"] = paper["DOI"]
+        df.at[index, "AssemblyPublicationDate"] = paper["PublicationDate"]
+        if paper.get("Source") == "manual":
+            df.at[index, "AssemblyPublicationEvidence"] = paper.get("ReviewedSource") or "Reviewed exact assembly publication"
+            df.at[index, "AssemblyPublicationRole"] = "producer"
+        if row.get("EmbargoBasis") not in eligible or not (
+            str(row["EmbargoPolicy"]).startswith("VGP,") or row["EmbargoPolicy"] == "Sanger 25 Genomes"
+        ):
+            continue
+        scheduled = pd.to_datetime(row["EmbargoLiftDate"], errors="coerce")
+        if row.get("EmbargoBasis") == "policy_clock" and pd.notna(scheduled) and scheduled <= date:
+            continue
         df.at[index, "Embargo"] = "Not Embargoed"
-        df.at[index, "EmbargoLiftPublication"] = pub.get("Publication", "")
-        df.at[index, "EmbargoLiftPublicationPMID"] = pub.get("PMID", "")
-        df.at[index, "EmbargoLiftPublicationDOI"] = pub.get("DOI", "")
-        df.at[index, "EmbargoLiftDate"] = lift_date.strftime("%Y-%m-%d")
-        df.at[index, "EmbargoDaysUntil"] = days_until
-
-        reason = str(df.at[index, "EmbargoReason"])
-        reason += (
-            " However, this assembly has been expressly published"
-            + (" on {}".format(pub_date) if pub_date else "")
-            + (" ({})".format(pub["Publication"]) if pub.get("Publication") else "")
-            + ". Under the VGP data-use policy an assembly is released from its"
-            + " embargo when it is expressly published, so it is no longer"
-            + " embargoed (source: {}).".format(pub.get("Source", "lookup"))
-        )
-        df.at[index, "EmbargoReason"] = reason
-        n_lifted += 1
-
-    print("Publication linking lifted the embargo on {} assemblies.".format(n_lifted))
+        df.at[index, "EmbargoLiftPublication"] = paper["Publication"]
+        df.at[index, "EmbargoLiftPublicationPMID"] = paper["PMID"]
+        df.at[index, "EmbargoLiftPublicationDOI"] = paper["DOI"]
+        df.at[index, "EmbargoLiftDate"] = paper["PublicationDate"]
+        df.at[index, "EmbargoDaysUntil"] = (date - today.normalize()).days
+        df.at[index, "EmbargoBasis"] = "documented_publication"
+        df.at[index, "EmbargoReason"] = (f"Producer publication documents first presentation by {date.date()}. "
+                                          "An earlier producer release may exist.")
     return df

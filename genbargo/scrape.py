@@ -15,6 +15,7 @@ Recipe (mirrors the chrombase scrape):
     (+ add the Lineage column via ete4 NCBITaxa)
 """
 
+import json
 import os
 import shutil
 import subprocess
@@ -130,6 +131,24 @@ def format_json_to_tsv(in_json, out_tsv, dataformat_bin=None):
     return out_tsv
 
 
+def assembly_projects(json_path):
+    """Collect each assembly's project ancestry without expanding one assembly into multiple TSV rows."""
+    projects = {}
+    with open(json_path) as source:
+        for line in source:
+            if not line.strip():
+                continue
+            record = json.loads(line)
+            info = record.get("assemblyInfo", record.get("assembly_info", {}))
+            ids = {info.get("bioprojectAccession", info.get("bioproject_accession", ""))}
+            for path in info.get("bioprojectLineage", info.get("bioproject_lineage", [])):
+                for project in path.get("bioprojects", []):
+                    ids.add(project["accession"])
+                    ids.update(project.get("parentAccessions", project.get("parent_accessions", [])))
+            projects[record["accession"]] = ",".join(sorted(ids - {""}))
+    return projects
+
+
 def add_lineage_column(df, taxdump_dir=None):
     """Add the ``Lineage`` column (``;taxid;taxid;...;``) using ete4 NCBITaxa."""
     from ete4 import NCBITaxa  # noqa: PLC0415  (optional heavy dependency)
@@ -180,8 +199,9 @@ def scrape(taxon, outdir, datestamp, datasets_bin=None, dataformat_bin=None,
 
     df = pd.read_csv(tsv_path, sep="\t", dtype=str)
     print("  {} assemblies retrieved.".format(len(df)))
+    df["Assembly BioProject Lineage Accession"] = df["Assembly Accession"].map(assembly_projects(json_path))
     if add_lineage:
         print("Adding Lineage column via ete4 (this can be slow on first run)...")
         df = add_lineage_column(df, taxdump_dir=taxdump_dir)
-        df.to_csv(tsv_path, sep="\t", index=False)
+    df.to_csv(tsv_path, sep="\t", index=False)
     return tsv_path

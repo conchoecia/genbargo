@@ -73,7 +73,8 @@ def build_dashboard_markdown(df, today=None, repo_url=REPO_URL) -> str:
         today = pd.Timestamp.today()
     today_string = today.strftime("%Y-%m-%d")
 
-    is_embargoed = df["Embargo"].isin(["Embargoed", "Embargo Ambiguous"])
+    df = df.drop_duplicates("Assembly Accession")
+    is_embargoed = df["Embargo"].eq("Embargoed")
     embargoed = df[is_embargoed].copy()
     vert_mask = _is_vertebrate(df)
 
@@ -95,6 +96,7 @@ def build_dashboard_markdown(df, today=None, repo_url=REPO_URL) -> str:
     t += "| Assemblies analysed | {} |\n".format(n_total)
     t += "| Currently embargoed | {} |\n".format(n_embargoed)
     t += "| &nbsp;&nbsp;of which vertebrate (taxid 7742) | {} |\n".format(n_embargoed_vert)
+    t += "| Require policy or publication review | {} |\n".format((df["Embargo"] == "Embargo Ambiguous").sum())
     t += "| Not embargoed | {} |\n".format(n_not_embargoed)
     t += "| Vertebrate assemblies total | {} |\n".format(n_vert)
     t += "\n"
@@ -117,7 +119,7 @@ def build_dashboard_markdown(df, today=None, repo_url=REPO_URL) -> str:
     # Table of currently embargoed genomes, soonest lift first.
     t += "## Currently embargoed assemblies\n\n"
     if n_embargoed == 0:
-        t += "_No assemblies are currently under embargo._\n"
+        t += "_No active embargo was established for the supplied assemblies._\n"
         return t
 
     if "EmbargoDaysUntil" in embargoed.columns:
@@ -146,9 +148,10 @@ def write_markdown_dashboard(df, dashboard_dir, today=None, repo_url=REPO_URL):
         f.write(markdown)
 
     # Machine-readable companions to the dashboard.
-    is_embargoed = df["Embargo"].isin(["Embargoed", "Embargo Ambiguous"])
+    is_embargoed = df["Embargo"].eq("Embargoed")
     df.to_csv(os.path.join(dashboard_dir, "all.tsv"), sep="\t", index=False)
     df[is_embargoed].to_csv(
         os.path.join(dashboard_dir, "embargoed.tsv"), sep="\t", index=False
     )
+    df[df["Embargo"] == "Embargo Ambiguous"].to_csv(os.path.join(dashboard_dir, "review.tsv"), sep="\t", index=False)
     return md_path
