@@ -42,3 +42,10 @@ The scraper puts assembly-level BioProject ancestry in one field per build. BioS
 ```bash
 python scripts/refresh_project_policies.py assembly_specifications/Sanger_25_genomes.tsv study_policies.tsv
 ```
+
+
+## New project declarations in the eukaryote inventory
+
+A direct BioProject declaration can establish that AEGIS applies. Its November 2024 policy permits reuse on ENA deposition, asks for acknowledgement and citation, and preserves sample-specific rights indicated on the accession. [AEGIS policy, page 1](https://www.sanger.ac.uk/wp-content/uploads/AEGIS-Open-Data-Release-Policy.pdf)
+
+Ocean Genomes points to the OceanOmics Centre policy. Version 1.0.0, approved June 12, 2026, provides for individual agreements. Its standard window runs from completion of generation and quality control until the first associated publication or ordinarily up to 12 months. Written extensions are possible. The snapshot flags a linked project's declaration for case-specific review when the archive does not settle the applicable agreement. [Ocean Genomes umbrella](https://www.ncbi.nlm.nih.gov/bioproject/1046164/) · [OceanOmics policy, sections 7.3 and 8](https://minderoo-oceanomics.s3.us-west-2.amazonaws.com/OceanOmics_centre_data_use_and_sharing_policy/OceanOmicsCentre_Data_Use_Sharing_Policy_v1.0.0.pdf)

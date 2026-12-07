@@ -22,3 +22,5 @@ For SQLite and compressed data, inspect the uncompressed schema, tables and valu
 Trace publication links and locators back to public sources. Check reuse rights and credit for any excerpt, image or redistributed supplement. A DOI, table identifier and independently worded factual description often suffice. Inspect the final staged artifact after regenerating it.
 
 Return a local summary naming the files reviewed, unresolved disclosures and any fields removed. This review does not itself publish the patch or send the review notes anywhere.
+
+For a compressed SQLite or TSV export, inspect the decompressed fields as well as the staged blob. A passage from a public article can include an author-specific filesystem path or an embedded credential. Omit that excerpt and retain the paper identifier, evidence role, and public locator.

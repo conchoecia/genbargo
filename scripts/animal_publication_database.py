@@ -10,6 +10,7 @@ import tempfile
 from pathlib import Path
 
 from animal_publication_supplements import FILES, supplement_url
+from review_staged_export import SENSITIVE
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -55,6 +56,7 @@ CREATE VIEW publication_evidence AS
            a.locator,
            CASE WHEN a.relationship='assembly_pubmed' THEN 'https://www.ncbi.nlm.nih.gov/datasets/genome/'||a.accession||'/'
                 WHEN a.relationship='bioproject_pubmed' THEN 'https://www.ncbi.nlm.nih.gov/bioproject/'||a.locator||'/'
+                WHEN a.relationship='pubmed_indexed_accession' AND p.pmid<>'' THEN 'https://pubmed.ncbi.nlm.nih.gov/'||p.pmid||'/'
                 WHEN a.locator LIKE 'https://%' THEN substr(a.locator,1,instr(a.locator||' ',' ')-1)
                 WHEN p.doi<>'' THEN 'https://doi.org/'||p.doi
                 WHEN p.pmcid<>'' THEN 'https://pmc.ncbi.nlm.nih.gov/articles/'||p.pmcid||'/'
@@ -86,7 +88,16 @@ def rows(path):
         yield from csv.DictReader(reader, delimiter="\t")
 
 
-def build(snapshot, verified, output, day):
+def screen_excerpts(db):
+    # Published methods can include author-specific filesystem paths. Keep their source locators.
+    flagged = [
+        (rowid,) for rowid, passage in db.execute("SELECT rowid,excerpt FROM paper_observations WHERE excerpt IS NOT NULL")
+        if any(pattern.search(passage) for pattern in SENSITIVE.values())
+    ]
+    db.executemany("UPDATE paper_observations SET excerpt=NULL WHERE rowid=?", flagged)
+
+
+def build(snapshot, verified, output, day, *, cohort="txid33208[Organism:exp]", enrich=None):
     with tempfile.TemporaryDirectory() as tmp:
         plain = Path(tmp) / "animal_publications.sqlite"
         db = sqlite3.connect(plain)
@@ -94,7 +105,7 @@ def build(snapshot, verified, output, day):
         db.executescript(SCHEMA)
         db.executemany(
             "INSERT INTO metadata VALUES (?,?)",
-            [("snapshot_date", day), ("cohort_query", "txid33208[Organism:exp]"), ("schema_version", "2")],
+            [("snapshot_date", day), ("cohort_query", cohort), ("schema_version", "2")],
         )
         inventory = set()
         for r in rows(snapshot / "assemblies.tsv"):
@@ -269,12 +280,15 @@ def build(snapshot, verified, output, day):
             "UPDATE article_search SET has_body=1 WHERE pmcid=?",
             ((r["pmcid"],) for r in rows(verified / "article_bodies.tsv.gz")),
         )
+        if enrich:
+            enrich(db)
+        screen_excerpts(db)
         db.commit()
         if (
             db.execute("PRAGMA integrity_check").fetchone() != ("ok",)
             or db.execute("PRAGMA foreign_key_check").fetchone()
         ):
-            raise ValueError("Invalid animal publication database")
+            raise ValueError("Invalid publication database")
         print(dict(db.execute("SELECT status,count(*) FROM coverage GROUP BY status")), flush=True)
         db.close()
         output.parent.mkdir(parents=True, exist_ok=True)

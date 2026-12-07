@@ -257,7 +257,7 @@ def gztable(path, fields, rows):
         w.writerows(rows)
 
 
-def verify(snapshot, out, folders):
+def verify(snapshot, out, folders, *, exact_only=False, additional_reviews=()):
     inventory = {r["accession"]: r for r in read(snapshot / "assemblies.tsv")}
     known_pmids = {
         r["doi"].lower(): r["pmid"]
@@ -265,13 +265,14 @@ def verify(snapshot, out, folders):
         for r in read(snapshot / filename)
         if r["doi"] and r["pmid"]
     }
-    identifiers = deposit_index(inventory)
+    identifiers = {} if exact_only else deposit_index(inventory)
     retired = {r["pmid"] for r in read(snapshot / "retracted_pmids.tsv")}
     reviewed = defaultdict(dict)
-    for r in read(SPEC / "animal_reviewed_evidence.tsv") + read(snapshot / "supplement_evidence.tsv"):
+    curated = read(SPEC / "animal_reviewed_evidence.tsv") + list(additional_reviews)
+    for r in curated + read(snapshot / "supplement_evidence.tsv"):
         reviewed[r["DOI"].lower()][r["Assembly Accession"]] = r["EvidenceLocator"]
     validated = {}
-    for row in read(SPEC / "animal_reviewed_evidence.tsv"):
+    for row in curated:
         acc, doi = row["Assembly Accession"], row["DOI"].lower()
         if acc in inventory and row["PMID"] not in retired:
             date.fromisoformat(row["PublicationDate"])
@@ -366,7 +367,7 @@ def verify(snapshot, out, folders):
                     record(acc, obs)
                     if acc not in verified or obs.kind == "producer_table_row":
                         verified[acc] = obs.locator
-            for acc, matches in named_deposits(root, meta, title, inventory, identifiers).items():
+            for acc, matches in (named_deposits(root, meta, title, inventory, identifiers) if not exact_only else {}).items():
                 for obs in matches:
                     record(acc, obs)
                     verified[acc] = obs.locator

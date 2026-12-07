@@ -3,7 +3,7 @@ name: find-assembly-papers
 description: Find candidate producer papers for a public, versioned GenBank or RefSeq assembly. Use for citation discovery or a missing assembly–paper link.
 ---
 
-For an embargo check on a build list, start with the check-assembly-embargo skill to reuse the decision registry. For a literature search, start with the exact accession, including its version. Keep the user's private cohort and its selection criteria local. If the checkout includes the animal publication index, decompress it in a local working directory. Query it offline first, especially for a private list. A missing animal-index entry is expected for other taxa.
+For an embargo check on a build list, start with the check-assembly-embargo skill to reuse the decision registry. For a literature search, start with the exact accession, including its version. Keep the user's private cohort and its selection criteria local. For routine builds, query the eukaryote annotations in a local working directory first. The historical animal index also covers other assembly levels. Read `publication_evidence` for every source and locator and `coverage` for the strongest recorded role. In a full-inventory refresh, batch public identifiers to nominate articles, then check their actual accession text, archive links or supplement rows before assigning them to individual builds.
 
 ```sql
 SELECT a.relationship, p.doi, p.pmid, a.locator

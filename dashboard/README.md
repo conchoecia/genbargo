@@ -9,12 +9,43 @@ This page is generated automatically by [genbargo](https://github.com/conchoecia
 | Metric | Count |
 | --- | --- |
 | Assemblies analysed | 23460 |
-| Currently embargoed | 0 |
-| &nbsp;&nbsp;of which vertebrate (taxid 7742) | 0 |
-| Require policy or publication review | 18056 |
-| Not embargoed | 5404 |
+| Currently embargoed | 16 |
+| &nbsp;&nbsp;of which vertebrate (taxid 7742) | 16 |
+| Require policy or publication review | 17165 |
+| Not embargoed | 6279 |
 | Vertebrate assemblies analysed | 6842 |
+
+## Embargoed assemblies by policy
+
+| Policy | Count |
+| --- | --- |
+| VGP, direct BioProject declaration | 16 |
+
+## Embargoed assemblies by submitter
+
+| Submitter | Count |
+| --- | --- |
+| Bat1K Project | 16 |
 
 ## Currently embargoed assemblies
 
-_No active embargo was established for the supplied assemblies._
+Sorted by soonest embargo-lift date. A negative *Days until lift* means the embargo has already passed.
+
+| Accession | Organism | Common name | Submitter | Policy | Lift date | Days until lift | Publication |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| GCA_054645025.1 | Rhinolophus clivosus | Geoffroy's horseshoe bat | Bat1K Project | VGP, direct BioProject declaration | 2027-01-22 | 46 |  |
+| GCA_054645015.1 | Rhinolophus clivosus | Geoffroy's horseshoe bat | Bat1K Project | VGP, direct BioProject declaration | 2027-01-22 | 46 |  |
+| GCA_054644295.1 | Miniopterus natalensis |  | Bat1K Project | VGP, direct BioProject declaration | 2027-01-22 | 46 |  |
+| GCF_054644295.1 | Miniopterus natalensis |  | Bat1K Project | VGP, direct BioProject declaration | 2027-01-22 | 46 |  |
+| GCA_054824975.1 | Ia io | Great evening bat | Bat1K Project | VGP, direct BioProject declaration | 2027-01-29 | 53 |  |
+| GCA_054824925.1 | Ia io | Great evening bat | Bat1K Project | VGP, direct BioProject declaration | 2027-01-29 | 53 |  |
+| GCA_054824995.1 | Myotis tricolor | Cape hairy bat | Bat1K Project | VGP, direct BioProject declaration | 2027-01-29 | 53 |  |
+| GCA_054825045.1 | Myotis tricolor | Cape hairy bat | Bat1K Project | VGP, direct BioProject declaration | 2027-01-29 | 53 |  |
+| GCA_057428265.1 | Rhinolophus darlingi | Darling's horseshoe bat | Bat1K Project | VGP, direct BioProject declaration | 2027-05-11 | 155 |  |
+| GCA_057427945.1 | Rhinolophus darlingi | Darling's horseshoe bat | Bat1K Project | VGP, direct BioProject declaration | 2027-05-11 | 155 |  |
+| GCA_057428315.1 | Rhinolophus blasii | Blasius's horseshoe bat | Bat1K Project | VGP, direct BioProject declaration | 2027-05-11 | 155 |  |
+| GCA_057428245.1 | Rhinolophus blasii | Blasius's horseshoe bat | Bat1K Project | VGP, direct BioProject declaration | 2027-05-11 | 155 |  |
+| GCA_057888765.1 | Myotis pilosatibialis |  | Bat1K Project | VGP, direct BioProject declaration | 2027-06-03 | 178 |  |
+| GCA_057888715.1 | Myotis pilosatibialis |  | Bat1K Project | VGP, direct BioProject declaration | 2027-06-03 | 178 |  |
+| GCA_062090816.1 | Phyllonycteris poeyi |  | Bat1K Project | VGP, direct BioProject declaration | 2027-11-18 | 346 |  |
+| GCA_062090815.1 | Phyllonycteris poeyi |  | Bat1K Project | VGP, direct BioProject declaration | 2027-11-18 | 346 |  |

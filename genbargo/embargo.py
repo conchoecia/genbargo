@@ -23,7 +23,7 @@ from datetime import date
 
 import pandas as pd
 
-from genbargo import data_path, scope, vgp
+from genbargo import annotations, data_path, scope, vgp
 from genbargo import publications as _publications
 from genbargo import report as _report
 
@@ -483,6 +483,8 @@ def _filter(args):
             REVIEW, "conflicting_records", "Input rows disagree on the policy, outcome or lift date for this exact build."]
         df.loc[conflicts, ["EmbargoLiftDate", "EmbargoLiftPublication", "EmbargoLiftPublicationPMID", "EmbargoLiftPublicationDOI"]] = ""
         df.loc[conflicts, "EmbargoDaysUntil"] = pd.NA
+
+    df = annotations.apply_snapshot(df, now())
 
     if getattr(args, "citation_claims", None):
         df = _publications.attach_citation_claims(df, args.citation_claims)
