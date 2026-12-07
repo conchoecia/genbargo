@@ -103,12 +103,7 @@ class Client:
     def entrez(self, service, **params):
         return self.get(
             EUTILS + service + ".fcgi",
-            dict(
-                db="assembly",
-                retmode="json",
-                tool="genbargo_publication_pilot",
-                **params,
-            ),
+            {"db": "assembly", "retmode": "json", "tool": "genbargo_publication_pilot", **params},
         )
 
     def search_ids(self, query, **params):

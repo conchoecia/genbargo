@@ -39,6 +39,17 @@ conda activate genbargo
 Or, into an existing environment: `pip install -e .` (the NCBI `datasets` /
 `dataformat` binaries, needed only for `scrape`, come from `ncbi-datasets-cli`).
 
+## Check a list of proposed builds
+
+From the checkout, import your dated full Genbargo report once, then pass the versions you plan to use. Online searches require Python and `requests`. Each run reuses verified clearances for the same accession version and checks public paper and policy records for the remaining versions. Add `--offline` to see which builds still need a search.
+
+```bash
+python scripts/check_requested_assemblies.py import-report "$report" --evaluated-on "$report_date"
+python scripts/check_requested_assemblies.py check --targets "$targets"
+```
+
+The [embargo review skill](.agents/skills/check-assembly-embargo/SKILL.md) explains how to assess an old BioProject notice, record a release and keep the target list private. The [paper search](.agents/skills/find-assembly-papers/SKILL.md) and [paper review](.agents/skills/review-assembly-paper/SKILL.md) skills cover producer publications and their evidence.
+
 ## Usage
 
 ```bash
