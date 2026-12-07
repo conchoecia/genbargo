@@ -1,10 +1,21 @@
 cff-version: 1.2.0
+title: "genbargo: embargo status and publication tracking for genome assemblies"
 message: "If you use this software, please cite both the software and the preferred citation below."
-title: "genbargo: embargo-status annotation for genome assemblies"
-repository-code: "https://github.com/conchoecia/genbargo"
+type: software
 authors:
   - family-names: Schultz
-    given-names: "Darrin T."
+    given-names: Darrin T.
+    email: dts@lehigh.edu
+    affiliation: Lehigh University
+repository-code: "https://github.com/conchoecia/genbargo"
+url: "https://github.com/conchoecia/genbargo"
+license: MIT
+version: 0.2.0
+keywords:
+  - genomics
+  - embargo
+  - NCBI
+  - bioinformatics
 preferred-citation:
   type: article
   title: "Topological mixing and irreversibility in animal chromosome evolution"
