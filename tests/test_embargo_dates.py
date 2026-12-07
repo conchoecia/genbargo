@@ -263,3 +263,67 @@ def test_journal_publication_date_and_separate_notice():
         assert out.loc[0, "Embargo"] == expected
         assert out.loc[1, "EmbargoBasis"] == "record_notice"
         assert bool(out.loc[1, "JournalPublicationDOI"]) == (day == published)
+
+
+def test_vgp_preprints_resolve_offline_in_both_publication_commands(tmp_path, monkeypatch):
+    import build_publication_database
+    from genbargo import cli
+
+    rhie = {"GCF_003957555.1", "GCF_003957565.1", "GCF_008822105.2", "GCF_004115215.1"}
+    phase = "GCA_028571685.1"
+    both = "GCA_003957555.2"
+    source = tmp_path / "assemblies.tsv"
+    pd.DataFrame({"Assembly Accession": sorted(rhie | {phase, both})}).to_csv(source, sep="\t", index=False)
+    monkeypatch.setattr(publications, "query_accession", lambda *a: pytest.fail("unexpected Entrez lookup"))
+    # Pin the commands' evaluation date so the fixture is independent of the system clock.
+    class AsOf(pd.Timestamp):
+        @classmethod
+        def today(cls):
+            return pd.Timestamp("2026-12-07")
+    monkeypatch.setattr(pd, "Timestamp", AsOf)
+    for runner in ("pubs", "legacy"):
+        output = tmp_path / f"{runner}.tsv"
+        args = ["-t", str(source), "-o", str(output)]
+        if runner == "pubs":
+            cli.main(["pubs", *args])
+        else:
+            monkeypatch.setattr(sys, "argv", ["build_publication_database.py", *args])
+            build_publication_database.main()
+        rows = publications.load_pub_table(output).set_index("Assembly Accession")
+        assert set(rows.index) == rhie | {phase, both}
+        assert set(rows.loc[sorted(rhie), "DOI"]) == {"10.1101/2020.05.22.110833"}
+        assert set(rows.loc[sorted(rhie), "PublicationDate"]) == {"2020-05-23"}
+        assert rows.at[phase, "DOI"] == "10.64898/2026.06.24.732306"
+        assert set(rows.loc[sorted(rhie | {phase}), "Source"]) == {"producer preprint"}
+        assert rows.at[both, "Source"] == "journal approval"
+
+
+def test_preprint_dates_exact_versions_and_comparator_columns():
+    empty = publications._empty_pub_frame()
+    phase = "GCA_028571685.1"
+    rhie = "GCF_004115215.1"
+    excluded = ["GCA_028571685.2", "GCA_028571665.1", "GCF_000699085.1",
+                "GCF_000151805.1", "GCF_000002275.2", "GCF_000001405.40"]
+    accessions = [phase, rhie, *excluded]
+    stale = pd.DataFrame([{"Assembly Accession": acc, "DOI": "obsolete", "Source": "producer preprint"}
+                          for acc in accessions])
+    for day, expected in [("2020-05-22", set()), ("2020-05-23", {rhie}),
+                          ("2026-06-24", {rhie}), ("2026-06-25", {rhie, phase})]:
+        hits, export = publications.build_lookup(accessions, empty, stale, None, None, today_string=day)
+        assert set(hits) == set(export["Assembly Accession"]) == expected
+        assert all(row["DOI"] != "obsolete" for row in hits.values())
+
+
+def test_zebra_finch_first_presentation_on_preprint_date():
+    acc = "GCF_008822105.2"
+    rows = make_df([{"Assembly Accession": acc, "Assembly Release Date": "2020-02-01"}])
+    for day in ("2020-05-22", "2020-05-23"):
+        output = publications.merge_publications(annotate(rows, day), embargo.DEFAULT_MANUAL_PUBS,
+                                                 today=pd.Timestamp(day))
+        if day == "2020-05-23":
+            assert output.loc[0, "Embargo"] == "Not Embargoed"
+            assert output.loc[0, "EmbargoLiftDate"] == day
+            assert output.loc[0, "EmbargoLiftPublicationDOI"] == "10.1101/2020.05.22.110833"
+            assert output.loc[0, "JournalPublicationDOI"] == ""
+        else:
+            assert output.loc[0, "EmbargoBasis"] != "documented_publication"

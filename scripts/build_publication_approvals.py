@@ -92,8 +92,8 @@ def main():
                            p["source_url"], f"{claim['text_evidence_status']} {claim['production_fragment_id']} {claim['identity_fragment_id']}"]
     for row in read_table(args.manual):
         acc = row["Assembly Accession"]
-        # The hand-curated preprint remains first-presentation evidence in its own table.
-        if "preprint" in row["Publication"].casefold():
+        # Producer preprints are indexed separately at runtime.
+        if row.get("PublicationType") == "preprint" or "preprint" in row["Publication"].casefold():
             continue
         if acc not in selections or row["PublicationDate"] <= selections[acc][1]:
             selections[acc] = [acc, row["PublicationDate"], row["DOI"], row["PMID"], row["Publication"],

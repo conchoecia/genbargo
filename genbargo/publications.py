@@ -6,14 +6,9 @@ Under the VGP data-use policy an assembly is "released from this embargo when
 [it is] expressly published". This module finds those publications so the
 embargo annotator can lift the embargo on published assemblies.
 
-Two sources are combined (manual entries win over automatic ones):
-
-1. A hand-curated table (``publications_manual.tsv``) for project papers and
-   pre-prints that the NCBI cross-references miss (e.g. large consortium
-   papers such as a VGP bioRxiv release).
-2. Automatic lookups against NCBI Entrez (assembly -> BioProject -> PubMed),
-   cached in ``publications_cache.tsv`` so weekly CI only queries new
-   accessions.
+Curated journal articles, producer preprints and manual records identify exact
+assembly versions. The Entrez cache also holds automatic BioProject/PubMed
+leads for bibliographic review.
 
 The public entry point used by the embargo pipeline is ``merge_publications``.
 The automatic lookup helpers only import Biopython when actually querying, so
@@ -30,7 +25,7 @@ from functools import lru_cache
 
 import pandas as pd
 
-from genbargo import data_path
+from genbargo import data_path, vgp
 
 # Columns used for both the manual and cache tables.
 PUB_COLUMNS = [
@@ -66,6 +61,24 @@ def journal_approvals():
             row["ReviewedSource"] = row["Source"] + " " + row["EvidenceLocator"]
             row["Source"] = "journal approval"
             approvals[acc] = row
+    return approvals
+
+
+@lru_cache(maxsize=1)
+def preprint_approvals():
+    """Index the earliest verified producer preprint for each exact assembly."""
+    approvals = {
+        acc: {**vgp.PHASE1_PAPER, "Assembly Accession": acc, "Source": "producer preprint",
+              "ReviewedSource": vgp.phase1_evidence(row)}
+        for acc, row in vgp.phase1_assemblies().items() if vgp.is_phase1_producer_build(row)
+    }
+    with open(data_path("assembly_specifications/publications_manual.tsv")) as source:
+        for row in csv.DictReader(source, delimiter="\t"):
+            if row["PublicationType"] == "preprint":
+                acc = row["Assembly Accession"]
+                date.fromisoformat(row["PublicationDate"])
+                if acc not in approvals or row["PublicationDate"] < approvals[acc]["PublicationDate"]:
+                    approvals[acc] = dict(row, ReviewedSource=row["Source"], Source="producer preprint")
     return approvals
 
 
@@ -193,28 +206,29 @@ def build_lookup(candidate_accessions, manual_df, cache_df, email, api_key,
                  query_api=False, today_string=None, delay=0.34):
     """Return ({accession: pub_row}, updated_cache_df).
 
-    Manual entries take precedence over cached/automatic ones. When
-    ``query_api`` is True, candidate accessions absent from both manual and
-    cache tables are looked up via Entrez and appended to the cache.
+    Prefer a dated local journal record, then a dated local producer preprint.
+    Explicit manual records override these in the returned lookup. The cache
+    export retains the type of the bundled record for use by standalone tools.
     """
     candidate_accessions = tuple(dict.fromkeys(candidate_accessions))
-    approvals = journal_approvals()
-    lookup = {}
+    evaluation = pd.Timestamp(today_string) if today_string else pd.Timestamp.today()
+    today_string = evaluation.strftime("%Y-%m-%d")
+    journals, preprints = journal_approvals(), preprint_approvals()
     cache_map = {}
+    to_resolve = dict.fromkeys(candidate_accessions)
     for row in cache_df.to_dict("records"):
         acc = row["Assembly Accession"]
-        if row.get("Source") != "journal approval":
+        if row.get("Source") in {"journal approval", "producer preprint"}:
+            # Refresh previous local results from the current tables, including withdrawals.
+            to_resolve[acc] = None
+        else:
             cache_map[acc] = row
-        elif acc in approvals:
-            cache_map[acc] = approvals[acc]
-
-    # Cache first (may be overwritten by manual below).
-    for acc, row in cache_map.items():
-        lookup[acc] = row
-    for acc in candidate_accessions:
-        if acc in approvals:
-            lookup[acc] = approvals[acc]
-            cache_map[acc] = approvals[acc]
+    for acc in to_resolve:
+        for row in (journals.get(acc), preprints.get(acc)):
+            if row and row["PublicationDate"] <= today_string:
+                cache_map[acc] = row
+                break
+    lookup = cache_map.copy()
     if manual_df["Assembly Accession"].str.strip().duplicated().any():
         raise ValueError("Duplicate assembly accession in curated publication table")
     # Manual overrides.
@@ -228,8 +242,6 @@ def build_lookup(candidate_accessions, manual_df, cache_df, email, api_key,
             lookup[acc] = entry
 
     if query_api:
-        evaluation = pd.Timestamp(today_string) if today_string else pd.Timestamp.today()
-        today_string = evaluation.strftime("%Y-%m-%d")
         def needs_lookup(acc):
             if acc not in lookup:
                 return True
@@ -333,9 +345,7 @@ def merge_publications(df, manual_path=None, cache_path=None, email=None,
         phase_primary = (row.get("AssemblyPublicationRole") == "consortium_primary"
                          and str(row["EmbargoPolicy"]).startswith("VGP,"))
         if phase_primary and (paper is None or row["AssemblyPublicationDate"] < paper["PublicationDate"]):
-            paper = {"PublicationDate": row["AssemblyPublicationDate"], "DOI": row["AssemblyPublicationDOI"],
-                     "PMID": "42395566", "Publication": "The Vertebrate Genomes Project Phase I: A global reference genome resource",
-                     "Source": row["AssemblyPublicationEvidence"]}
+            paper = dict(vgp.PHASE1_PAPER, Source=row["AssemblyPublicationEvidence"])
         if paper is None:
             continue
         date = pd.Timestamp(paper["PublicationDate"])

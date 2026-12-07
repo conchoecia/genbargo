@@ -15,17 +15,15 @@ is the reusable library function.
 """
 
 import argparse
-import csv
 import os
 import re
 import shutil
 from contextvars import ContextVar
 from datetime import date
-from functools import lru_cache
 
 import pandas as pd
 
-from genbargo import data_path
+from genbargo import data_path, vgp
 from genbargo import publications as _publications
 from genbargo import report as _report
 
@@ -62,27 +60,10 @@ VGP_URL = "https://vertebrategenomesproject.org/data-use-policies"
 DTOL_URL = "https://www.darwintreeoflife.org/wp-content/uploads/2024/10/DToL-Open-Data-Release-Policy.docx_.pdf"
 SANGER25_URL = "https://www.sanger.ac.uk/collaboration/25-genomes-for-25-years/"
 CUTOVER = pd.Timestamp("2024-05-01")
-PHASE_DATE = pd.Timestamp("2026-06-25")
-PHASE_DOI = "10.64898/2026.06.24.732306"
 PROJECT_COLUMNS = ("Assembly BioProject Lineage Accession", "Assembly BioProject Accession",
                    "Assembly BioProject Lineage Parent Accessions")
 REVIEW = "Embargo Ambiguous"
 OPEN = "Not Embargoed"
-
-
-@lru_cache(maxsize=1)
-def _phase_index():
-    index = {}
-    conflicts = set()
-    with open(data_path("assembly_specifications/vgp_phase1.tsv")) as source:
-        for row in csv.DictReader(source, delimiter="\t"):
-            acc = row["Assembly Accession"]
-            first = index.get(acc)
-            if first and (first["TableRow"], first["Organism"]) != (row["TableRow"], row["Organism"]):
-                conflicts.add(acc)
-            elif first is None or row["Haplotype"] == "main":
-                index[acc] = row
-    return {acc: row for acc, row in index.items() if acc not in conflicts}
 
 
 def _date(value):
@@ -161,7 +142,7 @@ def annotate_embargo_status(df, conservative=False) -> pd.DataFrame:
     if not df.index.is_unique:
         raise ValueError("Assembly table must have a unique row index.")
     today = now().normalize()
-    phase = _phase_index() if today >= PHASE_DATE else {}
+    phase = vgp.phase1_assemblies() if today >= pd.Timestamp(vgp.PHASE1_PAPER["PublicationDate"]) else {}
     sanger = set(pd.read_csv(DEFAULT_SANGER_TSV, sep="\t")["Assembly Accession"])
     declarations = pd.read_csv(data_path("assembly_specifications/study_policies.tsv"), sep="\t", keep_default_na=False)
     by_accession = declarations.set_index("Assembly Accession").to_dict("index")
@@ -182,9 +163,9 @@ def annotate_embargo_status(df, conservative=False) -> pd.DataFrame:
         info = phase.get(acc, {})
         phase_main = info.get("Haplotype") == "main"
         if info:
-            result.update(AssemblyPublicationDOI=PHASE_DOI, AssemblyPublicationDate=str(PHASE_DATE.date()),
-                          AssemblyPublicationRole=("consortium_primary" if phase_main and info["MainProject"] == "VGP" else "resource_listing"),
-                          AssemblyPublicationEvidence=f"VGP Phase I v1, Supplementary Table 1 row {info['TableRow']} ({info['Haplotype']})")
+            result.update(AssemblyPublicationDOI=vgp.PHASE1_PAPER["DOI"], AssemblyPublicationDate=vgp.PHASE1_PAPER["PublicationDate"],
+                          AssemblyPublicationRole=("consortium_primary" if vgp.is_phase1_producer_build(info) else "resource_listing"),
+                          AssemblyPublicationEvidence=vgp.phase1_evidence(info))
         projects = set(re.findall(r"\bPRJ[A-Z]{2}\d+\b", " ".join(str(row.get(c, "")) for c in PROJECT_COLUMNS)))
         submitter = str(row.get("Assembly Submitter", "")).strip().casefold()
         main_project = info.get("MainProject") if phase_main else ""
