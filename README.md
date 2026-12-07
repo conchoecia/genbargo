@@ -78,3 +78,5 @@ ruff check genbargo tests
 
 MIT — see [LICENSE](LICENSE). If you use genbargo, please cite it
 ([CITATION.cff](CITATION.cff)).
+
+Use `filter_assemblies.py --as-of YYYY-MM-DD` or `genbargo filter --as-of YYYY-MM-DD` to evaluate a dated metadata snapshot. The date governs both the policy calculation and output filenames. Archive the input metadata, policy revision and publication evidence used for each run. Entries in the automatic publication cache are curation candidates. For express publication under a VGP policy, add the exact assembly accession.version, publication date, DOI or PMID, and title to the reviewed manual table. A missing date, a future publication, or a link found only in the automatic cache cannot lift an embargo.

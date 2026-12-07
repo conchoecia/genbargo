@@ -135,3 +135,18 @@ def test_conservative_doubles_unannotated_window():
     # Conservative doubles the 2-year window -> 4 years.
     assert out.loc[0, "EmbargoLiftDate"] == "2024-01-01"
     assert out.loc[0, "Embargo"] == "Embargoed"
+
+
+def test_historical_snapshot_requires_dated_reviewed_policy_evidence(tmp_path):
+    df = annotate(make_df([{"Assembly Release Date": pd.Timestamp("2020-01-01")}]), today="2021-01-01")
+    acc = df.loc[0, "Assembly Accession"]
+    table = tmp_path / "publications.tsv"
+    evidence = {"Assembly Accession": acc, "PublicationDate": "2022-01-01",
+                "PMID": "1", "Source": "manual"}
+    pd.DataFrame([evidence]).to_csv(table, sep="\t", index=False)
+    for manual, cache, day in [(table, None, "2021-01-01"), (None, table, "2023-01-01")]:
+        result = publications.merge_publications(df.copy(), manual, cache, today=pd.Timestamp(day))
+        assert result.loc[0, "Embargo"] == "Embargoed"
+    unknown = df.assign(EmbargoPolicy="Unknown")
+    result = publications.merge_publications(unknown, table, today=pd.Timestamp("2023-01-01"))
+    assert result.loc[0, "Embargo"] == "Embargoed"

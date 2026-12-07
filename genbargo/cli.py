@@ -13,6 +13,7 @@ Subcommands
 """
 
 import argparse
+from datetime import date
 import os
 import types
 
@@ -99,6 +100,7 @@ def cmd_filter(args):
         api_key=args.api_key,
         no_dashboard=args.no_dashboard,
     )
+    ns.as_of = args.as_of
     for tsv in ns.tsvs:
         if not os.path.exists(tsv):
             raise IOError("The file {} does not exist.".format(tsv))
@@ -169,6 +171,7 @@ def build_parser():
     p = sub.add_parser("filter", help="Annotate embargo status of input TSV(s).")
     p.add_argument("-t", "--tsvs", nargs="+", required=True)
     p.add_argument("-c", "--conservative", action="store_true", default=False)
+    p.add_argument("--as-of", type=date.fromisoformat, help="Evaluate policy on this ISO date.")
     p.add_argument("-p", "--prefix", default="spreadsheet_genomes")
     p.add_argument("-d", "--output_directory", default=os.getcwd())
     p.add_argument("--dashboard-dir", default=embargo.DEFAULT_DASHBOARD_DIR)

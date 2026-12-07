@@ -175,6 +175,8 @@ def build_lookup(candidate_accessions, manual_df, cache_df, email, api_key,
     # Cache first (may be overwritten by manual below).
     for acc, row in cache_map.items():
         lookup[acc] = row
+    if manual_df["Assembly Accession"].duplicated().any():
+        raise ValueError("Duplicate assembly accession in curated publication table")
     # Manual overrides.
     for _, row in manual_df.iterrows():
         acc = str(row["Assembly Accession"]).strip()
@@ -238,20 +240,24 @@ def merge_publications(df, manual_path=None, cache_path=None, email=None,
     if query_api and cache_path is not None:
         save_pub_table(updated_cache, cache_path)
 
+    reviewed = set(manual_df["Assembly Accession"].str.strip())
     n_lifted = 0
     for index, row in df.iterrows():
         if row["Embargo"] not in _EMBARGOED_STATES:
             continue
         acc = str(row["Assembly Accession"])
         pub = lookup.get(acc)
-        if pub is None or not _has_publication(pub):
+        # A linked publication can concern a project or reuse these data. Only
+        # the reviewed table establishes express publication of this assembly.
+        if not str(row.get("EmbargoPolicy", "")).startswith("VGP,"):
+            continue
+        if acc not in reviewed or pub is None or not _has_publication(pub):
             continue
 
         pub_date = str(pub.get("PublicationDate", "")).strip()
-        lift_date = today
-        parsed = pd.to_datetime(pub_date, errors="coerce")
-        if pd.notna(parsed):
-            lift_date = parsed
+        lift_date = pd.to_datetime(pub_date, format="%Y-%m-%d", errors="coerce")
+        if pd.isna(lift_date) or lift_date > today:
+            continue
         days_until = int((lift_date - today).days)
 
         df.at[index, "Embargo"] = "Not Embargoed"
