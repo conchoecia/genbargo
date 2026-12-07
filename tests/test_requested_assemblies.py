@@ -74,13 +74,13 @@ def test_notice_scope_parent_direction_and_missing_sample():
             if key == "11":
                 return """<RecordSet><DocumentSummary uid="11"><Project><ProjectID><ArchiveID accession="PRJNA11"/></ProjectID>
                     <ProjectDescr><Description>Assembly released from embargo in 2021.</Description></ProjectDescr></Project>
-                    <ProjectLinks><Link><ProjectIDRef archive="NCBI" id="12" accession="PRJNA12"/>
-                    <Hierarchical><MemberID id="11"/></Hierarchical></Link></ProjectLinks></DocumentSummary></RecordSet>"""
+                    <ProjectLinks><Link><ProjectIDRef archive="EBI" id="11" accession="PRJNA11"/>
+                    <Hierarchical type="TopAdmin"><MemberID id="12" accession="PRJNA12"/></Hierarchical></Link></ProjectLinks></DocumentSummary></RecordSet>"""
             assert key == "12"  # do not follow a sibling listed under the umbrella
             return """<RecordSet><DocumentSummary uid="12"><Project><ProjectID><ArchiveID accession="PRJNA12"/></ProjectID>
                 <ProjectDescr><Description>Publication rights are reserved for project members.</Description></ProjectDescr></Project>
-                <ProjectLinks><Link><ProjectIDRef archive="NCBI" id="12" accession="PRJNA12"/>
-                <Hierarchical><MemberID id="13"/></Hierarchical></Link></ProjectLinks></DocumentSummary></RecordSet>"""
+                <ProjectLinks><Link><ProjectIDRef archive="NCBI" id="13" accession="PRJNA13"/>
+                <Hierarchical type="TopAdmin"><MemberID id="12" accession="PRJNA12"/></Hierarchical></Link></ProjectLinks></DocumentSummary></RecordSet>"""
 
     rows = project_metadata(Client(), {"11": "PRJNA11"})
     assert [r["scope"] for r in rows] == ["linked_project", "umbrella_project"]

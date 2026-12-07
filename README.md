@@ -8,7 +8,7 @@
 
 The filter handles VGP, Sanger 25, Darwin Tree of Life, Aquatic Symbiosis Genomics and DNA Zoo, and flags affiliate terms for review. The VGP policy changed on May 1, 2024 according to when work on the genome started. A public deposit before the cutoff establishes the older cohort. Later deposits sometimes need a start date. [Policy history and input fields](docs/embargo_policies.md)
 
-The offline publication lookup covers 3,942 exact versions with producer journal papers. The animal-wide search added 2,224 versions to the original approvals and established earlier journal dates for 70 builds. Both commands resolve approved builds before contacting Entrez. Each approval includes the DOI, article date and evidence locator. The lookup also covers 304 exact builds from two VGP preprints. The publication builder prefers a journal record when both exist for a build. [Animal index and lookup examples](docs/animal_publications.md) · [Animal journal approvals](assembly_specifications/animal_journal_approvals.tsv) · [Original journal approvals](assembly_specifications/publication_approvals.tsv)
+The offline publication lookup covers **4,434 exact versions** with producer journal approvals, each with a DOI, publication date and evidence locator. It also covers 304 exact builds from two VGP preprints. When a build has both, the publication builder prefers the journal record. [Eukaryote journal approvals](assembly_specifications/eukaryote_journal_approvals.tsv) · [Earlier animal approvals](assembly_specifications/animal_journal_approvals.tsv) · [Original journal approvals](assembly_specifications/publication_approvals.tsv)
 
 The source tables include exact ENA declarations for the 55 bundled Sanger builds, curated producer papers and the VGP Phase I accession supplement. Pass a Chrombase validation table with `--citation-claims assembly_claims.tsv` to display additional producer and reuse candidates. [Publication evidence and refresh commands](docs/publication_curation_handoff.md)
 
@@ -28,15 +28,18 @@ Or, into an existing environment: `pip install -e .` (the NCBI `datasets` /
 
 Genbargo covers public **eukaryotic** assemblies at NCBI’s **Chromosome** or **Complete Genome** level, with an exact accession version for every decision. The December 7, 2026 inventory contains **24,147 distinct GenBank and RefSeq versions**, including 9,754 non-animal versions. Entrez returned 22,258 Assembly records (20,757 Chromosome and 1,501 Complete Genome) and their exact accession aliases. NCBI Datasets returned 23,460 exact versions, including three absent from the Entrez results. The inventory keeps the level from each source, the Entrez record ID where available, the taxid, the organism and the snapshot date. An inventory entry establishes eligibility for review. Publication and policy decisions require separate evidence. [Download the inventory](assembly_specifications/eukaryote_inventory.tsv.gz)
 
+The December 7 annotation pass recorded **6,367 cleared versions, 16 currently embargoed and 17,764 requiring review**. There is a verified producer journal paper for 2,628 versions and a producer preprint alone for 286. The compact table contains every decision. The SQLite index includes paper and policy evidence, source URLs and record-level gaps. [Dated decisions](assembly_specifications/eukaryote_annotations.tsv.gz) · [Evidence database](data/eukaryote_annotations.sqlite.gz) · [Query and refresh instructions](docs/eukaryote_annotations.md)
+
 Viral, bacterial, archaeal, contig and scaffold builds are outside routine review. The requested-build checker returns `not_assessed` before policy or literature searches for a known exclusion. An accession missing from the snapshot can be newly submitted. An online run checks its exact identity and cohort at NCBI. An offline run without sufficient metadata reports `scope_unverified`. A scope exclusion or an unverified scope carries no embargo clearance. Existing animal evidence remains available for historical and explicit literature queries.
 
 ## Check a list of proposed builds
 
-From the checkout, import your dated full Genbargo report once, then pass the versions you plan to use. Online searches require Python and `requests`. Each run reuses verified clearances for the same accession version and checks public paper and policy records for the remaining versions. Add `--offline` to see which builds still need a search.
+From the checkout, pass the exact versions you plan to use. Each run checks the bundled dated decisions and your local reviews first. Online searches require Python and `requests` and look up versions that still need evidence. Add `--offline` to use the available local records. You can also import a dated Genbargo report.
 
 ```bash
-python scripts/check_requested_assemblies.py import-report "$report" --evaluated-on "$report_date"
 python scripts/check_requested_assemblies.py check --targets "$targets"
+# Optional import of a previous local review
+python scripts/check_requested_assemblies.py import-report "$report" --evaluated-on "$report_date"
 ```
 
 The [embargo review skill](.agents/skills/check-assembly-embargo/SKILL.md) explains how to assess an old BioProject notice, record a release and keep the target list private. The [paper search](.agents/skills/find-assembly-papers/SKILL.md) and [paper review](.agents/skills/review-assembly-paper/SKILL.md) skills cover producer publications and their evidence.

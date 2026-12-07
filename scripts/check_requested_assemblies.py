@@ -18,7 +18,9 @@ from tempfile import TemporaryDirectory
 from find_assembly_papers import add_scholarly_options, exact_records, search, version
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from genbargo import scope  # noqa: E402
+from genbargo import annotations, scope  # noqa: E402
+
+BUNDLED_INDEX = Path(__file__).resolve().parents[1] / "data/eukaryote_annotations.sqlite.gz"
 
 SCHEMA = """CREATE TABLE IF NOT EXISTS genbargo_decisions (
     accession TEXT, evaluated_on TEXT, status TEXT, basis TEXT, policy TEXT, source TEXT,
@@ -90,7 +92,7 @@ def clear(row):
     if row["basis"] == "documented_publication":
         return bool(re.fullmatch(r"10\.\d{4,9}/\S+", row["doi"], re.I) or re.fullmatch(r"[1-9][0-9]*", row["pmid"]))
     if row["basis"] == "explicit_release":
-        return row["origin"] == "review" and bool(row["locator"])
+        return row["origin"] in {"review", "public_snapshot"} and bool(row["locator"])
     return row["basis"] in {"policy_clock", "open_deposition"}
 
 
@@ -208,12 +210,48 @@ def live_membership(client, acc):
     return scope.OUTSIDE if excluded == pending else scope.UNKNOWN
 
 
+def snapshot_decision(index, acc, day):
+    row = index.execute(
+        """SELECT accession,evaluated_on,status,basis,policy,source,lift_date,doi,pmid,locator,
+           publication_status,policy_sources_checked,policy_sources_unavailable,notice_sources
+           FROM routine_annotations WHERE accession=? AND evaluated_on<=?""", (acc, day.isoformat())
+    ).fetchone()
+    return dict(row, origin="public_snapshot") if row else None
+
+
+def choose_decision(local, public):
+    if not local:
+        return public
+    if not public or local["evaluated_on"] > public["evaluated_on"]:
+        return local
+    if local["evaluated_on"] == public["evaluated_on"]:
+        if local["origin"] == "review" or not clear(local):
+            return local
+        return local if clear(public) else public
+    # Keep an explicit private hold until a reviewer resolves it.
+    if local["origin"] == "review" and not clear(local):
+        return local
+    return public
+
+
 def run(db, accessions, args, target_scope=None):
     failed = False
     with TemporaryDirectory() as work, ExitStack() as stack:
         tmp = Path(work)
         client = None
         index = None
+        has_annotations = False
+
+        def evidence_db():
+            nonlocal index, has_annotations
+            if index is None:
+                index = open_index(args.evidence_index, tmp, stack)
+                index.row_factory = sqlite3.Row
+                has_annotations = index.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='routine_annotations'"
+                ).fetchone() is not None
+            return index
+
         def http_client():
             nonlocal client
             if client is None:
@@ -240,17 +278,27 @@ def run(db, accessions, args, target_scope=None):
                 packet.update(action="not_assessed", reason=scope.REASONS[membership])
                 print(json.dumps(packet, ensure_ascii=False), flush=True)
                 continue
-            decision = previous(db, acc, args.as_of)
+            public = None
+            if args.evidence_index == BUNDLED_INDEX:
+                row = annotations.snapshot().get(acc)
+                if row and row["evaluated_on"] <= args.as_of.isoformat():
+                    public = dict(row, origin="public_snapshot")
+                    public.pop("resolved_comment_digest", None)
+                    for field in ("policy_sources_checked", "policy_sources_unavailable", "notice_sources"):
+                        public[field] = int(public[field])
+            elif args.evidence_index:
+                evidence_db()
+                if has_annotations:
+                    public = snapshot_decision(index, acc, args.as_of)
+            decision = choose_decision(previous(db, acc, args.as_of), public)
             packet["last_evaluation"] = decision
             if clear(decision) and not args.recheck:
                 packet["action"] = "reused_clearance"
             else:
                 if args.evidence_index:
-                    if index is None:
-                        index = open_index(args.evidence_index, tmp, stack)
                     packet["known_producer_papers"] = [
                         dict(zip(("doi", "pmid", "relationship", "date", "locator"), r))
-                        for r in index.execute(
+                        for r in evidence_db().execute(
                             """SELECT DISTINCT p.doi,p.pmid,a.relationship,a.approval_date,a.locator
                         FROM assembly_papers a JOIN papers p USING(paper_id) WHERE a.accession=?
                         AND a.relationship IN ('producer_journal','producer_preprint') AND p.retracted=0
@@ -325,11 +373,14 @@ def main():
     check.add_argument("--targets", type=Path, help="local accession list or assembly TSV")
     check.add_argument("--as-of", type=date.fromisoformat, default=date.today())
     bundled_index = Path(__file__).resolve().parents[1] / "data" / "animal_publications.sqlite.gz"
+    current_index = BUNDLED_INDEX
+    if current_index.is_file():
+        bundled_index = current_index
     check.add_argument(
         "--evidence-index",
         type=Path,
         default=bundled_index if bundled_index.is_file() else None,
-        help="local animal evidence database (.sqlite or .sqlite.gz); defaults to the bundled index when available",
+        help="local evidence database (.sqlite or .sqlite.gz); defaults to the bundled eukaryote index when available",
     )
     check.add_argument(
         "--offline", action="store_true", help="return known decisions and unresolved builds without querying NCBI"

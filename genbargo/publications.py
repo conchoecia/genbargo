@@ -51,10 +51,15 @@ def _empty_pub_frame() -> pd.DataFrame:
 @lru_cache(maxsize=1)
 def journal_approvals():
     """Index the shipped journal publications once, preserving accession and version."""
+    filenames = ("publication_approvals.tsv", "animal_journal_approvals.tsv", "eukaryote_journal_approvals.tsv")
+    return read_journal_approvals([data_path("assembly_specifications/" + name) for name in filenames])
+
+
+def read_journal_approvals(paths):
     approvals = {}
-    for filename in ("publication_approvals.tsv", "animal_journal_approvals.tsv"):
+    for filename in paths:
         seen = set()
-        with open(data_path("assembly_specifications/" + filename)) as source:
+        with open(filename) as source:
             for row in csv.DictReader(source, delimiter="\t"):
                 acc = row["Assembly Accession"]
                 if not re.fullmatch(r"GC[AF]_\d{9}\.\d+", acc) or acc in seen or not row["DOI"]:
@@ -291,7 +296,7 @@ def attach_citation_claims(df, path):
 # Merge into the embargo dataframe (fills the step-5 TODO in the pipeline)
 # --------------------------------------------------------------------------- #
 def merge_publications(df, manual_path=None, cache_path=None, email=None,
-                       api_key=None, query_api=False, today=None):
+                       api_key=None, query_api=False, today=None, approvals=None):
     """Apply dated, exact-build producer evidence to publication priority.
 
     For every currently-embargoed row with a known publication, set
@@ -323,7 +328,7 @@ def merge_publications(df, manual_path=None, cache_path=None, email=None,
         save_pub_table(updated_cache, cache_path)
 
     reviewed = set(manual_df["Assembly Accession"].str.strip())
-    approvals = journal_approvals()
+    approvals = journal_approvals() if approvals is None else approvals
     for column in ("JournalPublicationDOI", "JournalPublicationDate", "JournalPublicationEvidence"):
         df[column] = ""
     eligible = {"start_date_missing", "initial_deposit_missing", "first_publication", "overlapping_first_publication",

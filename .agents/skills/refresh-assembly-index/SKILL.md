@@ -3,7 +3,7 @@ name: refresh-assembly-index
 description: Refresh a dated NCBI assembly inventory or compare snapshots for new versions, changed records, and replacements. Use when maintaining archive coverage or selecting changed builds for review.
 ---
 
-For Genbargo’s routine inventory, fetch the public descendants of NCBI taxid 2759 at Chromosome or Complete Genome level. The command uses the NCBI `datasets` CLI and Entrez Assembly to refresh exact GCA/GCF versions. It retains both reported levels and the Entrez record ID where available. Use a new cache per dated snapshot. Producer papers and embargo decisions are reviewed separately for requested builds.
+For Genbargo’s routine inventory, fetch the public descendants of NCBI taxid 2759 at Chromosome or Complete Genome level. The command uses the NCBI `datasets` CLI and Entrez Assembly to refresh exact GCA/GCF versions. It retains both reported levels and the Entrez record ID where available. Use a new cache per dated snapshot. To annotate the entire public cohort, run `python scripts/build_eukaryote_annotations.py "$work" --date "$snapshot_date"` after refreshing the inventory. It checks the source sets against the packaged snapshot, retains public source locators and produces a decision row for each exact version. Typical downstream runs reuse the resulting decisions and concentrate new searches on requested builds. See `docs/eukaryote_annotations.md`.
 
 ```sh
 python scripts/refresh_eukaryote_inventory.py --cache "$cache_dir" --date "$snapshot_date"

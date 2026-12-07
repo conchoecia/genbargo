@@ -107,16 +107,14 @@ def project_metadata(client, projects):
             parents = {}
             for link in doc.findall("ProjectLinks/Link"):
                 ref = link.find("ProjectIDRef")
-                members = link.findall("Hierarchical/MemberID")
-                if (
-                    ref is not None
-                    and ref.get("archive") == "NCBI"
-                    and ref.get("id") != uid
-                    and any(n.get("id") == uid for n in members)
-                    and ref.get("id")
-                    and ref.get("accession")
-                ):
-                    parents[ref.get("id")] = ref.get("accession")
+                # In NCBI's TopAdmin links ProjectIDRef is the child and
+                # Hierarchical/MemberID identifies the umbrella (including ENA/DDBJ records).
+                if ref is None or ref.get("id") != uid or ref.get("accession") != known[uid]:
+                    continue
+                for parent in link.findall("Hierarchical[@type='TopAdmin']/MemberID"):
+                    pid, acc = parent.get("id", ""), parent.get("accession", "")
+                    if pid.isdecimal() and pid != uid and re.fullmatch(r"PRJ[A-Z]{2}[0-9]+", acc):
+                        parents[pid] = acc
             known.update(parents)
             todo.update(set(parents) - visited)
             sub = doc.find("Submission")

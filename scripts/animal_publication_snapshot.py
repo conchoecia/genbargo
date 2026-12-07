@@ -17,6 +17,7 @@ import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import get_ident
 from xml.etree import ElementTree
 
 import requests
@@ -74,7 +75,7 @@ class Archive:
                 if retry == 5:
                     raise
                 time.sleep(2**retry)
-        tmp = dest.with_suffix(f".{os.getpid()}.tmp")
+        tmp = dest.with_suffix(f".{os.getpid()}.{get_ident()}.tmp")
         tmp.write_bytes(gzip.compress(data, compresslevel=2, mtime=0))
         tmp.replace(dest)
         return obj
@@ -132,14 +133,14 @@ def retractions(api, start=1700, end=2100):
     return retractions(api, start, mid) | retractions(api, mid + 1, end)
 
 
-def collect(cache, out):
+def collect(cache, out, cohort=TAXON):
     api = Archive(cache)
-    ids = api.frame(TAXON)
-    positive = api.frame(TAXON + " AND assembly_pubmed[filter]")
-    latest = api.frame(TAXON + " AND latest[filter]")
+    ids = api.frame(cohort)
+    positive = api.frame(cohort + " AND assembly_pubmed[filter]")
+    latest = api.frame(cohort + " AND latest[filter]")
     if not (positive | latest) <= ids:
         raise ValueError("Search frames differ; retry with a consistent snapshot")
-    print(f"{len(ids)} Metazoa UIDs, {len(positive)} direct-linked, {len(latest)} latest", flush=True)
+    print(f"{len(ids)} Assembly UIDs, {len(positive)} direct-linked, {len(latest)} latest", flush=True)
 
     # Reduce each metadata batch before retaining the full inventory in memory.
     def reduced(group):
