@@ -20,10 +20,10 @@ Behaviour is unchanged from the original ``filter_assemblies.py`` except that:
 """
 
 import argparse
-from contextvars import ContextVar
-from datetime import date
 import os
 import shutil
+from contextvars import ContextVar
+from datetime import date
 
 import pandas as pd
 

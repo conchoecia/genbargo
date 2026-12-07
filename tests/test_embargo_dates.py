@@ -150,3 +150,21 @@ def test_historical_snapshot_requires_dated_reviewed_policy_evidence(tmp_path):
     unknown = df.assign(EmbargoPolicy="Unknown")
     result = publications.merge_publications(unknown, table, today=pd.Timestamp("2023-01-01"))
     assert result.loc[0, "Embargo"] == "Embargoed"
+
+
+def test_refresh_revisits_stale_negative_results(monkeypatch):
+    rows = pd.DataFrame([
+        {"Assembly Accession": acc, "LastChecked": date, "PMID": pmid}
+        for acc, date, pmid in [("stale.1", "2025-01-01", ""), ("recent.1", "2025-02-01", ""),
+                                ("known.1", "2025-01-01", "123")]
+    ])
+    visited = []
+    def query(acc, email, key, day):
+        visited.append(acc)
+        return {"Assembly Accession": acc, "PMID": "456", "LastChecked": day}
+    monkeypatch.setattr(publications, "query_accession", query)
+    _, updated = publications.build_lookup(rows["Assembly Accession"], publications._empty_pub_frame(),
+                                           rows, "example@example.org", None, query_api=True,
+                                           today_string="2025-02-02", delay=0)
+    assert visited == ["stale.1"]
+    assert updated.set_index("Assembly Accession").at["stale.1","PMID"] == "456"

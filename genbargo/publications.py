@@ -189,11 +189,19 @@ def build_lookup(candidate_accessions, manual_df, cache_df, email, api_key,
     if query_api:
         if not email:
             raise ValueError("An email address is required for NCBI Entrez queries.")
-        to_query = [
-            acc for acc in candidate_accessions
-            if acc not in lookup  # unknown = never checked (manual or cached)
-        ]
-        print("  Querying NCBI for {} uncached accession(s)...".format(len(to_query)))
+        evaluation = pd.Timestamp(today_string) if today_string else pd.Timestamp.today()
+        today_string = evaluation.strftime("%Y-%m-%d")
+        def needs_lookup(acc):
+            if acc not in lookup:
+                return True
+            row = lookup[acc]
+            if row.get("Source") == "manual" or _has_publication(row):
+                return False
+            checked = pd.to_datetime(row.get("LastChecked"), errors="coerce")
+            return pd.isna(checked) or evaluation - checked >= pd.Timedelta(days=30)
+
+        to_query = [acc for acc in dict.fromkeys(candidate_accessions) if needs_lookup(acc)]
+        print("  Checking {} new or previously negative accession(s).".format(len(to_query)))
         for i, acc in enumerate(to_query, 1):
             entry = query_accession(acc, email, api_key, today_string)
             lookup[acc] = entry
@@ -249,7 +257,7 @@ def merge_publications(df, manual_path=None, cache_path=None, email=None,
         pub = lookup.get(acc)
         # A linked publication can concern a project or reuse these data. Only
         # the reviewed table establishes express publication of this assembly.
-        if not str(row.get("EmbargoPolicy", "")).startswith("VGP,"):
+        if row["Embargo"] != "Embargoed" or not str(row.get("EmbargoPolicy", "")).startswith("VGP,"):
             continue
         if acc not in reviewed or pub is None or not _has_publication(pub):
             continue

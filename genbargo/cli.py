@@ -13,9 +13,9 @@ Subcommands
 """
 
 import argparse
-from datetime import date
 import os
 import types
+from datetime import date
 
 import pandas as pd
 
