@@ -1,0 +1,1561 @@
+Assembly Accession	Haplotype	Organism	MainProject	SecondProject	InitialPublicationLead	TableRow
+GCA_002915635.3	other	Ambystoma mexicanum	VGP			503
+GCA_003287225.3	main	Phascolarctos cinereus	Oz Mammals Genomics	VGP	PMID: 29967444	210
+GCA_003369685.2	other	Bos taurus	Cattle		PMID: 30346939	103
+GCA_003369695.2	main	Bos taurus	Cattle		PMID: 30346939	103
+GCA_003957525.2	alternate	Taeniopygia guttata	VGP			221
+GCA_003957555.2	main	Calypte anna	VGP		PMID: 33911273	341
+GCA_003957565.4	other	Taeniopygia guttata	VGP			221
+GCA_003957575.1	alternate	Calypte anna	VGP		PMID: 33911273	341
+GCA_004011185.1	alternate	Strigops habroptilus	VGP		PMID: 36777713	271
+GCA_004027225.2	main	Strigops habroptilus	VGP		PMID: 36777713	271
+GCA_004115175.2	alternate	Ornithorhynchus anatinus	VGP		PMID: 33408411	219
+GCA_004115215.4	main	Ornithorhynchus anatinus	VGP		PMID: 33408411	219
+GCA_004115245.2	alternate	Phyllostomus discolor	VGP		PMID: 33911273	121
+GCA_004115265.3	main	Rhinolophus ferrumequinum	VGP		PMID: 33911273	169
+GCA_004115295.1	alternate	Rhinolophus ferrumequinum	VGP		PMID: 33911273	169
+GCA_004126475.3	main	Phyllostomus discolor	VGP		PMID: 33911273	121
+GCA_005190385.4	main	Monodon monoceros	Narwhal project			98
+GCA_007364235.1	alternate	Archocentrus centrarchus	VGP		PMID: 33911273	649
+GCA_007364275.2	main	Archocentrus centrarchus	VGP		PMID: 33911273	649
+GCA_007399395.1	alternate	Gopherus evgoodei	VGP		PMID: 33911273	418
+GCA_007399415.1	main	Gopherus evgoodei	VGP		PMID: 33911273	418
+GCA_007474575.2	alternate	Lynx canadensis	VGP		PMID 33911273	199
+GCA_007474595.2	main	Lynx canadensis	VGP		PMID 33911273	199
+GCA_008658355.1	alternate	Alca Torda	VGP			320
+GCA_008658365.1	main	Alca Torda	VGP			320
+GCA_008658375.2	alternate	Balaenoptera musculus	VGP		PMID: 38376487	84
+GCA_008692025.1	main	Phocoena sinus	VGP	Cetacean GP	PMID: 33089966	72
+GCA_008692045.1	alternate	Phocoena sinus	VGP	Cetacean GP	PMID: 33089966	72
+GCA_008822115.3	other	Taeniopygia guttata	VGP			221
+GCA_009650955.1	main	Corvus moneduloides	VGP			263
+GCA_009651025.1	alternate	Corvus moneduloides	VGP			263
+GCA_009762295.2	alternate	Zalophus californianus	Individual		PMID: 34097816	196
+GCA_009762305.2	main	Zalophus californianus	Individual		PMID: 34097816	196
+GCA_009762535.1	main	Notolabrus celidotus	VGP			688
+GCA_009762545.1	alternate	Notolabrus celidotus	VGP			688
+GCA_009762595.2	alternate	Dermochelys coriacea	VGP			412
+GCA_009764475.2	main	Pristis pectinata	VGP			815
+GCA_009764485.1	alternate	Pristis pectinata	VGP			815
+GCA_009764505.1	alternate	Tauraco erythrolophus	VGP			353
+GCA_009764545.1	alternate	Geothlypis trichas	VGP			242
+GCA_009764565.4	main	Dermochelys coriacea	VGP			412
+GCA_009764595.1	main	Geothlypis trichas	VGP			242
+GCA_009769465.1	main	Tauraco erythrolophus	VGP			353
+GCA_009769485.2	alternate	Cygnus olor	VGP			376
+GCA_009769505.1	alternate	Pterocles gutturalis	VGP			356
+GCA_009769515.1	alternate	Cyclopterus lumpus	VGP			779
+GCA_009769525.1	main	Pterocles gutturalis	VGP			356
+GCA_009769535.1	main	Thamnophis elegans	VGP			432
+GCA_009769545.1	main	Cyclopterus lumpus	VGP			779
+GCA_009769595.1	alternate	Bucorvus abyssinicus	VGP			289
+GCA_009769605.1	main	Bucorvus abyssinicus	VGP			289
+GCA_009769625.2	main	Cygnus olor	VGP			376
+GCA_009769695.1	alternate	Thamnophis elegans	VGP			432
+GCA_009819485.1	alternate	Cariama cristata	VGP			285
+GCA_009819505.2	alternate	Catharus ustulatus	VGP			246
+GCA_009819535.1	main	Lacerta agilis	VGP			444
+GCA_009819545.1	alternate	Lacerta agilis	VGP			444
+GCA_009819585.1	alternate	Merops nubicus	VGP			288
+GCA_009819595.1	main	Merops nubicus	VGP			288
+GCA_009819605.1	main	Sterna hirundo	VGP			322
+GCA_009819645.1	alternate	Sterna hirundo	VGP			322
+GCA_009819655.1	main	Sylvia atricapilla	VGP		PMID: 39208288	239
+GCA_009819705.1	main	Hippoglossus hippoglossus	VGP			626
+GCA_009819715.1	alternate	Sylvia atricapilla	VGP		PMID: 39208288	239
+GCA_009819745.1	alternate	Hippoglossus hippoglossus	VGP			626
+GCA_009819775.1	main	Phoenicopterus ruber	VGP			364
+GCA_009819795.1	main	Aythya fuligula	VGP			370
+GCA_009819805.1	alternate	Phoenicopterus ruber	VGP			364
+GCA_009819825.1	main	Cariama cristata	VGP			285
+GCA_009819845.1	alternate	Aythya fuligula	VGP			370
+GCA_009819885.2	main	Catharus ustulatus	VGP			246
+GCA_009829125.3	main	Periophthalmus magnuspinnatus	VGP			601
+GCA_009829135.1	alternate	Periophthalmus magnuspinnatus	VGP			601
+GCA_009829145.1	main	Chiroxiphia lanceolata	VGP	RCN Manakin		266
+GCA_009829155.1	main	Mustela erminea	VGP			187
+GCA_009829165.1	alternate	Mustela erminea	VGP			187
+GCA_009829205.1	alternate	Chiroxiphia lanceolata	VGP	RCN Manakin		266
+GCA_009873245.3	main	Balaenoptera musculus	VGP		PMID: 38376487	84
+GCA_009914755.4	main	Homo sapiens	VGP	HPRC	PMID: 35357919	16
+GCA_010909745.1	alternate	Amblyraja radiata	VGP		PMID: 33911273	808
+GCA_010909765.2	main	Amblyraja radiata	VGP		PMID: 33911273	808
+GCA_010993595.1	alternate	Petromyzon marinus	VGP		PMID: 36930644	822
+GCA_011004835.1	alternate	Esox lucius	VGP			565
+GCA_011004845.1	main	Esox lucius	VGP			565
+GCA_011004865.1	alternate	Balearica regulorum gibbericeps	VGP			334
+GCA_011004875.1	main	Balearica regulorum gibbericeps	VGP			334
+GCA_011078405.1	other	Callithrix jacchus	VGP		PMID: 33910227	25
+GCA_011100555.2	other	Callithrix jacchus	VGP		PMID: 33910227	25
+GCA_011100635.1	main	Trichosurus vulpecula	VGP		PMID: 37848431	208
+GCA_011100645.1	alternate	Trichosurus vulpecula	VGP		PMID: 37848431	208
+GCA_011750645.1	alternate	Arvicanthis niloticus	VGP		PMID: 36344967	47
+GCA_011762505.3	main	Arvicanthis niloticus	VGP		PMID: 36344967	47
+GCA_011762515.1	other	Tursiops truncatus	VGP	Cetacean GP		74
+GCA_011762595.2	main	Tursiops truncatus	VGP	Cetacean GP		74
+GCA_012275275.1	other	Melopsittacus undulatus	VGP			272
+GCA_012275295.1	main	Melopsittacus undulatus	VGP			272
+GCA_013347815.1	alternate	Antennarius maculatus	VGP			762
+GCA_013347855.1	main	Anguilla anguilla	VGP			521
+GCA_013347865.1	alternate	Anguilla anguilla	VGP			521
+GCA_013347915.1	alternate	Electrophorus electricus	Individual	VGP	PMID: 40167991	550
+GCA_013358685.1	main	Antennarius maculatus	VGP			762
+GCA_013358815.1	other	Electrophorus electricus	Individual	VGP	PMID: 40167991	550
+GCA_013368575.1	alternate	Megalops cyprinoides	VGP			518
+GCA_013368585.1	main	Megalops cyprinoides	VGP			518
+GCA_013368595.1	alternate	Nyctibius grandis	VGP			351
+GCA_013368605.1	main	Nyctibius grandis	VGP			351
+GCA_014108235.2	main	Myotis myotis	Bat1K		PMID: 32699395	139
+GCA_014108245.2	main	Pipistrellus kuhlii	Bat1K		PMID: 32699395	148
+GCA_014108415.2	main	Molossus molossus	Bat1K		PMID: 32699395	134
+GCA_014176215.2	main	Rousettus aegyptiacus	Bat1K		PMID: 32699395	178
+GCA_014706295.2	main	Lycocorax pyrrhopterus obiensis	Individual			259
+GCA_014839645.1	alternate	Xenentodon cancila	VGP			666
+GCA_014839685.1	main	Anableps anableps	VGP			654
+GCA_014839705.1	alternate	Anableps anableps	VGP			654
+GCA_014839755.1	main	Sylvia borin	VGP			238
+GCA_014839765.1	alternate	Sylvia borin	VGP			238
+GCA_014839825.1	alternate	Dryobates pubescens	VGP			286
+GCA_014839835.1	main	Dryobates pubescens	VGP			286
+GCA_014839995.1	main	Xenentodon cancila	VGP			666
+GCA_015220065.1	alternate	Pygocentrus nattereri	VGP			551
+GCA_015220075.1	main	Falco rusticolus	Qatar Falcon Genome Project		PMID: 39900672	279
+GCA_015220095.1	alternate	Sebastes umbrosus	VGP			780
+GCA_015220155.1	alternate	Falco rusticolus	Qatar Falcon Genome Project		PMID: 39900672	279
+GCA_015220175.1	alternate	Pogoniulus pusillus	VGP			287
+GCA_015220195.2	alternate	Chelonia mydas	VGP			404
+GCA_015220235.1	main	Choloepus didactylus	VGP			14
+GCA_015220265.1	alternate	Choloepus didactylus	VGP			14
+GCA_015220715.1	main	Pygocentrus nattereri	VGP			551
+GCA_015220745.1	main	Sebastes umbrosus	VGP			780
+GCA_015220805.1	main	Pogoniulus pusillus	VGP			287
+GCA_015227675.2	main	Rattus norvegicus	DToL		PMID: 34660910	48
+GCA_015227805.3	main	Hirundo rustica	VGP		PMID: 36662619	240
+GCA_015227815.3	alternate	Hirundo rustica	VGP		PMID: 36662619	240
+GCA_015237465.2	main	Chelonia mydas	VGP			404
+GCA_015244455.1	alternate	Rattus norvegicus	DToL		PMID: 34660910	48
+GCA_015852505.1	main	Tachyglossus aculeatus	VGP		PMID: 39778707	220
+GCA_015852515.1	alternate	Tachyglossus aculeatus	VGP		PMID: 39778707	220
+GCA_015852565.1	main	Branchiostoma floridae	VGP		PMID: 36867684	826
+GCA_016695395.2	other	Homo sapiens	VGP	HPRC	PMID: 35357919	16
+GCA_016700215.2	main	Gallus gallus	VGP			366
+GCA_016700455.2	other	Homo sapiens	VGP	HPRC	PMID: 35357919	16
+GCA_016880875.1	alternate	Acanthisitta chloris	VGP			270
+GCA_016904835.2	main	Acanthisitta chloris	VGP			270
+GCA_017639455.1	alternate	Carcharodon carcharias	VGP			795
+GCA_017639475.1	alternate	Pluvialis apricaria	VGP			318
+GCA_017639485.1	main	Pluvialis apricaria	VGP			318
+GCA_017639515.1	main	Carcharodon carcharias	VGP			795
+GCA_017639555.1	main	Ciconia maguari	VGP			311
+GCA_017639645.1	other	Falco naumanni	Falcon		PMID: 40221430	282
+GCA_017639655.1	main	Falco naumanni	Falcon		PMID: 40221430	282
+GCA_017639665.1	alternate	Ciconia maguari	VGP			311
+GCA_017639675.1	main	Aplochiton taeniatus	VGP			564
+GCA_017639685.1	alternate	Aplochiton taeniatus	VGP			564
+GCA_017639745.1	main	Melanotaenia boesemani	VGP			659
+GCA_017639755.1	alternate	Melanotaenia boesemani	VGP			659
+GCA_017976295.1	alternate	Toxotes jaculatrix	VGP			625
+GCA_017976305.1	alternate	Cuculus canorus	VGP			354
+GCA_017976315.1	alternate	Chelmon rostratus	VGP			732
+GCA_017976325.1	main	Chelmon rostratus	VGP			732
+GCA_017976375.1	main	Cuculus canorus	VGP			354
+GCA_017976425.1	main	Toxotes jaculatrix	VGP			625
+GCA_018492685.1	main	Alosa sapidissima	VGP		PMID: 39786563	530
+GCA_018492705.1	alternate	Alosa sapidissima	VGP		PMID: 39786563	530
+GCA_019207075.1	main	Branchiostoma belcheri	VGP		PMID: 36867684	825
+GCA_019393635.1	main	Dromiciops gliroides	VGP			216
+GCA_019395325.1	alternate	Dromiciops gliroides	VGP			216
+GCA_019677235.1	main	Micropterus salmoides	Individual		PMID: 40234748	686
+GCA_020171115.1	other	Neogale vison	DToL		No PMID https://wellcomeopenresearch.org/articles/10-103; PMID: 41098172	190
+GCA_020382885.1	main	Scatophagus argus	VGP			653
+GCA_020382915.1	alternate	Scatophagus argus	VGP			653
+GCA_020510965.1	alternate	Pholidichthys leucotaenia	VGP			667
+GCA_020510985.1	main	Pholidichthys leucotaenia	VGP			667
+GCA_020740585.1	alternate	Apus apus	VGP			345
+GCA_020740595.1	alternate	Lemur catta	VGP		PMID: 35365833	31
+GCA_020740605.1	main	Lemur catta	VGP		PMID: 35365833	31
+GCA_020740675.1	alternate	Corvus hawaiiensis	VGP			262
+GCA_020740685.1	main	Jaculus jaculus	VGP			61
+GCA_020740715.1	other	Jaculus jaculus	VGP			61
+GCA_020740725.1	main	Corvus hawaiiensis	VGP			262
+GCA_020740795.1	main	Apus apus	VGP			345
+GCA_020745675.1	alternate	Tautogolabrus adspersus	VGP			689
+GCA_020745685.1	main	Tautogolabrus adspersus	VGP			689
+GCA_020745695.1	alternate	Hemiprocne comata	VGP			346
+GCA_020745705.1	main	Hemiprocne comata	VGP			346
+GCA_020745735.1	main	Hemiscyllium ocellatum	VGP			793
+GCA_020745765.1	other	Hemiscyllium ocellatum	VGP			793
+GCA_020745775.1	main	Theristicus caerulescens	VGP			306
+GCA_020745805.1	alternate	Theristicus caerulescens	VGP			306
+GCA_020745825.3	other	Agelaius phoeniceus	Vocal learning	Brood Parasitic		254
+GCA_020746095.1	alternate	Trogon surrucura	VGP			290
+GCA_020746105.1	main	Trogon surrucura	VGP			290
+GCA_020800305.1	main	Porphyrio hochstetteri	VGP			337
+GCA_020801775.1	other	Porphyrio hochstetteri	VGP			337
+GCA_020826835.1	other	Diceros bicornis minor	VGP			119
+GCA_020826845.1	main	Diceros bicornis minor	VGP			119
+GCA_021292165.1	main	Shinisaurus crocodilurus	Individual		PMID: 34919713	443
+GCA_021462225.2	main	Girardinichthys multiradiatus	VGP			655
+GCA_022682395.2	other	Desmodus rotundus	Bat1K		PMID: 35333583	129
+GCA_022682495.2	main	Desmodus rotundus	Bat1K		PMID: 35333583	129
+GCA_023053635.2	main	Elgaria multicarinata webbii	CCGP			441
+GCA_023053675.2	alternate	Elgaria multicarinata webbii	CCGP			441
+GCA_023333525.2	main	Aspidoscelis tigris stejnegeri	CCGP			460
+GCA_023333555.2	alternate	Aspidoscelis tigris stejnegeri	CCGP			460
+GCA_023343835.1	main	Lagopus muta	VGP		PMID: 37141262	367
+GCA_023344045.1	alternate	Lagopus muta	VGP		PMID: 37141262	367
+GCA_023375975.1	main	Astyanax mexicanus	Individual			555
+GCA_023634085.1	main	Falco cherrug	Qatar Falcon Genome Project			281
+GCA_023634115.1	alternate	Falco cherrug	Qatar Falcon Genome Project			281
+GCA_023634155.1	main	Falco peregrinus	VGP	Qatar Falcon Genome Project		278
+GCA_023634185.1	alternate	Falco peregrinus	VGP	Qatar Falcon Genome Project		278
+GCA_023634305.1	alternate	Falco biarmicus	Qatar Falcon Genome Project			280
+GCA_023637925.2	alternate	Phaethornis superciliosus	Individual		PMID: 36634192	342
+GCA_023637945.2	main	Phaethornis superciliosus	Individual		PMID: 36634192	342
+GCA_023638135.1	main	Falco biarmicus	Qatar Falcon Genome Project			280
+GCA_023851605.1	main	Tamandua tetradactyla	VGP			13
+GCA_023853755.1	alternate	Tamandua tetradactyla	VGP			13
+GCA_024139225.1	main	Suncus etruscus	VGP		PMID: 38326333	203
+GCA_024140225.1	alternate	Suncus etruscus	VGP		PMID: 38326333	203
+GCA_024206055.2	other	Gallus gallus	VGP			366
+GCA_024256435.1	main	Clarias gariepinus	Individual		PMID: 39375414	560
+GCA_024256465.1	other	Clarias gariepinus	Individual		PMID: 39375414	560
+GCA_024294585.1	main	Vipera latastei	VGP			429
+GCA_024294605.1	alternate	Vipera latastei	VGP			429
+GCA_024453875.1	other	Scardinius erythrophthalmus	DToL			544
+GCA_024610735.2	main	Ursus americanus	CCGP			198
+GCA_024610745.1	alternate	Ursus americanus	CCGP			198
+GCA_024803745.1	other	Thomomys bottae	CCGP			65
+GCA_024803775.1	alternate	Thomomys bottae	CCGP			65
+GCA_025094165.1	alternate	Mesoplodon densirostris	Cetacean GP			92
+GCA_025201925.1	main	Gopherus flavomarginatus	VGP			419
+GCA_025201965.1	other	Gopherus flavomarginatus	VGP			419
+GCA_025265405.1	main	Mesoplodon densirostris	Cetacean GP			92
+GCA_026018925.2	main	Tupaia tana	VGP			70
+GCA_026229955.2	main	Peromyscus maniculatus sonoriensis	CCGP			56
+GCA_026230045.2	other	Corynorhinus townsendii	CCGP		PMID: 38092381	159
+GCA_026230055.2	main	Corynorhinus townsendii	CCGP		PMID: 38092381	159
+GCA_026419915.1	main	Harpia harpyja	AmaZoomics : Genomics of Brazilian Biodiversity	VGP	PMID: 39261501	297
+GCA_026419925.1	alternate	Harpia harpyja	AmaZoomics : Genomics of Brazilian Biodiversity	VGP	PMID: 39261501	297
+GCA_026419965.1	main	Kogia breviceps	Cetacean GP			96
+GCA_026419985.1	other	Kogia breviceps	Cetacean GP			96
+GCA_026652325.1	main	Pleurodeles waltl	VGP		PMID: 39874962	504
+GCA_026979565.1	main	Vidua chalybeata	VGP			223
+GCA_027172095.1	alternate	Podarcis raffonei	VGP		PMID: 36866448	446
+GCA_027172205.1	main	Podarcis raffonei	VGP		PMID: 36866448	446
+GCA_027358585.1	main	Pangasianodon hypophthalmus	VGP			557
+GCA_027358695.2	main	Spea bombifrons	VGP			474
+GCA_027382365.1	alternate	Spea bombifrons	VGP			474
+GCA_027382375.1	alternate	Pangasianodon hypophthalmus	VGP			557
+GCA_027406535.1	alternate	Nycticebus coucang	VGP			30
+GCA_027406555.1	alternate	Haemorhous mexicanus	VGP			224
+GCA_027406575.1	main	Nycticebus coucang	VGP			30
+GCA_027408225.1	other	Gallus gallus	VGP			366
+GCA_027409165.1	alternate	Cynocephalus volans	VGP			32
+GCA_027409185.1	main	Cynocephalus volans	VGP			32
+GCA_027409825.1	main	Scomber japonicus	VGP		PMID: 38066002	619
+GCA_027409835.1	alternate	Scomber japonicus	VGP		PMID: 38066002	619
+GCA_027410445.1	main	Discoglossus pictus	VGP			466
+GCA_027410455.1	alternate	Discoglossus pictus	VGP			466
+GCA_027474245.1	main	Spheniscus humboldti	VGP			313
+GCA_027474345.1	alternate	Spheniscus humboldti	VGP			313
+GCA_027477595.1	main	Haemorhous mexicanus	VGP			224
+GCA_027557775.1	other	Gallus gallus	VGP			366
+GCA_027559525.1	alternate	Acridotheres tristis	VGP			258
+GCA_027559615.1	main	Acridotheres tristis	VGP			258
+GCA_027563665.2	main	Antrozous pallidus	Bat1K		PMID: 32699395	158
+GCA_027574615.1	main	Eptesicus fuscus	Bat1K		PMID: 32699395	154
+GCA_027574665.1	main	Rhynochetos jubatus	VGP			317
+GCA_027579415.1	alternate	Bombina bombina	VGP			467
+GCA_027579445.1	main	Ammospiza nelsoni	VGP			232
+GCA_027579665.1	alternate	Ammospiza nelsoni	VGP			232
+GCA_027579695.1	main	Neoarius graeffei	VGP		PMID: 39567489	558
+GCA_027579735.1	main	Bombina bombina	VGP			467
+GCA_027579805.1	alternate	Neoarius graeffei	VGP		PMID: 39567489	558
+GCA_027595915.1	alternate	Antrozous pallidus	Bat1K		PMID: 32699395	158
+GCA_027595965.1	alternate	Rhynochetos jubatus	VGP			317
+GCA_027595985.1	main	Sorex araneus	VGP			204
+GCA_027595995.1	alternate	Sorex araneus	VGP			204
+GCA_027789725.1	other	Dendropsophus ebraccatus	VGP			484
+GCA_027789765.1	main	Dendropsophus ebraccatus	VGP			484
+GCA_027887135.1	alternate	Ammodramus caudacutus	VGP			231
+GCA_027887145.1	main	Ammodramus caudacutus	VGP			231
+GCA_027887155.1	main	Malaclemys terrapin pileata	VGP			414
+GCA_027887165.2	main	Monodelphis domestica	Allen Institute	VGP		217
+GCA_027887205.1	other	Malaclemys terrapin pileata	VGP			414
+GCA_027917375.1	alternate	Monodelphis domestica	Allen Institute	VGP		217
+GCA_027917415.1	other	Gastrophryne carolinensis	VGP			495
+GCA_027917425.1	main	Gastrophryne carolinensis	VGP			495
+GCA_027942865.1	main	Odontesthes bonariensis	VGP			661
+GCA_027942885.1	other	Odontesthes bonariensis	VGP			661
+GCA_028017155.1	alternate	Gypaetus barbatus	CatalanBP			301
+GCA_028017805.1	other	Balaenoptera ricei	Cetacean GP			87
+GCA_028017835.1	main	Emys orbicularis	VGP			413
+GCA_028017845.1	other	Emys orbicularis	VGP			413
+GCA_028018385.1	main	Neofelis nebulosa	RU-COVID19			200
+GCA_028018655.1	alternate	Neofelis nebulosa	RU-COVID19			200
+GCA_028018845.1	main	Melospiza georgiana	VGP			229
+GCA_028019105.1	alternate	Melospiza georgiana	VGP			229
+GCA_028020675.1	alternate	Podargus strigoides	VGP			349
+GCA_028020825.1	main	Podargus strigoides	VGP			349
+GCA_028021215.1	main	Eschrichtius robustus	Cetacean GP			86
+GCA_028021475.1	alternate	Eschrichtius robustus	Cetacean GP			86
+GCA_028021495.1	other	Lycodopsis pacificus	VGP			711
+GCA_028022725.1	main	Lycodopsis pacificus	VGP			711
+GCA_028022735.1	main	Gypaetus barbatus	CatalanBP			301
+GCA_028023285.1	main	Balaenoptera ricei	Cetacean GP			87
+GCA_028372415.2	main	Macropus eugenii	VGP			209
+GCA_028389875.1	main	Rhea pennata	VGP			399
+GCA_028389885.1	alternate	Rhea pennata	VGP			399
+GCA_028389975.1	alternate	Macropus eugenii	VGP			209
+GCA_028390025.1	main	Pseudophryne corroboree	VGP			492
+GCA_028390055.1	other	Pseudophryne corroboree	VGP			492
+GCA_028451465.1	main	Erethizon dorsatum	VGP			33
+GCA_028500815.1	main	Rissa tridactyla	VGP			323
+GCA_028500835.1	alternate	Erethizon dorsatum	VGP			33
+GCA_028501385.1	other	Rissa tridactyla	VGP			323
+GCA_028564815.2	main	Eubalaena glacialis	Cetacean GP			97
+GCA_028571275.2	other	Eubalaena glacialis	Cetacean GP			97
+GCA_028571665.1	alternate	Heterohyrax brucei	VGP			6
+GCA_028571685.1	main	Heterohyrax brucei	VGP			6
+GCA_028583425.1	main	Eublepharis macularius	Individual		PMID: 36869788	463
+GCA_028858555.1	other	Ara ararauna	Vocal learning	VGP		273
+GCA_028858595.1	other	Grus americana	VGP			335
+GCA_028858625.2	other	Colius striatus	VGP			292
+GCA_028858705.1	main	Grus americana	VGP			335
+GCA_028858725.2	main	Colius striatus	VGP			292
+GCA_028858755.1	main	Ara ararauna	Vocal learning	VGP		273
+GCA_028858775.3	main	Pan troglodytes	T2T		PMID: 39131277	17
+GCA_028858805.2	other	Pan troglodytes	T2T		PMID: 39131277	17
+GCA_028878055.3	main	Symphalangus syndactylus	T2T		PMID: 39131277	22
+GCA_028878085.3	other	Symphalangus syndactylus	T2T		PMID: 39131277	22
+GCA_028885525.2	other	Pongo pygmaeus	T2T		PMID: 39131277	21
+GCA_028885625.3	main	Pongo pygmaeus	T2T		PMID: 39131277	21
+GCA_028885655.3	main	Pongo abelii 	T2T		PMID: 39131277	20
+GCA_028885685.2	other	Pongo abelii 	T2T		PMID: 39131277	20
+GCA_029281585.3	main	Gorilla gorilla 9595	T2T		PMID: 39131277	19
+GCA_029289425.3	main	Pan paniscus	T2T		PMID: 39131277	18
+GCA_029493135.1	other	Hyla sarda	VGP		PMID: 40897714	485
+GCA_029499605.1	main	Hyla sarda	VGP		PMID: 40897714	485
+GCA_029582105.1	main	Oenanthe melanoleuca	Individual		PMID: 37097035	248
+GCA_029633845.1	other	Lampris incognitus	VGP			582
+GCA_029633855.2	main	Hoplias malabaricus	VGP			552
+GCA_029633865.1	main	Lampris incognitus	VGP			582
+GCA_029633875.2	other	Hoplias malabaricus	VGP			552
+GCA_029931755.1	other	Euleptes europaea	VGP			462
+GCA_029931775.1	main	Euleptes europaea	VGP			462
+GCA_030014295.1	main	Loxodonta africana	VGP	Colossal		5
+GCA_030014385.1	main	Trichomycterus rosablanca	Individual	VGP	PMID: 38513109	559
+GCA_030015355.1	other	Trichomycterus rosablanca	Individual	VGP	PMID: 38513109	559
+GCA_030020295.1	main	Gavialis gangeticus	VGP			402
+GCA_030020305.1	other	Loxodonta africana	VGP	Colossal		5
+GCA_030020385.1	other	Gavialis gangeticus	VGP			402
+GCA_030020395.1	main	Manis pentadactyla	RU-COVID19			202
+GCA_030020945.1	other	Manis pentadactyla	RU-COVID19			202
+GCA_030020955.1	other	Dugong dugon	VGP			7
+GCA_030028035.1	other	Hippopotamus amphibius kiboko	VGP			100
+GCA_030028045.1	main	Hippopotamus amphibius kiboko	VGP			100
+GCA_030028105.1	main	Mobula birostris	VGP			818
+GCA_030035585.1	main	Dugong dugon	VGP			7
+GCA_030035675.1	main	Rhineura floridana	VGP			459
+GCA_030035685.1	other	Mobula birostris	VGP			818
+GCA_030035715.1	other	Rhineura floridana	VGP			459
+GCA_030144785.1	other	Hypanus sabinus	VGP			816
+GCA_030144855.1	main	Hypanus sabinus	VGP			816
+GCA_030412085.1	other	Cyclura pinguis	VGP			440
+GCA_030412105.1	main	Cyclura pinguis	VGP			440
+GCA_030435715.1	other	Ochotona princeps	VGP			69
+GCA_030435755.1	main	Ochotona princeps	VGP			69
+GCA_030435785.1	alternate	Mustela lutreola	VGP		PMID: 37834264	188
+GCA_030435805.1	main	Mustela lutreola	VGP		PMID: 37834264	188
+GCA_030440675.1	main	Furcifer pardalis	Individual			439
+GCA_030445035.2	main	Dasypus novemcinctus	VGP	BRAIN		15
+GCA_030445055.2	other	Dasypus novemcinctus	VGP	BRAIN		15
+GCA_030448965.1	other	Salminus brasiliensis	VGP			553
+GCA_030449815.1	alternate	Pelecanus crispus	VGP			304
+GCA_030463535.1	main	Salminus brasiliensis	VGP			553
+GCA_030463565.1	main	Pelecanus crispus	VGP			304
+GCA_030490855.1	other	Poecile atricapillus	Vocal learning			247
+GCA_030490865.1	main	Poecile atricapillus	Vocal learning			247
+GCA_030684295.1	other	Stegostoma tigrinum	VGP			794
+GCA_030684315.1	main	Stegostoma tigrinum	VGP			794
+GCA_030704935.2	other	Sus scrofa	Individual		PMID: 39742300	113
+GCA_030820635.1	other	Chroicocephalus ridibundus	DToL		PMID: 40134894	324
+GCA_030848815.1	alternate	Tadarida brasiliensis	Bat1K		PMID: 38800517	136
+GCA_030848825.1	main	Tadarida brasiliensis	Bat1K		PMID: 38800517	136
+GCA_030867065.1	other	Alligator mississippiensis	VGP			401
+GCA_030867085.1	other	Liasis olivaceus	VGP			428
+GCA_030867095.1	main	Alligator mississippiensis	VGP			401
+GCA_030867105.1	main	Liasis olivaceus	VGP			428
+GCA_030867145.1	main	Opisthocomus hoazin	VGP			340
+GCA_030867165.1	other	Opisthocomus hoazin	VGP			340
+GCA_030936125.1	other	Gavia stellata	VGP			315
+GCA_030936135.1	main	Gavia stellata	VGP			315
+GCA_031001685.1	other	Erythrolamprus reginae	VGP			434
+GCA_031021085.1	other	Erythrolamprus reginae	VGP			434
+GCA_031021105.1	main	Erythrolamprus reginae	VGP			434
+GCA_031216445.1	main	Lateolabrax maculatus	Individual		PMID: 38326339	770
+GCA_031468805.1	other	Morus bassanus	VGP			310
+GCA_031468815.1	main	Morus bassanus	VGP			310
+GCA_031876245.1	alternate	Passerculus sandwichensis	VGP			234
+GCA_031876335.1	main	Hipposideros larvatus	RU-COVID19	Bat1K		180
+GCA_031877785.1	other	Strix aluco	VGP			293
+GCA_031877795.1	main	Strix aluco	VGP			293
+GCA_031878655.1	other	Tapirus indicus	VGP			120
+GCA_031878665.1	other	Thomomys bottae	CCGP			65
+GCA_031878675.1	main	Thomomys bottae	CCGP			65
+GCA_031878685.1	alternate	Hipposideros larvatus	RU-COVID19	Bat1K		180
+GCA_031878705.1	main	Tapirus indicus	VGP			120
+GCA_031885435.1	main	Passerculus sandwichensis	VGP			234
+GCA_031893025.1	other	Leptodactylus fuscus	VGP			491
+GCA_031893055.2	main	Leptodactylus fuscus	VGP			491
+GCA_032164215.2	alternate	Sternotherus odoratus	Canadian Biogenome Project			416
+GCA_032164245.2	main	Sternotherus odoratus	Canadian Biogenome Project			416
+GCA_032442605.1	alternate	Ranitomeya imitator	Hypothalamus			487
+GCA_032444005.1	main	Ranitomeya imitator	Hypothalamus			487
+GCA_032719375.1	other	Columba livia	Revive & Restore		Additional assembly PMID: 39741153	362
+GCA_033296515.1	other	Macrochelys suwanniensis	VGP			410
+GCA_033349115.1	main	Macrochelys suwanniensis	VGP			410
+GCA_033958435.1	main	Carettochelys insculpta	Individual		PMID: 38521795	403
+GCA_034619455.1	other	Leptosomus discolor	VGP	B10K		291
+GCA_034619465.1	main	Leptosomus discolor	VGP	B10K		291
+GCA_035046495.1	other	Tiliqua scincoides	hypothalamus			461
+GCA_035046505.1	main	Tiliqua scincoides	hypothalamus			461
+GCA_035047345.1	main	Bradypodion ventrale	VGP		PMID: 37847614	438
+GCA_035083965.1	main	Branchiostoma lanceolatum	VGP			824
+GCA_035084065.1	other	Hydrolagus colliei	VGP			791
+GCA_035084135.1	other	Heptranchias perlo	VGP			801
+GCA_035084215.1	main	Heptranchias perlo	VGP			801
+GCA_035084275.1	main	Hydrolagus colliei	VGP			791
+GCA_035125265.1	other	Candoia aspera	VGP			427
+GCA_035149785.1	main	Candoia aspera	VGP			427
+GCA_035149815.1	other	Branchiostoma lanceolatum	VGP			824
+GCA_035609135.1	other	Eleutherodactylus coqui	VGP			478
+GCA_035609145.1	main	Eleutherodactylus coqui	VGP			478
+GCA_035770615.1	main	Melospiza melodia melodia	VGP			230
+GCA_035771015.1	alternate	Melospiza melodia melodia	VGP			230
+GCA_036010685.1	alternate	Ammospiza maritima maritima	VGP			233
+GCA_036010745.1	other	Caloenas nicobarica	Colossal			360
+GCA_036010775.2	other	Columba livia	Revive & Restore		Additional assembly PMID: 39741153	362
+GCA_036010785.1	main	Ammospiza maritima maritima	VGP			233
+GCA_036013445.1	main	Caloenas nicobarica	Colossal			360
+GCA_036013475.2	main	Columba livia	Revive & Restore		Additional assembly PMID: 39741153	362
+GCA_036169615.1	main	Heliangelus exortis	Individual		PMID: 41732811	343
+GCA_036172335.1	other	Heliangelus exortis	Individual		PMID: 41732811	343
+GCA_036172605.1	main	Pelobates fuscus	VGP			472
+GCA_036172795.1	main	Pelodytes ibericus	VGP			473
+GCA_036250125.1	main	Dixiphia pipra	VGP			267
+GCA_036250135.1	other	Dixiphia pipra	VGP			267
+GCA_036321535.1	main	Camelus dromedarius	VGP	RU-COVID19		115
+GCA_036321565.1	other	Camelus dromedarius	VGP	RU-COVID19		115
+GCA_036365475.1	other	Amia ocellicauda	VGP			515
+GCA_036365495.1	other	Heterodontus francisci	VGP			792
+GCA_036365525.1	main	Heterodontus francisci	VGP			792
+GCA_036370855.1	main	Dromaius novaehollandiae	VGP			397
+GCA_036373705.1	main	Amia ocellicauda	VGP			515
+GCA_036417435.1	main	Inia geoffrensis	Cetacean GP	VGP		82
+GCA_036417475.1	other	Inia geoffrensis	Cetacean GP	VGP		82
+GCA_036417515.1	other	Dromaius novaehollandiae	VGP			397
+GCA_036417535.1	main	Chlamydotis macqueenii	VGP	Qatar		352
+GCA_036417665.1	main	Passer domesticus	ERGA	VGP		237
+GCA_036417845.1	main	Apteryx mantelli	VGP			398
+GCA_036417895.1	other	Passer domesticus	ERGA	VGP		237
+GCA_036417975.1	other	Apteryx mantelli	VGP			398
+GCA_036418225.1	other	Chlamydotis macqueenii	VGP	Qatar		352
+GCA_036418255.1	other	Equus caballus	VGP	Qatar, RU-COVID19		117
+GCA_036426135.1	main	Equus caballus	VGP	Qatar, RU-COVID19		117
+GCA_036784965.1	other	Salvelinus alpinus	VGP			567
+GCA_036850655.1	other	Mergus octosetaceus	VGP			391
+GCA_036850765.1	main	Saccopteryx bilineata	Bat1K		No PMID https://wellcomeopenresearch.org/articles/9-726	167
+GCA_036850925.1	alternate	Saccopteryx bilineata	Bat1K		No PMID https://wellcomeopenresearch.org/articles/9-726	167
+GCA_036850995.1	main	Saccopteryx leptura	Bat1K		No PMID https://wellcomeopenresearch.org/articles/11-92	166
+GCA_036851165.1	alternate	Saccopteryx leptura	Bat1K		No PMID https://wellcomeopenresearch.org/articles/11-92	166
+GCA_036873955.1	main	Mergus octosetaceus	VGP			391
+GCA_036971175.1	other	Narcine bancroftii	VGP			806
+GCA_036971445.1	main	Narcine bancroftii	VGP			806
+GCA_036971685.2	main	Patagioenas fasciata	Revive & Restore			361
+GCA_036971685.2	other	Patagioenas fasciata	Revive & Restore			361
+GCA_037038515.1	main	Microtus pennsylvanicus	VGP			52
+GCA_037038545.1	main	Rhynchonycteris naso	Bat1K	Paratus	PMID: 39239167	157
+GCA_037038555.1	other	Rhynchonycteris naso	Bat1K	Paratus	PMID: 39239167	157
+GCA_037038625.1	other	Fundulus diaphanus	VGP			656
+GCA_037039145.1	main	Fundulus diaphanus	VGP			656
+GCA_037039175.1	other	Microtus pennsylvanicus	VGP			52
+GCA_037157495.1	main	Lathamus discolor	VGP			275
+GCA_037157525.1	main	Molossus alvarezi 	Bat1K	Paratus	PMID: 39411461	133
+GCA_037157625.1	other	Lathamus discolor	VGP			275
+GCA_037176705.1	other	Molossus alvarezi 	Bat1K	Paratus	PMID: 39411461	133
+GCA_037176765.1	main	Anolis sagrei	VGP			436
+GCA_037176775.1	other	Anolis sagrei	VGP			436
+GCA_037176945.1	main	Latimeria chalumnae	VGP			819
+GCA_037215105.1	alternate	Latimeria chalumnae	VGP			819
+GCA_037306005.1	main	Rhinophrynus dorsalis	VGP			469
+GCA_037306015.1	other	Rhinophrynus dorsalis	VGP			469
+GCA_037893015.1	main	Macrotis lagotis	Oz Mammals Genomics	VGP		211
+GCA_037950955.1	other	Sarcoramphus papa	AmaZoomics : Genomics of Brazilian Biodiversity			303
+GCA_037962945.1	main	Sarcoramphus papa	AmaZoomics : Genomics of Brazilian Biodiversity			303
+GCA_037993035.2	main	Macaca fascicularis	T2T		PMID: 40011769	23
+GCA_038021265.1	other	Cyprinella venusta	VGP			548
+GCA_038024135.1	main	Cyprinella venusta	VGP			548
+GCA_038048845.1	main	Mixophyes fleayi	VGP			493
+GCA_038048865.1	other	Mixophyes fleayi	VGP			493
+GCA_038355195.1	main	Osmerus mordax	VGP			569
+GCA_038355625.1	alternate	Osmerus mordax	VGP			569
+GCA_038363095.4	main	Artibeus lituratus	Bat1K	Paratus	PMID: 40808701	122
+GCA_038363145.1	main	Artibeus intermedius	Bat1K	Paratus	PMID: 41312306	123
+GCA_038363175.3	other	Artibeus lituratus	Bat1K	Paratus	PMID: 40808701	122
+GCA_038363225.1	other	Artibeus intermedius	Bat1K	Paratus	PMID: 41312306	123
+GCA_038501915.1	other	Xenopus petersii	VGP			477
+GCA_038501925.1	main	Xenopus petersii	VGP			477
+GCA_039655065.1	main	Glossophaga mutica	Bat1K	Paratus	PMID: 40386544	124
+GCA_039656995.1	other	Glossophaga mutica	Bat1K	Paratus	PMID: 40386544	124
+GCA_039720425.1	other	Amazona ochrocephala 	VGP			274
+GCA_039720435.1	main	Amazona ochrocephala 	VGP			274
+GCA_039877575.1	other	Chaetodon trifascialis	Hypothalamus			733
+GCA_039877785.1	main	Chaetodon trifascialis	Hypothalamus			733
+GCA_039878515.1	other	Coturnix chinensis	VGP			369
+GCA_039878825.1	main	Coturnix chinensis	VGP			369
+GCA_039880925.1	other	Molossus nigricans	Bat1K	Paratus	PMID: 37600588	135
+GCA_039880945.1	main	Molossus nigricans	Bat1K	Paratus	PMID: 37600588	135
+GCA_039906465.1	other	Aegotheles albertisi	VGP			348
+GCA_039906515.1	main	Pseudorca crassidens	Cetacean GP	VGP		75
+GCA_039906525.1	other	Pseudorca crassidens	Cetacean GP	VGP		75
+GCA_039906565.1	main	Aegotheles albertisi	VGP			348
+GCA_040182565.1	main	Anser cygnoides	Individual			381
+GCA_040206675.1	other	Ascaphus truei	VGP			470
+GCA_040206685.1	main	Ascaphus truei	VGP			470
+GCA_040805955.1	main	Ovis aries	Individual		PMID: 39779954	102
+GCA_040807015.1	other	Struthio camelus australis	VGP			395
+GCA_040807025.1	main	Struthio camelus australis	VGP			395
+GCA_040894005.1	main	Engystomops pustulosus	VGP			490
+GCA_040894015.1	other	Engystomops pustulosus	VGP			490
+GCA_040894355.2	main	Myuchelys georgesi	Threatened Species Initiative (TSI)		No PMID https://conbio.onlinelibrary.wiley.com/doi/10.1111/csp2.13204	422
+GCA_040937895.1	alternate	Hyperolius riggenbachi	VGP			480
+GCA_040937935.1	main	Hyperolius riggenbachi	VGP			480
+GCA_040938575.1	main	Ambystoma mexicanum	VGP			503
+GCA_040939495.1	alternate	Protopterus annectens	VGP		PMID: 39143221	820
+GCA_040939525.1	main	Protopterus annectens	VGP		PMID: 39143221	820
+GCA_040954595.2	other	Balanoglossus misakiensis	Individual			837
+GCA_040954625.2	main	Balanoglossus misakiensis	Individual			837
+GCA_040954835.1	main	Lepisosteus oculatus	VGP			516
+GCA_040954845.1	other	Lepisosteus oculatus	VGP			516
+GCA_040955645.1	other	Lycaon pictus	Yggdrasil		PMID: 39316562	195
+GCA_040955705.1	main	Lycaon pictus	Yggdrasil		PMID: 39316562	195
+GCA_041735815.1	main	Capra hircus	Individual		PMID: 39567477	105
+GCA_041753875.1	main	Acanthopagrus schlegelii	Individual		PMID: 40016269	758
+GCA_041834305.1	main	Megaptera novaeangliae	Individual		PMID: 39389970	89
+GCA_041902795.1	main	Electrophorus electricus	Individual	VGP	PMID: 40167991	550
+GCA_041903045.1	main	Epinephelus lanceolatus	Individual		PMID: 39695150	718
+GCA_042242105.1	main	Pempheris klunzingeri	Minderoo OceanOmics			768
+GCA_042242115.1	other	Arripis georgiana	Minderoo OceanOmics			621
+GCA_042242125.1	other	Pempheris klunzingeri	Minderoo OceanOmics			768
+GCA_042242135.1	main	Arripis georgiana	Minderoo OceanOmics			621
+GCA_042477335.2	main	Ovis canadensis	Ruminant T2T			101
+GCA_043159975.1	main	Macaca nemestrina	Allen Institute			24
+GCA_043161795.1	other	Macaca nemestrina	Allen Institute			24
+GCA_043250585.1	alternate	Sebastes fasciatus	VGP			781
+GCA_043250625.1	main	Sebastes fasciatus	VGP			781
+GCA_043290065.1	other	Rhynchocyon petersi	VGP			9
+GCA_043290085.1	main	Rhynchocyon petersi	VGP			9
+GCA_043640875.1	other	Enoplosus armatus	Minderoo OceanOmics			685
+GCA_043641665.1	main	Enoplosus armatus	Minderoo OceanOmics			685
+GCA_043727795.1	alternate	Aselliscus stoliczkanus	Bat1K		PMID: 32699395	182
+GCA_043727835.1	main	Aselliscus stoliczkanus	Bat1K		PMID: 32699395	182
+GCA_043727925.1	alternate	Rhinolophus affinis	Bat1K		PMID: 39880942	173
+GCA_043727955.1	other	Hipposideros larvatus	RU-COVID19	Bat1K		180
+GCA_043728055.1	alternate	Rhinolophus trifoliatus	Bat1K		PMID: 39880942	171
+GCA_043728065.1	main	Rhinolophus affinis	Bat1K		PMID: 39880942	173
+GCA_043728145.1	main	Rhinolophus trifoliatus	Bat1K		PMID: 39880942	171
+GCA_043748575.1	main	Rhinolophus perniger lanosus	Bat1K		PMID: 39880942	174
+GCA_043748605.1	alternate	Mops condylurus	Bat1K		PMID: 39880942	137
+GCA_043748645.2	main	Mops condylurus	Bat1K		PMID: 39880942	137
+GCA_043748905.1	alternate	Rhinolophus perniger lanosus	Bat1K		PMID: 39880942	174
+GCA_043880225.1	alternate	Doryrhina cyclops	Bat1K		PMID: 32699395	181
+GCA_043880285.1	main	Doryrhina cyclops	Bat1K		PMID: 32699395	181
+GCA_043880365.1	alternate	Rhinolophus yonghoiseni	Bat1K		PMID: 39880942	172
+GCA_043880425.1	main	Rhinolophus yonghoiseni	Bat1K		PMID: 39880942	172
+GCA_043880455.1	alternate	Rhinopoma microphyllum	Bat1K		PMID: 32699395	183
+GCA_043880535.1	alternate	Megaderma spasma	Bat1K		PMID: 32699395	185
+GCA_043880545.1	main	Rhinopoma microphyllum	Bat1K		PMID: 32699395	183
+GCA_043880595.1	main	Megaderma spasma	Bat1K		PMID: 32699395	185
+GCA_044231645.1	other	Neosynchiropus ocellatus	Yggdrasil			789
+GCA_044231665.1	main	Neosynchiropus ocellatus	Yggdrasil			789
+GCA_044231675.1	main	Synchiropus picturatus	Yggdrasil			790
+GCA_044231685.1	other	Synchiropus picturatus	Yggdrasil			790
+GCA_044704955.1	main	Pristiophorus japonicus	VGP			805
+GCA_044704965.1	other	Pristiophorus japonicus	VGP			805
+GCA_045345405.1	main	Guaruba guaruba	AmaZoomics : Genomics of Brazilian Biodiversity			276
+GCA_045345505.1	other	Morphnus guianensis	AmaZoomics : Genomics of Brazilian Biodiversity			298
+GCA_045345515.1	main	Morphnus guianensis	AmaZoomics : Genomics of Brazilian Biodiversity			298
+GCA_045362485.1	other	Lethrinus nebulosus	Minderoo OceanOmics			759
+GCA_045362495.1	main	Lethrinus nebulosus	Minderoo OceanOmics			759
+GCA_045363885.1	other	Pristipomoides typus	Minderoo OceanOmics			736
+GCA_045363895.1	main	Pristipomoides typus	Minderoo OceanOmics			736
+GCA_045364785.1	other	Podocnemis expansa	Amazoomics : Genomics of Brazilian Biodiversity			425
+GCA_045364795.1	main	Willisornis vidua	AmaZoomics : Genomics of Brazilian Biodiversity			268
+GCA_045364805.1	other	Willisornis vidua	AmaZoomics : Genomics of Brazilian Biodiversity			268
+GCA_045364815.1	main	Podocnemis expansa	Amazoomics : Genomics of Brazilian Biodiversity			425
+GCA_045519325.1	other	Guaruba guaruba	AmaZoomics : Genomics of Brazilian Biodiversity			276
+GCA_045781085.1	main	Pangshura tecta	VGP			415
+GCA_045781095.1	other	Pangshura tecta	VGP			415
+GCA_045843765.1	other	Urocitellus parryii	Allen Institute			38
+GCA_045843805.1	main	Urocitellus parryii	Allen Institute			38
+GCA_046126795.1	main	Dibamus smithi	VGP			464
+GCA_046126825.1	other	Dibamus smithi	VGP			464
+GCA_046129645.1	other	Cyanocitta cristata	Vocal learning			264
+GCA_046129655.1	main	Cyanocitta cristata	Vocal learning			264
+GCA_046129695.1	main	Lonchura striata domestica	VGP			222
+GCA_046129705.1	other	Lonchura striata domestica	VGP			222
+GCA_046255685.1	main	Amblyopsis spelaea	VGP			583
+GCA_046255725.1	other	Amblyopsis spelaea	VGP			583
+GCA_046562875.1	other	Panthera onca	AmaZoomics : Genomics of Brazilian Biodiversity			201
+GCA_046562875.2	main	Panthera onca	AmaZoomics : Genomics of Brazilian Biodiversity			201
+GCA_046562895.1	main	Trichechus inunguis	Amazoomics : Genomics of Brazilian Biodiversity			8
+GCA_046562985.1	other	Trichechus inunguis	Amazoomics : Genomics of Brazilian Biodiversity			8
+GCA_047301625.1	main	Choerodon schoenleinii	Individual		PMID: 40164629	700
+GCA_047511565.1	main	Polymixia lowei	VGP			592
+GCA_047511595.1	other	Polymixia lowei	VGP			592
+GCA_047511605.1	other	Castor canadensis	VGP			66
+GCA_047511655.2	main	Castor canadensis	VGP			66
+GCA_047511675.1	main	Marmota flaviventris	Cohen Lab			41
+GCA_047512175.1	other	Marmota flaviventris	Cohen Lab			41
+GCA_047715955.1	other	Bradypodion pumilum	VGP		PMID: 37847614	437
+GCA_047715975.2	main	Bradypodion pumilum	VGP		PMID: 37847614	437
+GCA_047774235.1	other	Zonotrichia albicollis	Vocal learning			236
+GCA_047830755.1	main	Zonotrichia albicollis	Vocal learning			236
+GCA_047922975.1	other	Eudromia elegans	Yggdrasil			396
+GCA_047922985.1	main	Eudromia elegans	Yggdrasil			396
+GCA_048126345.2	main	Notoryctes typhlops	Oz Mammals Genomics			215
+GCA_048126635.1	main	Spinachia spinachia	Yggdrasil			786
+GCA_048126745.1	main	Dama dama	Yggdrasil			109
+GCA_048127045.1	other	Dama dama	Yggdrasil			109
+GCA_048127205.1	other	Spinachia spinachia	Yggdrasil			786
+GCA_048128715.1	other	Symphorus nematophorus	Minderoo OceanOmics			738
+GCA_048128725.1	main	Symphorus nematophorus	Minderoo OceanOmics			738
+GCA_048128805.1	main	Centroberyx gerrardi	Minderoo OceanOmics			595
+GCA_048129025.1	other	Caesio teres	Minderoo OceanOmics			739
+GCA_048129055.1	main	Caesio teres	Minderoo OceanOmics			739
+GCA_048129065.1	other	Epinephelus rankini	Minderoo OceanOmics			717
+GCA_048129085.1	other	Centroberyx gerrardi	Minderoo OceanOmics			595
+GCA_048129235.1	main	Epinephelus rankini	Minderoo OceanOmics			717
+GCA_048164845.1	other	Canis lupus baileyi	Revive & Restore		PMID: 34926833	193
+GCA_048164855.1	main	Canis lupus baileyi	Revive & Restore		PMID: 34926833	193
+GCA_048301445.1	main	Syngnathus typhle	Yggdrasil			611
+GCA_048301465.1	main	Aulostomus maculatus	Yggdrasil			614
+GCA_048301475.1	other	Aulostomus maculatus	Yggdrasil			614
+GCA_048301585.1	main	Rhinogobio nasutus	Individual		PMID: 40113806	549
+GCA_048301605.1	other	Syngnathus typhle	Yggdrasil			611
+GCA_048338725.1	main	Sus scrofa	Individual		PMID: 39742300	113
+GCA_048537225.1	main	Polymixia cf. hollisterae	Minderoo OceanOmics			593
+GCA_048537235.1	other	Polymixia cf. hollisterae	Minderoo OceanOmics			593
+GCA_048544195.1	other	Menidia menidia	Yggdrasil			662
+GCA_048544215.1	other	Coilia mystus	Yggdrasil			533
+GCA_048544225.1	main	Coilia mystus	Yggdrasil			533
+GCA_048564805.1	main	Bassozetus sp. 2 HX-2024	Individual	Deep-sea fishes	PMID: 40054449	599
+GCA_048565335.1	other	Mantella aurantiaca	VGP			496
+GCA_048565345.1	main	Mantella aurantiaca	VGP			496
+GCA_048565385.1	main	Saimiri boliviensis	Allen Institute			26
+GCA_048565415.1	alternate	Saimiri boliviensis	Allen Institute			26
+GCA_048569125.1	main	Diretmus argenteus	VGP			684
+GCA_048569135.1	other	Diretmus argenteus	VGP			684
+GCA_048569465.1	other	Anomaloglossus baeobatrachus	VGP			489
+GCA_048569485.1	main	Anomaloglossus baeobatrachus	VGP			489
+GCA_048593225.1	main	Sarcophilus harrisii	Colossal			213
+GCA_048593235.1	main	Sminthopsis crassicaudata	Colossal			212
+GCA_048593245.1	other	Dasyurus maculatus	Colossal			214
+GCA_048593285.1	main	Dasyurus maculatus	Colossal			214
+GCA_048593295.1	other	Sminthopsis crassicaudata	Colossal			212
+GCA_048593325.1	other	Sarcophilus harrisii	Colossal			213
+GCA_048593335.1	other	Macropus eugenii	VGP			209
+GCA_048593345.1	other	Macropus eugenii	VGP			209
+GCA_048628825.1	main	Menidia menidia	Yggdrasil			662
+GCA_048771865.1	other	Ctenodactylus gundi	VGP			34
+GCA_048771875.1	main	Ctenodactylus gundi	VGP			34
+GCA_048771995.1	main	Taeniopygia guttata	VGP			221
+GCA_048772025.1	other	Taeniopygia guttata	VGP			221
+GCA_048772815.1	main	Callospermophilus lateralis	Cohen Lab			40
+GCA_048772825.1	other	Callospermophilus lateralis	Cohen Lab			40
+GCA_048934315.1	main	Petromyzon marinus	VGP		PMID: 36930644	822
+GCA_048941845.1	alternate	Petromyzon marinus	VGP		PMID: 36930644	822
+GCA_049082045.1	other	Cristiceps australis	Minderoo OceanOmics			679
+GCA_049082185.1	main	Cristiceps australis	Minderoo OceanOmics			679
+GCA_049354655.1	other	Callithrix jacchus	VGP		PMID: 33910227	25
+GCA_049354715.1	main	Callithrix jacchus	VGP		PMID: 33910227	25
+GCA_049999965.1	main	Hydromedusa tectifera	VGP			423
+GCA_049999975.1	alternate	Hydromedusa tectifera	VGP			423
+GCA_050000005.2	main	Podocnemis unifilis	VGP			426
+GCA_050000025.2	alternate	Podocnemis unifilis	VGP			426
+GCA_050000045.1	other	Neotoma floridana smalli	Revive & Restore	USFW		58
+GCA_050000055.1	main	Neotoma floridana smalli	Revive & Restore	USFW		58
+GCA_050000095.2	main	Indotestudo elongata	VGP	Bronx Zoo		420
+GCA_050000115.1	other	Indotestudo elongata	VGP	Bronx Zoo		420
+GCA_050436865.1	other	Sphyraena novaehollandiae	Minderoo OceanOmics			644
+GCA_050436885.1	main	Sphyraena novaehollandiae	Minderoo OceanOmics			644
+GCA_050613895.1	other	Squalus suckleyi	VGP			802
+GCA_050613905.1	main	Squalus suckleyi	VGP			802
+GCA_050624435.1	main	Tenrec ecaudatus	VGP			10
+GCA_050624465.1	other	Tenrec ecaudatus	VGP			10
+GCA_050655435.1	main	Gardnerycteris keenani	Bat1K	Paratus		131
+GCA_050655445.1	other	Gardnerycteris keenani	Bat1K	Paratus		131
+GCA_050947425.1	main	Spheniscus demersus	VGP	Bronx Zoo		314
+GCA_050947455.1	main	Rhinoderma darwinii	VGP			481
+GCA_050947465.1	other	Rhinoderma darwinii	VGP			481
+GCA_050947505.1	other	Spheniscus demersus	VGP	Bronx Zoo		314
+GCA_051107205.1	main	Micronycteris microtis	Bat1K	Paratus		126
+GCA_051107335.1	other	Micronycteris microtis	Bat1K	Paratus		126
+GCA_051107435.1	main	Chaetodon auriga	Hypothalamus			734
+GCA_051107495.1	other	Chaetodon auriga	Hypothalamus			734
+GCA_051107505.1	main	Platyrrhinus helleri	Bat1K	Paratus		127
+GCA_051107545.1	other	Platyrrhinus helleri	Bat1K	Paratus		127
+GCA_051107565.1	main	Dermanura phaeotis	Bat1K	Paratus		132
+GCA_051107595.1	other	Dermanura phaeotis	Bat1K	Paratus		132
+GCA_051307065.1	other	Lophostoma evotis	Bat1K	Paratus		125
+GCA_051307075.1	main	Lophostoma evotis	Bat1K	Paratus		125
+GCA_051307085.1	main	Carollia sowelli	Bat1K	Paratus		130
+GCA_051307135.1	other	Carollia sowelli	Bat1K	Paratus		130
+GCA_051311595.1	alternate	Pelomedusa somalica	VGP			424
+GCA_051311615.1	main	Pelomedusa somalica	VGP			424
+GCA_051311805.1	main	Agelaius phoeniceus	Vocal learning	Brood Parasitic		254
+GCA_051312515.2	main	Anniella stebbinsi	CCGP			442
+GCA_051312545.2	other	Anniella stebbinsi	CCGP			442
+GCA_051348685.1	other	Agelaius phoeniceus	Vocal learning	Brood Parasitic		254
+GCA_051348885.1	other	Ranitomeya variabilis	Hypothalamus			488
+GCA_051348905.1	main	Ranitomeya variabilis	Hypothalamus			488
+GCA_051427945.1	main	Peponocephala electra	Individual		PMID: 36146916	76
+GCA_051427955.1	other	Peponocephala electra	Individual		PMID: 36146916	76
+GCA_051911805.1	other	Elephas maximus indicus	VGP	Colossal		4
+GCA_051911825.1	main	Elephas maximus indicus	VGP	Colossal		4
+GCA_052040795.1	main	Danio rerio	VGP		PMID: 40909362; PMID: 41783605	536
+GCA_052056845.1	other	Sturnus vulgaris	Vocal learning			257
+GCA_052056855.1	main	Sturnus vulgaris	Vocal learning			257
+GCA_052094955.1	main	Ictidomys tridecemlineatus	Cohen Lab			42
+GCA_052094965.1	other	Ictidomys tridecemlineatus	Cohen Lab			42
+GCA_052324695.1	main	Turdus migratorius	Vocal learning			244
+GCA_052324735.1	other	Turdus migratorius	Vocal learning			244
+GCA_052324805.2	main	Spirinchus thaleichthys	VGP			571
+GCA_052575425.1	other	Chitra chitra	VGP			421
+GCA_052575445.1	main	Chitra chitra	VGP			421
+GCA_053478255.2	main	Pseudacris triseriata	Individual			486
+GCA_054051235.1	other	Chalcostigma stanleyi	Yggdrasil			344
+GCA_054051245.1	main	Chalcostigma stanleyi	Yggdrasil			344
+GCA_054054645.1	main	Sitta carolinensis	Vocal learning			253
+GCA_054054655.1	other	Sitta carolinensis	Vocal learning			253
+GCA_054083975.1	main	Fejervarya limnocharis	VGP			494
+GCA_054084005.1	other	Fejervarya limnocharis	VGP			494
+GCA_054084025.1	main	Thalassoma bifasciatum	VGP			699
+GCA_054084055.1	other	Thalassoma bifasciatum	VGP			699
+GCA_054084125.1	main	Copsychus sechellarum	Individual			249
+GCA_054084135.1	other	Copsychus sechellarum	Individual			249
+GCA_054099655.1	main	Dermatemys mawii	VGP			411
+GCA_054099715.1	other	Dermatemys mawii	VGP			411
+GCA_054099735.1	main	Cephalophus zebra	Colossal			104
+GCA_054099755.1	other	Cephalophus zebra	Colossal			104
+GCA_054099775.1	main	Steatornis caripensis	VGP			350
+GCA_054099845.1	other	Steatornis caripensis	VGP			350
+GCA_054100245.1	other	Pempheris schomburgkii	VGP			769
+GCA_054100275.1	main	Pempheris schomburgkii	VGP			769
+GCA_054100575.1	other	Salvelinus alpinus	VGP			567
+GCA_054100595.1	main	Salvelinus alpinus	VGP			567
+GCA_054100705.1	main	Eptesicus chiriquinus	Bat1k	Paratus		162
+GCA_054131545.1	main	Leptobrachium boringii	Individual			471
+GCA_054371575.1	other	Giraffa tippelskirchi	Ruminant T2T			112
+GCA_054371585.1	main	Giraffa tippelskirchi	Ruminant T2T			112
+GCA_054644135.1	alternate	Aechmophorus clarkii	Yggdrasil			365
+GCA_054644155.1	main	Aechmophorus clarkii	Yggdrasil			365
+GCA_054644205.1	main	Lestoros inca	VGP			218
+GCA_054644215.1	other	Lestoros inca	VGP			218
+GCA_054644295.1	main	Miniopterus natalensis	Bat1k	Paratus		165
+GCA_054644305.1	other	Miniopterus natalensis	Bat1k	Paratus		165
+GCA_054644445.1	other	Eptesicus furinalis	Bat1K	Paratus		155
+GCA_054644455.1	main	Eptesicus furinalis	Bat1K	Paratus		155
+GCA_054645015.1	main	Rhinolophus clivosus	Bat1K	Paratus		175
+GCA_054645025.1	other	Rhinolophus clivosus	Bat1K	Paratus		175
+GCA_054668515.1	other	Spea multiplicata	VGP			475
+GCA_054668525.1	main	Spea multiplicata	VGP			475
+GCA_054668615.1	other	Myoxocephalus scorpius	Individual			785
+GCA_054668685.1	main	Myoxocephalus scorpius	Individual			785
+GCA_054668755.1	other	Orycteropus afer	VGP			12
+GCA_054668785.1	main	Orycteropus afer	VGP			12
+GCA_054824465.1	main	Haplochromis burtoni	VGP			650
+GCA_054824495.1	other	Haplochromis burtoni	VGP			650
+GCA_054824725.1	main	Amblysomus hottentotus	VGP			11
+GCA_054824785.1	other	Amblysomus hottentotus	VGP			11
+GCA_054824845.1	main	Rucervus eldii thamin	VGP	Bronx Zoo		110
+GCA_054824865.1	other	Rucervus eldii thamin	VGP	Bronx Zoo		110
+GCA_054824895.1	main	Leontopithecus rosalia	VGP	Bronx Zoo		28
+GCA_054824925.1	main	Ia io	Bat1k	Paratus		163
+GCA_054824955.1	other	Leontopithecus rosalia	VGP	Bronx Zoo		28
+GCA_054824975.1	other	Ia io	Bat1k	Paratus		163
+GCA_054824995.1	main	Myotis tricolor	Paratus	Bat1K		144
+GCA_054825045.1	other	Myotis tricolor	Paratus	Bat1K		144
+GCA_054825065.1	other	Cyprinella lutrensis	VGP			547
+GCA_054825075.1	main	Cyprinella lutrensis	VGP			547
+GCA_054825085.1	other	Crocodylus niloticus	VGP			400
+GCA_054850865.1	main	Sebastes mentella	VGP			782
+GCA_054850875.1	main	Pseudopleuronectes americanus	VGP			630
+GCA_054850885.1	other	Pseudopleuronectes americanus	VGP			630
+GCA_054851115.1	other	Sebastes mentella	VGP			782
+GCA_054851125.1	main	Prochilodus lineatus	VGP			554
+GCA_054851135.1	other	Prochilodus lineatus	VGP			554
+GCA_054851365.1	main	Saguinus oedipus	VGP	Bronx Zoo		27
+GCA_054851435.1	other	Saguinus oedipus	VGP	Bronx Zoo		27
+GCA_054851445.1	main	Datnioides polota	VGP			735
+GCA_054855685.1	main	Sturnira parvidens	Bat1K	Paratus		128
+GCA_054855695.1	other	Sturnira parvidens	Bat1K	Paratus		128
+GCA_054855975.1	other	Myotis nesopolus	Paratus	Bat1K		145
+GCA_054855985.1	main	Myotis nesopolus	Paratus	Bat1K		145
+GCA_054855995.1	main	Capra nubiana	VGP	Bronx Zoo		106
+GCA_054856215.1	other	Capra nubiana	VGP	Bronx Zoo		106
+GCA_054883175.1	other	Datnioides polota	VGP			735
+GCA_054883215.1	main	Axis porcinus	VGP	Bronx Zoo		111
+GCA_054883225.1	other	Axis porcinus	VGP	Bronx Zoo		111
+GCA_054954115.1	main	Crocodylus niloticus	VGP			400
+GCA_054954145.1	other	Scaphiopus couchii	Individual			476
+GCA_054954225.1	main	Scaphiopus couchii	Individual			476
+GCA_055470875.1	main	Eleutherodactylus marnockii	VGP			479
+GCA_055470885.1	other	Eleutherodactylus marnockii	VGP			479
+GCA_055470965.1	main	Sayornis phoebe	Vocal learning			269
+GCA_055471065.1	main	Atractosteus spatula	Individual			517
+GCA_055471145.1	other	Carcharias taurus	VGP			797
+GCA_055471155.1	main	Carcharias taurus	VGP			797
+GCA_055471165.1	main	Potamotrygon marinae	VGP			817
+GCA_055471215.1	other	Potamotrygon marinae	VGP			817
+GCA_055504755.1	other	Atractosteus spatula	Individual			517
+GCA_055691255.1	other	Acipenser naccarii	VGP			514
+GCA_055691285.1	other	Acipenser naccarii	VGP			514
+GCA_055691345.2	main	Acipenser naccarii	VGP			514
+GCA_055691465.1	other	Acipenser naccarii	VGP			514
+GCA_055754725.1	main	Baeolophus bicolor	Vocal learning			255
+GCA_055755675.1	other	Galeorhinus galeus	Minderoo OceonOmics			800
+GCA_055755705.1	main	Galeorhinus galeus	Minderoo OceonOmics			800
+GCA_055761795.1	other	Baeolophus bicolor	Vocal learning			255
+GCA_055761895.1	main	Rhinopoma cystops	Paratus	Bat1K		184
+GCA_055761905.1	other	Rhinopoma cystops	Paratus	Bat1K		184
+GCA_055764355.1	main	Serinus canaria	Vocal learning			226
+GCA_055764365.1	other	Serinus canaria	Vocal learning			226
+GCA_056363655.1	other	Pteropus rufus	Bat1K			179
+GCA_056363735.1	main	Vicugna pacos	VGP	RU-COVID19		116
+GCA_056363805.1	other	Vicugna pacos	VGP	RU-COVID19		116
+GCA_056363885.1	main	Pteropus rufus	Bat1K			179
+GCA_056363955.1	main	Pteronotus mesoamericanus	Paratus	Bat1K		168
+GCA_056506755.1	main	Choerodon rubescens	Minderoo OceanOmics			701
+GCA_056506795.1	other	Pristigenys meyeri	Minderoo OceanOmics			746
+GCA_056506805.1	main	Pristigenys meyeri	Minderoo OceanOmics			746
+GCA_056506855.1	main	Girella zebra	Minderoo OceanOmics			687
+GCA_056506865.1	other	Heteroscarus acroptilus	Minderoo OceanOmics			706
+GCA_056506875.1	main	Heteroscarus acroptilus	Minderoo OceanOmics			706
+GCA_056506975.1	other	Trachinops noarlungae	Minderoo OceanOmics			646
+GCA_056507015.1	main	Trachinops noarlungae	Minderoo OceanOmics			646
+GCA_056507025.1	other	Lutjanus erythropterus	Minderoo OceanOmics			737
+GCA_056507045.1	main	Lutjanus erythropterus	Minderoo OceanOmics			737
+GCA_056507075.1	other	Lethrinus laticaudatus	Minderoo OceanOmics			760
+GCA_056507095.1	main	Lethrinus laticaudatus	Minderoo OceanOmics			760
+GCA_056512365.2	other	Pseudacris triseriata	Individual			486
+GCA_056748185.1	other	Ranzania laevis	Minderoo OceanOmics			765
+GCA_056748195.1	main	Ranzania laevis	Minderoo OceanOmics			765
+GCA_056776265.1	other	Albula glossodonta	VGP			519
+GCA_056783565.1	main	Hiodon alosoides	VGP			527
+GCA_056783615.1	other	Hiodon alosoides	VGP			527
+GCA_056783625.1	main	Spizella passerina	Vocal learning			235
+GCA_056783665.1	main	Albula glossodonta	VGP			519
+GCA_056824485.1	main	Stylephorus chordatus	VGP			585
+GCA_056824565.1	other	Stylephorus chordatus	VGP			585
+GCA_056824585.1	main	Alepocephalus tenebrosus	VGP			534
+GCA_056824615.1	other	Alepocephalus tenebrosus	VGP			534
+GCA_057127535.1	other	Rhinotyphlops lalandei	AfricaBP			435
+GCA_057127545.1	main	Rhinotyphlops lalandei	AfricaBP			435
+GCA_057128415.1	other	Mustela nivalis vulgaris	DToL			189
+GCA_057128425.1	other	Mustela nivalis vulgaris	DToL			189
+GCA_057381415.1	main	Spinus tristis	Vocal learning			227
+GCA_057381485.1	other	Spinus tristis	Vocal learning			227
+GCA_057427925.1	other	Dumetella carolinensis	Vocal learning			250
+GCA_057427935.1	main	Dumetella carolinensis	Vocal learning			250
+GCA_057427945.1	main	Rhinolophus darlingi	Bat1K	Paratus		177
+GCA_057428245.1	main	Rhinolophus blasii	Bat1K	Paratus		176
+GCA_057428265.1	other	Rhinolophus darlingi	Bat1K	Paratus		177
+GCA_057428315.1	other	Rhinolophus blasii	Bat1K	Paratus		176
+GCA_057560355.1	main	Molothrus ater	Vocal learning			256
+GCA_057657725.1	other	Spirinchus thaleichthys	VGP			571
+GCA_057657745.1	other	Molothrus ater	Vocal learning			256
+GCA_057657765.1	other	Spirinchus thaleichthys	VGP			571
+GCA_057657785.1	other	Alligator mississippiensis	VGP			401
+GCA_057657805.1	other	Alligator mississippiensis	VGP			401
+GCA_057657825.1	main	Tamiasciurus hudsonicus	Longevity Consortium			43
+GCA_057657875.1	other	Tamiasciurus hudsonicus	Longevity Consortium			43
+GCA_057814795.1	other	Myioborus ornatus	Individual			243
+GCA_057814835.1	main	Myioborus ornatus	Individual			243
+GCA_057816225.1	other	Butorides sundevalli	Galapagos Genome Project			305
+GCA_057816235.1	main	Butorides sundevalli	Galapagos Genome Project			305
+GCA_057816365.1	other	Troglodytes aedon	Vocal learning			252
+GCA_057876635.1	main	Oligoryzomys nigripes	Individual			60
+GCA_057876665.1	other	Oligoryzomys nigripes	Individual			60
+GCA_057876775.1	other	Echinorhinus cookei 	VGP			803
+GCA_057876845.1	main	Melanonus zugmayeri	VGP			590
+GCA_057876975.1	main	Equus grevyi	Individual, Google			118
+GCA_057877015.1	other	Melanonus zugmayeri	VGP			590
+GCA_057877045.1	main	Echinorhinus cookei 	VGP			803
+GCA_057877195.1	other	Equus grevyi	Individual, Google			118
+GCA_057877285.1	other	Babyrousa celebensis	VGP	Colossal		114
+GCA_057877385.1	main	Peromyscus gossypinus allapaticola	Revive & Restore			57
+GCA_057877455.1	other	Peromyscus gossypinus allapaticola	Revive & Restore			57
+GCA_057888715.1	main	Myotis pilosatibialis	Paratus	Bat1K		146
+GCA_057888765.1	other	Myotis pilosatibialis	Paratus	Bat1K		146
+GCA_057917895.1	main	Troglodytes aedon	Vocal learning			252
+GCA_057927545.1	main	Babyrousa celebensis	VGP	Colossal		114
+GCA_057929095.1	other	Liasis olivaceus	VGP			428
+GCA_057929265.1	other	Liasis olivaceus	VGP			428
+GCA_057930835.1	other	Tamiasciurus hudsonicus	Longevity Consortium			43
+GCA_057931045.1	main	Polyacanthonotus merretti	VGP			520
+GCA_057931055.1	other	Tamiasciurus hudsonicus	Longevity Consortium			43
+GCA_057931065.1	other	Polyacanthonotus merretti	VGP			520
+GCA_057945245.1	other	Myotis sodalis	Revive & Restore			147
+GCA_057945255.1	main	Myotis sodalis	Revive & Restore			147
+GCA_057945655.1	other	Zapus hudsonius preblei	Revive & Restore			62
+GCA_057945845.1	main	Zapus hudsonius preblei	Revive & Restore			62
+GCA_057945945.1	other	Zapus hudsonius preblei	Revive & Restore			62
+GCA_057945955.1	other	Zapus hudsonius preblei	Revive & Restore			62
+GCA_057946115.1	main	Platysternon megacephalum	VGP			417
+GCA_057946265.1	other	Platysternon megacephalum	VGP			417
+GCA_058130095.1	main	Emberiza tahapisi	Yggdrasil			228
+GCA_058130105.1	alternate	Emberiza tahapisi	Yggdrasil			228
+GCA_900246225.5	other	Astatotilapia calliptera	DToL		PMID: 33911273	648
+GCA_900324465.3	main	Anabas testudineus	VGP		PMID: 33911273	623
+GCA_900324485.3	main	Mastacembelus armatus	VGP		PMID: 33911273	622
+GCA_900496995.4	main	Aquila chrysaetos chrysaetos	Sanger 25G		PMID: 34671705	295
+GCA_900634415.1	main	Cottoperca gobio	VGP		PMID: 33911273	708
+GCA_900634435.1	alternate	Cottoperca gobio	VGP		PMID: 33911273	708
+GCA_900634625.2	main	Parambassis ranga	VGP			645
+GCA_900634775.2	main	Gouania willdenowi	VGP		PMID: 33911273	775
+GCA_900634795.4	main	Betta splendens	VGP		PMID: 35263139	624
+GCA_900650485.1	alternate	Anabas testudineus	VGP		PMID: 33911273	623
+GCA_900650505.1	alternate	Gouania willdenowi	VGP		PMID: 33911273	775
+GCA_900651595.1	alternate	Parambassis ranga	VGP			645
+GCA_900651605.2	alternate	Betta splendens	VGP		PMID: 35263139	624
+GCA_900700345.2	alternate	Denticeps clupeoides	VGP			529
+GCA_900700375.2	main	Denticeps clupeoides	VGP			529
+GCA_900700395.1	alternate	Mastacembelus armatus	VGP		PMID: 33911273	622
+GCA_900700845.3	alternate	Erpetoichthys calabaricus	VGP			512
+GCA_900747795.4	main	Erpetoichthys calabaricus	VGP			512
+GCA_900880675.2	main	Sparus aurata	VGP			750
+GCA_900880695.1	alternate	Sparus aurata	VGP			750
+GCA_900963305.2	main	Echeneis naucrates	VGP			642
+GCA_900963505.1	alternate	Echeneis naucrates	VGP			642
+GCA_900964775.1	main	Scleropages formosus	VGP			528
+GCA_900964985.2	alternate	Scleropages formosus	VGP			528
+GCA_901000725.3	main	Takifugu rubripes	VGP			764
+GCA_901000745.3	alternate	Takifugu rubripes	VGP			764
+GCA_901001135.2	main	Rhinatrema bivittatum	VGP		PMID: 33911273	509
+GCA_901001165.2	main	Salmo trutta	Sanger 25G		PMID: 34632087	566
+GCA_901001175.1	alternate	Rhinatrema bivittatum	VGP		PMID: 33911273	509
+GCA_901699155.2	main	Streptopelia turtur	Sanger 25G		PMID: 39021440	357
+GCA_901699165.2	alternate	Streptopelia turtur	Sanger 25G		PMID: 39021440	357
+GCA_901709675.2	main	Syngnathus acus	VGP		PMID: 38868629	610
+GCA_901709685.1	alternate	Syngnathus acus	VGP		PMID: 38868629	610
+GCA_901765095.2	main	Microcaecilia unicolor	VGP		PMID: 37194566	510
+GCA_901765105.1	alternate	Microcaecilia unicolor	VGP		PMID: 37194566	510
+GCA_902148815.1	alternate	Myripristis murdjan	VGP			596
+GCA_902148825.1	alternate	Sphaeramia orbicularis	VGP			772
+GCA_902148835.1	alternate	Salarias fasciatus	VGP			671
+GCA_902148845.1	main	Salarias fasciatus	VGP			671
+GCA_902148855.1	main	Sphaeramia orbicularis	VGP			772
+GCA_902150065.1	main	Myripristis murdjan	VGP			596
+GCA_902153765.2	alternate	Aquila chrysaetos chrysaetos	Sanger 25G		PMID: 34671705	295
+GCA_902167395.1	alternate	Gadus morhua	VGP		PMID: 39224768	586
+GCA_902167405.1	main	Gadus morhua	VGP		PMID: 39224768	586
+GCA_902362175.1	alternate	Chanos chanos	VGP			535
+GCA_902362185.1	main	Chanos chanos	VGP			535
+GCA_902459445.1	alternate	Asterias rubens	Sanger 25G project			836
+GCA_902459465.3	main	Asterias rubens	Sanger 25G project			836
+GCA_902459495.1	alternate	Geotrypetes seraphini	VGP		PMID: 37194566	511
+GCA_902459505.2	main	Geotrypetes seraphini	VGP		PMID: 37194566	511
+GCA_902500245.1	alternate	Thalassophryne amazonica	VGP			600
+GCA_902500255.1	main	Thalassophryne amazonica	VGP			600
+GCA_902653095.1	alternate	Lutra lutra	Sanger 25G		PMID: 32258427	186
+GCA_902655055.2	main	Lutra lutra	Sanger 25G		PMID: 32258427	186
+GCA_902685475.1	alternate	Sciurus carolinensis 	Sanger 25G		PMID: 33215047	37
+GCA_902685485.1	alternate	Sciurus vulgaris	Sanger 25G		PMID: 32587897	36
+GCA_902686445.2	main	Sciurus carolinensis 	Sanger 25G		PMID: 33215047	37
+GCA_902686455.2	main	Sciurus vulgaris	Sanger 25G		PMID: 32587897	36
+GCA_902713425.2	main	Acipenser ruthenus	VGP			513
+GCA_902713435.2	other	Acipenser ruthenus	VGP			513
+GCA_902713615.2	main	Scyliorhinus canicula	Sanger 25G			798
+GCA_902713625.2	alternate	Scyliorhinus canicula	Sanger 25G			798
+GCA_903684855.2	other	Danio rerio	VGP		PMID: 40909362; PMID: 41783605	536
+GCA_903684865.1	other	Danio rerio	VGP		PMID: 40909362; PMID: 41783605	536
+GCA_903797565.2	alternate	Erithacus rubecula	Sanger 25G		No PMID https://wellcomeopenresearch.org/articles/6-172	245
+GCA_903797595.2	main	Erithacus rubecula	Sanger 25G		No PMID https://wellcomeopenresearch.org/articles/6-172	245
+GCA_903992515.1	alternate	Pipistrellus pipistrellus	Sanger 25G		No PMID https://wellcomeopenresearch.org/articles/6-117	149
+GCA_903992525.1	alternate	Arvicola amphibius	Sanger 25G		PMID: 35600244	54
+GCA_903992535.2	main	Arvicola amphibius	Sanger 25G		PMID: 35600244	54
+GCA_903992545.1	main	Pipistrellus pipistrellus	Sanger 25G		No PMID https://wellcomeopenresearch.org/articles/6-117	149
+GCA_903995425.1	main	Onychomys torridus	VGP			53
+GCA_903995435.1	main	Acomys russatus	VGP			45
+GCA_904848175.1	alternate	Acanthopagrus latus	VGP			709
+GCA_904848185.1	main	Acanthopagrus latus	VGP			709
+GCA_905171655.2	alternate	Trachurus trachurus	DToL		PMID: 36874570	643
+GCA_905171665.2	main	Trachurus trachurus	DToL		PMID: 36874570	643
+GCA_905171715.1	alternate	Bufo bufo	DToL		PMID: 35028424	482
+GCA_905171725.1	alternate	Rana temporaria	DToL		PMID: 35118201	497
+GCA_905171765.1	main	Bufo bufo	DToL		PMID: 35028424	482
+GCA_905171775.1	main	Rana temporaria	DToL		PMID: 35118201	497
+GCA_905319845.1	alternate	Canis lupus baileyi	Revive & Restore		PMID: 34926833	193
+GCA_905319855.2	other	Canis lupus baileyi	Revive & Restore		PMID: 34926833	193
+GCA_907165065.1	main	Caprimulgus europaeus	DToL	VGP	PMID: 35028428	347
+GCA_907165095.1	alternate	Caprimulgus europaeus	DToL	VGP	PMID: 35028428	347
+GCA_910589325.1	alternate	Taurulus bubalis	DToL		PMID: 36312458	784
+GCA_910589615.1	main	Taurulus bubalis	DToL		PMID: 36312458	784
+GCA_910591455.2	main	Pholis gunnellus	DToL			710
+GCA_910591705.2	alternate	Pholis gunnellus	DToL			710
+GCA_910593805.2	other	Cervus elaphus	DToL		No PMID https://wellcomeopenresearch.org/articles/6-336	107
+GCA_910594005.2	main	Cervus elaphus	DToL		No PMID https://wellcomeopenresearch.org/articles/6-336	107
+GCA_910596085.1	alternate	Thunnus maccoyii	DToL			616
+GCA_910596095.1	main	Thunnus maccoyii	DToL			616
+GCA_914725855.1	main	Thunnus albacares	DToL			618
+GCA_914744365.1	alternate	Thunnus albacares	DToL			618
+GCA_918807975.1	main	Aplidium turbinatum	DToL		PMID: 35694195	827
+GCA_918843895.1	alternate	Aplidium turbinatum	DToL		PMID: 35694195	827
+GCA_922990625.1	other	Meles meles	DToL		No PMID https://wellcomeopenresearch.org/articles/7-239	192
+GCA_929443795.2	main	Accipiter gentilis	DToL		PMID: 35493200	299
+GCA_929447715.1	alternate	Accipiter gentilis	DToL		PMID: 35493200	299
+GCA_933228915.1	main	Telmatherina bonti	DToL			660
+GCA_933228925.1	alternate	Telmatherina bonti	DToL			660
+GCA_936440315.1	main	Barbus barbus	DToL		No PMID https://wellcomeopenresearch.org/articles/8-201	540
+GCA_936446605.1	alternate	Barbus barbus	DToL		No PMID https://wellcomeopenresearch.org/articles/8-201	540
+GCA_937001455.1	alternate	Orcinus orca	DToL	Cetacean GP	PMID: 36974126	78
+GCA_937001465.1	main	Orcinus orca	DToL	Cetacean GP	PMID: 36974126	78
+GCA_944039255.1	alternate	Danio rerio	VGP		PMID: 40909362; PMID: 41783605	536
+GCA_944039275.1	other	Danio rerio	VGP		PMID: 40909362; PMID: 41783605	536
+GCA_946807865.1	alternate	Silurus aristotelis	ERGA			556
+GCA_946808225.1	main	Silurus aristotelis	ERGA			556
+GCA_947034865.1	main	Barbatula barbatula	DToL		No PMID https://wellcomeopenresearch.org/articles/8-518	542
+GCA_947034905.1	alternate	Barbatula barbatula	DToL		No PMID https://wellcomeopenresearch.org/articles/8-518	542
+GCA_947179515.1	main	Apodemus sylvaticus	DToL		PMID: 39099644	46
+GCA_947179525.1	alternate	Apodemus sylvaticus	DToL		PMID: 39099644	46
+GCA_947247025.1	alternate	Vipera ursinii	ERGA		PMID: 39345343	430
+GCA_947247035.1	main	Vipera ursinii	ERGA		PMID: 39345343	430
+GCA_947347685.1	main	Pleuronectes platessa	DToL		PMID: 38586161	627
+GCA_947347695.1	alternate	Pleuronectes platessa	DToL		PMID: 38586161	627
+GCA_947461875.1	main	Haliaeetus albicilla	ERGA		PMID: 39534533	296
+GCA_947461935.1	alternate	Haliaeetus albicilla	ERGA		PMID: 39534533	296
+GCA_947561685.1	alternate	Ascidia mentula	DToL		PMID: 38779044	832
+GCA_947561715.1	main	Ascidia mentula	DToL		PMID: 38779044	832
+GCA_947623165.1	alternate	Clavelina lepadiformis	DToL		PMID: 38404634	829
+GCA_947623445.1	main	Clavelina lepadiformis	DToL		PMID: 38404634	829
+GCA_947650265.1	main	Symphodus melops	DToL			693
+GCA_947650305.1	alternate	Symphodus melops	DToL			693
+GCA_948146095.1	alternate	Syngnathus acus	VGP		PMID: 38868629	610
+GCA_948146105.1	other	Syngnathus acus	VGP		PMID: 38868629	610
+GCA_949152265.1	main	Phoxinus phoxinus	DToL		PMID: 39606613	537
+GCA_949152275.1	alternate	Phoxinus phoxinus	DToL		PMID: 39606613	537
+GCA_949316195.1	alternate	Platichthys flesus	DToL		No PMID https://wellcomeopenresearch.org/articles/8-381	628
+GCA_949316205.1	main	Platichthys flesus	DToL		No PMID https://wellcomeopenresearch.org/articles/8-381	628
+GCA_949316245.1	alternate	Pungitius pungitius	DToL		PMID: 39114814	787
+GCA_949316305.1	alternate	Mus musculus	DToL			50
+GCA_949316315.1	main	Mus musculus	DToL			50
+GCA_949316345.1	main	Pungitius pungitius	DToL		PMID: 39114814	787
+GCA_949319135.1	main	Squalius cephalus	DToL		PMID: 33195818; PMID: 39364080	539
+GCA_949319155.1	alternate	Squalius cephalus	DToL		PMID: 33195818; PMID: 39364080	539
+GCA_949357685.1	main	Gobio gobio	DToL		No PMID https://wellcomeopenresearch.org/articles/9-409	546
+GCA_949357705.1	alternate	Gobio gobio	DToL		No PMID https://wellcomeopenresearch.org/articles/9-409	546
+GCA_949357725.1	main	Hyperoplus immaculatus	DToL		PMID: 41472701	668
+GCA_949358355.1	alternate	Hyperoplus immaculatus	DToL		PMID: 41472701	668
+GCA_949606865.1	alternate	Notothenia rossii 	DToL		PMID: 39221438	713
+GCA_949606895.1	main	Notothenia rossii 	DToL		PMID: 39221438	713
+GCA_949628205.1	alternate	Gulosus aristotelis	DToL		PMID: 41235392	308
+GCA_949628215.1	main	Gulosus aristotelis	DToL		PMID: 41235392	308
+GCA_949748265.1	alternate	Melanostigma gelatinosum	DToL		No PMID https://wellcomeopenresearch.org/articles/9-192	712
+GCA_949748355.1	main	Melanostigma gelatinosum	DToL		No PMID https://wellcomeopenresearch.org/articles/9-192	712
+GCA_949752795.1	main	Hyperoodon ampullatus	DToL		PMID: 39649623	95
+GCA_949752845.1	alternate	Hyperoodon ampullatus	DToL		PMID: 39649623	95
+GCA_949774935.1	alternate	Lagenorhynchus albirostris	DToL	Cetacean GP	PMID: 39635243	79
+GCA_949774975.1	main	Lagenorhynchus albirostris	DToL	Cetacean GP	PMID: 39635243	79
+GCA_949987515.2	main	Delphinus delphis	DToL		PMID: 40290354	83
+GCA_949987525.2	alternate	Delphinus delphis	DToL		PMID: 40290354	83
+GCA_949987535.1	main	Balaenoptera acutorostrata	DToL		PMID: 39925658	88
+GCA_949987545.1	alternate	Borostomias antarcticus	DToL			572
+GCA_949987555.1	main	Borostomias antarcticus	DToL			572
+GCA_949987585.2	main	Pipistrellus pygmaeus	DToL		PMID: 38764969	150
+GCA_949987605.1	alternate	Pollachius pollachius	DToL		No PMID https://wellcomeopenresearch.org/articles/9-476	587
+GCA_949987615.1	main	Pollachius pollachius	DToL		No PMID https://wellcomeopenresearch.org/articles/9-476	587
+GCA_949987685.1	main	Ammodytes marinus	ERGA		PMID: 41502543	669
+GCA_949987685.1	main	Gymnammodytes semisquamatus	ATLASea	Genoscope	PMID: 41502543	670
+GCA_949987765.2	other	Pipistrellus pygmaeus	DToL		PMID: 38764969	150
+GCA_950004245.1	alternate	Ammodytes marinus	ERGA		PMID: 41502543	669
+GCA_950005055.1	alternate	Balaenoptera acutorostrata	DToL		PMID: 39925658	88
+GCA_950005115.1	alternate	Chionomys nivalis	ERGA		submitted; PMID: 41112847	55
+GCA_950005125.1	main	Chionomys nivalis	ERGA		submitted; PMID: 41112847	55
+GCA_950295305.1	alternate	Erinaceus europaeus	VGP	DToL	No PMID https://wellcomeopenresearch.org/articles/9-449	206
+GCA_950295315.1	main	Erinaceus europaeus	VGP	DToL	No PMID https://wellcomeopenresearch.org/articles/9-449	206
+GCA_951214905.1	alternate	Electrona antarctica	DToL		PMID: 40070982	576
+GCA_951216825.1	main	Electrona antarctica	DToL		PMID: 40070982	576
+GCA_951394355.1	alternate	Tetrao urogallus	DToL	ERGA	PMID: 38706509	368
+GCA_951394365.1	main	Tetrao urogallus	DToL	ERGA	PMID: 38706509	368
+GCA_951394435.1	main	Stenella coeruleoalba	DToL	Cetacean GP	PMID: 39811706	85
+GCA_951394445.1	alternate	Stenella coeruleoalba	DToL	Cetacean GP	PMID: 39811706	85
+GCA_951640355.1	main	Eptesicus nilssonii 	DToL		PMID: 38774491	153
+GCA_951640545.1	alternate	Eptesicus nilssonii 	DToL		PMID: 38774491	153
+GCA_951799395.1	main	Argentina silus	ERGA		No PMID https://wellcomeopenresearch.org/articles/10-131; PMID: 40574744	562
+GCA_951799415.1	alternate	Argentina silus	ERGA		No PMID https://wellcomeopenresearch.org/articles/10-131; PMID: 40574744	562
+GCA_951799965.1	alternate	Gobius niger	DToL		No PMID https://wellcomeopenresearch.org/articles/9-153	602
+GCA_951799975.1	main	Gobius niger	DToL		No PMID https://wellcomeopenresearch.org/articles/9-153	602
+GCA_951802655.1	alternate	Rutilus rutilus	DToL		PMID: 41523160	538
+GCA_951802725.1	main	Rutilus rutilus	DToL		PMID: 41523160	538
+GCA_951804945.1	alternate	Podarcis cretensis	ERGA		No PMID https://wellcomeopenresearch.org/articles/9-161	447
+GCA_951804945.1	main	Podarcis cretensis	ERGA		No PMID https://wellcomeopenresearch.org/articles/9-161	447
+GCA_958295035.1	alternate	Solea solea	DToL		PMID: 39958531	632
+GCA_958295425.1	main	Solea solea	DToL		PMID: 39958531	632
+GCA_960530785.1	alternate	Zeus faber	DToL		PMID: 38881949	584
+GCA_960531495.1	main	Zeus faber	DToL		PMID: 38881949	584
+GCA_963082445.1	alternate	Nesoenas mayeri	VGP		PMID: 41278531	359
+GCA_963082525.1	main	Nesoenas mayeri	VGP		PMID: 41278531	359
+GCA_963082795.1	alternate	Carassius carassius	DToL			541
+GCA_963082865.1	alternate	Corella eumyota	DToL		PMID: 39439930	828
+GCA_963082875.1	main	Corella eumyota	DToL		PMID: 39439930	828
+GCA_963082965.1	main	Carassius carassius	DToL			541
+GCA_963210275.1	alternate	Falco punctatus	DToL		PMID: 39221442	283
+GCA_963210335.1	main	Falco punctatus	DToL		PMID: 39221442	283
+GCA_963242275.2	other	Myotis daubentonii	DToL		PMID: 39022322	140
+GCA_963243765.1	alternate	Psittacula echo	DToL		PMID: 39301440	277
+GCA_963259705.2	main	Myotis daubentonii	DToL		PMID: 39022322	140
+GCA_963264785.1	main	Psittacula echo	DToL		PMID: 39301440	277
+GCA_963280865.1	main	Gymnoscopelus braueri	DToL			578
+GCA_963281105.1	alternate	Gymnoscopelus braueri	DToL			578
+GCA_963383615.1	main	Lipophrys pholis	DToL			673
+GCA_963383635.1	alternate	Lipophrys pholis	DToL			673
+GCA_963383645.1	main	Muscardinus avellanarius	VGP		PMID: 38911281	35
+GCA_963383665.1	alternate	Muscardinus avellanarius	VGP		PMID: 38911281	35
+GCA_963422475.1	alternate	Blennius ocellaris	DToL		PMID: 40051962	672
+GCA_963422515.1	main	Blennius ocellaris	DToL		PMID: 40051962	672
+GCA_963454915.1	main	Gymnoscopelus microlampas	DToL			579
+GCA_963454925.1	alternate	Gymnoscopelus microlampas	DToL			579
+GCA_963455305.1	main	Plecotus auritus	DToL		PMID: 39045151	156
+GCA_963455315.2	main	Globicephala melas	DToL		PMID: 40256617	80
+GCA_963455325.1	alternate	Plecotus auritus	DToL		PMID: 39045151	156
+GCA_963455335.1	main	Martes martes	ERGA		PMID: 39233901	191
+GCA_963455345.2	alternate	Globicephala melas	DToL		PMID: 40256617	80
+GCA_963455355.1	alternate	Martes martes	ERGA		PMID: 39233901	191
+GCA_963457625.1	other	Cyclopterus lumpus	VGP			779
+GCA_963457635.1	main	Microchirus variegatus	DToL		PMID: 38938521	633
+GCA_963457655.1	alternate	Microchirus variegatus	DToL		PMID: 38938521	633
+GCA_963457675.1	alternate	Cyclopterus lumpus	VGP			779
+GCA_963457685.1	alternate	Sprattus sprattus	DToL			531
+GCA_963457725.1	main	Sprattus sprattus	DToL			531
+GCA_963506595.1	alternate	Zootoca vivipara	DToL			445
+GCA_963506605.1	main	Zootoca vivipara	DToL			445
+GCA_963513955.1	alternate	Raja brachyura	DToL		PMID: 39211808	809
+GCA_963513975.1	main	Fringilla coelebs	DToL		PMID: 39114491	225
+GCA_963513985.1	alternate	Fringilla coelebs	DToL		PMID: 39114491	225
+GCA_963514005.1	main	Raja brachyura	DToL		PMID: 39211808	809
+GCA_963514075.1	main	Conger conger	DToL		PMID: 39415785	522
+GCA_963514085.1	main	Chelon labrosus	VGP			657
+GCA_963514095.1	main	Eutrigla gurnardus	DToL		PMID: 39246517	714
+GCA_963514105.1	alternate	Chelon labrosus	VGP			657
+GCA_963514115.1	alternate	Eutrigla gurnardus	DToL		PMID: 39246517	714
+GCA_963514125.1	alternate	Conger conger	DToL		PMID: 39415785	522
+GCA_963576525.1	alternate	Limanda limanda	DToL			629
+GCA_963576545.1	main	Limanda limanda	DToL			629
+GCA_963583885.1	alternate	Labrus mixtus	DToL		PMID: 39544313	690
+GCA_963584025.1	main	Labrus mixtus	DToL		PMID: 39544313	690
+GCA_963662255.1	main	Cinclus cinclus	DToL		PMID: 39839976	251
+GCA_963662415.1	alternate	Cinclus cinclus	DToL		PMID: 39839976	251
+GCA_963675345.1	main	Trididemnum clinides	DToL			834
+GCA_963675475.1	alternate	Trididemnum clinides	DToL			834
+GCA_963691805.1	alternate	Echiichthys vipera	DToL			778
+GCA_963691815.1	main	Echiichthys vipera	DToL			778
+GCA_963691925.1	main	Scomber scombrus	DToL		PMID: 39540102	620
+GCA_963691945.1	alternate	Scomber scombrus	DToL		PMID: 39540102	620
+GCA_963692335.1	main	Osmerus eperlanus	DToL		PMID: 40183113	570
+GCA_963692645.1	alternate	Osmerus eperlanus	DToL		PMID: 40183113	570
+GCA_963693515.1	other	Pipistrellus nathusii	DToL		PMID: 38847751	151
+GCA_963854175.1	alternate	Sardina pilchardus	DToL		PMID: 39583951	532
+GCA_963854185.1	main	Sardina pilchardus	DToL		PMID: 39583951	532
+GCA_963854745.1	main	Scophthalmus maximus	DToL		PMID: 41509583	635
+GCA_963854755.1	alternate	Scophthalmus maximus	DToL		PMID: 41509583	635
+GCA_963921485.1	other	Sus scrofa	Individual		PMID: 39742300	113
+GCA_963921795.1	main	Nannobrachium achirus	DToL			580
+GCA_963921805.1	main	Phalacrocorax carbo	VGP			309
+GCA_963921815.1	alternate	Phalacrocorax carbo	VGP			309
+GCA_963921835.1	alternate	Nannobrachium achirus	DToL			580
+GCA_963923985.1	alternate	Protomyctophum bolini	DToL			581
+GCA_963924005.1	main	Protomyctophum bolini	DToL			581
+GCA_963924245.1	main	Chroicocephalus ridibundus	DToL		PMID: 40134894	324
+GCA_963924255.1	alternate	Chroicocephalus ridibundus	DToL		PMID: 40134894	324
+GCA_963924515.2	main	Vespertilio murinus	DToL		PMID: 39239168	160
+GCA_963924565.1	main	Ascidiella aspersa	DToL			831
+GCA_963924595.1	alternate	Ascidiella aspersa	DToL			831
+GCA_963924645.1	alternate	Micromys minutus	DToL		PMID: 39411465	49
+GCA_963924655.1	alternate	Thunnus thynnus	DToL		No PMID https://wellcomeopenresearch.org/articles/10-163; PMID: 40556665	617
+GCA_963924665.1	main	Micromys minutus	DToL		PMID: 39411465	49
+GCA_963924675.1	main	Phocoena phocoena	DToL		PMID: 40256618	73
+GCA_963924695.2	other	Vespertilio murinus	DToL		PMID: 39239168	160
+GCA_963924715.1	main	Thunnus thynnus	DToL		No PMID https://wellcomeopenresearch.org/articles/10-163; PMID: 40556665	617
+GCA_963924725.1	alternate	Phocoena phocoena	DToL		PMID: 40256618	73
+GCA_963930625.2	main	Muntiacus reevesi	DToL		PMID: 39345346	108
+GCA_963930665.2	alternate	Muntiacus reevesi	DToL		PMID: 39345346	108
+GCA_963930695.1	main	Labrus bergylta	DToL			691
+GCA_963930765.1	alternate	Labrus bergylta	DToL			691
+GCA_963932015.1	main	Anas acuta	DToL		No PMID https://wellcomeopenresearch.org/articles/9-446; PMID: 41018521	378
+GCA_963932075.1	alternate	Anas acuta	DToL		No PMID https://wellcomeopenresearch.org/articles/9-446; PMID: 41018521	378
+GCA_963932225.2	main	Larus fuscus	DToL		PMID: 41230493	325
+GCA_963932325.2	other	Larus fuscus	DToL		PMID: 41230493	325
+GCA_963969265.1	main	Rhamphochromis sp. chilingali	DToL			651
+GCA_963969275.1	alternate	Rhamphochromis sp. chilingali	DToL			651
+GCA_963971485.1	alternate	Notolepis coatsi	DToL			574
+GCA_963971535.1	main	Notolepis coatsi	DToL			574
+GCA_963989245.1	main	Nansenia antarctica	DToL			563
+GCA_963989255.1	alternate	Nansenia antarctica	DToL			563
+GCA_963989315.1	alternate	Clangula hyemalis	DToL		PMID: 39606616	389
+GCA_963989345.1	main	Clangula hyemalis	DToL		PMID: 39606616	389
+GCA_963993115.1	main	Abramis brama	DToL		PMID: 40969197	543
+GCA_963993125.1	alternate	Abramis brama	DToL		PMID: 40969197	543
+GCA_964030755.1	alternate	Micromesistius poutassou	DToL			588
+GCA_964030765.1	main	Micromesistius poutassou	DToL			588
+GCA_964034845.1	alternate	Anser brachyrhynchus	DToL		PMID: 39925652	382
+GCA_964034855.1	main	Anser brachyrhynchus	DToL		PMID: 39925652	382
+GCA_964035535.1	alternate	Netta rufina	DToL		PMID: 39544312	373
+GCA_964035555.1	main	Netta rufina	DToL		PMID: 39544312	373
+GCA_964059295.1	other	Numenius arquata	DToL		PMID: 40880729	321
+GCA_964059345.1	other	Grus grus	DToL		PMID: 40162188	336
+GCA_964059595.1	alternate	Bucephala clangula	DToL		PMID: 40600128	388
+GCA_964059595.1	main	Bucephala clangula	DToL		PMID: 40600128	388
+GCA_964094495.3	main	Myotis mystacinus	DToL		PMID: 39635244	141
+GCA_964106205.1	other	Neogale vison	DToL		No PMID https://wellcomeopenresearch.org/articles/10-103; PMID: 41098172	190
+GCA_964106545.1	main	Neogale vison	DToL		No PMID https://wellcomeopenresearch.org/articles/10-103; PMID: 41098172	190
+GCA_964106635.2	other	Podarcis pityusensis	DToL		PMID: 40520148	452
+GCA_964106645.2	main	Podarcis pityusensis	DToL		PMID: 40520148	452
+GCA_964106785.1	other	Podarcis gaigeae	DToL			451
+GCA_964106825.2	main	Vulpes vulpes	DToL		PMID: 39990997	194
+GCA_964106855.1	main	Grus grus	DToL		PMID: 40162188	336
+GCA_964106895.1	main	Numenius arquata	DToL		PMID: 40880729	321
+GCA_964106915.2	main	Podarcis gaigeae	DToL			451
+GCA_964106925.2	other	Vulpes vulpes	DToL		PMID: 39990997	194
+GCA_964145185.2	other	Miniopterus schreibersii	DToL		PMID: 42180417	164
+GCA_964146895.2	main	Miniopterus schreibersii	DToL		PMID: 42180417	164
+GCA_964148845.1	other	Mesoplodon bidens	ERGA	DToL		93
+GCA_964165515.1	main	Mesoplodon bidens	ERGA	DToL		93
+GCA_964187825.1	alternate	Myxine glutinosa	VGP			821
+GCA_964187855.1	main	Myxine glutinosa	VGP			821
+GCA_964187965.1	other	Branchiostoma lanceolatum	VGP			824
+GCA_964188175.1	main	Podarcis siculus	DToL			448
+GCA_964188305.1	main	Podarcis bocagei	DToL		PMID: 40666602	450
+GCA_964188315.1	main	Podarcis muralis	DToL			449
+GCA_964188325.1	other	Podarcis bocagei	DToL		PMID: 40666602	450
+GCA_964188335.1	other	Anas platyrhynchos	DToL		No PMID https://wellcomeopenresearch.org/articles/10-94	374
+GCA_964188345.1	main	Anas platyrhynchos	DToL		No PMID https://wellcomeopenresearch.org/articles/10-94	374
+GCA_964188355.1	main	Buteo buteo	DToL		No PMID https://wellcomeopenresearch.org/articles/10-130; PMID: 41036236	302
+GCA_964188365.1	other	Podarcis muralis	DToL			449
+GCA_964188375.1	other	Buteo buteo	DToL		No PMID https://wellcomeopenresearch.org/articles/10-130; PMID: 41036236	302
+GCA_964188395.1	other	Podarcis siculus	DToL			448
+GCA_964188405.1	main	Protomyctophum parallelum 	DToL			577
+GCA_964188415.1	other	Protomyctophum parallelum 	DToL			577
+GCA_964194095.1	alternate	Spermophilus citellus	ERGA		PMID: 40433625	39
+GCA_964194105.1	main	Spermophilus citellus	ERGA		PMID: 40433625	39
+GCA_964194135.1	main	Talpa europaea	VGP	DToL	PMID: 40093592	205
+GCA_964194155.1	main	Cetorhinus maximus	DToL		PMID: 41938266	796
+GCA_964194165.1	other	Cetorhinus maximus	DToL		PMID: 41938266	796
+GCA_964194185.1	main	Rhinolophus hipposideros	DToL		PMID: 42004187	170
+GCA_964194205.1	other	Talpa europaea	VGP	DToL	PMID: 40093592	205
+GCA_964194215.2	other	Rhinolophus hipposideros	DToL		PMID: 42004187	170
+GCA_964194405.1	other	Vipera berus	DToL		PMID: 41079487	431
+GCA_964194415.1	main	Vipera berus	DToL		PMID: 41079487	431
+GCA_964195595.2	main	Calonectris borealis	DToL		PMID: 39925649	312
+GCA_964195625.1	other	Myotis mystacinus	DToL		PMID: 39635244	141
+GCA_964196065.2	other	Calonectris borealis	DToL		PMID: 39925649	312
+GCA_964197995.1	main	Scardinius erythrophthalmus	DToL			544
+GCA_964198585.1	alternate	Lampetra fluviatilis	DToL			823
+GCA_964198595.1	main	Lampetra fluviatilis	DToL			823
+GCA_964199725.1	alternate	Larus michahellis	DToL		PMID: 40386543	326
+GCA_964199755.2	main	Larus michahellis	DToL		PMID: 40386543	326
+GCA_964204655.1	main	Triturus cristatus	DToL		PMID: 40470061	505
+GCA_964204665.1	alternate	Triturus cristatus	DToL		PMID: 40470061	505
+GCA_964204865.2	main	Styela clava	DToL			830
+GCA_964204955.2	other	Styela clava	DToL			830
+GCA_964205295.1	main	Bombina variegata	DToL			468
+GCA_964205305.1	other	Bombina variegata	DToL			468
+GCA_964211785.1	other	Anser anser	DToL			383
+GCA_964211795.1	other	Aythya ferina	DToL		No PMID https://wellcomeopenresearch.org/articles/10-152; PMID: 40256619	371
+GCA_964211825.1	main	Aythya ferina	DToL		No PMID https://wellcomeopenresearch.org/articles/10-152; PMID: 40256619	371
+GCA_964211835.1	main	Anser anser	DToL			383
+GCA_964211915.2	main	Apogon imberbis	ATLASea	Genoscope		773
+GCA_964212025.2	other	Myotis nattereri	DToL			142
+GCA_964212035.2	main	Myotis nattereri	DToL			142
+GCA_964213995.1	main	Mustelus asterias	DToL			799
+GCA_964214025.1	other	Mustelus asterias	DToL			799
+GCA_964234715.1	main	Podarcis melisellensis	DToL		PMID: 40556664	454
+GCA_964234825.1	other	Podarcis melisellensis	DToL		PMID: 40556664	454
+GCA_964237395.1	other	Gallinula chloropus	DToL		PMID: 41394794	338
+GCA_964237555.1	main	Oryctolagus cuniculus	DToL			68
+GCA_964237575.1	alternate	Oryctolagus cuniculus	DToL			68
+GCA_964237585.1	main	Gallinula chloropus	DToL		PMID: 41394794	338
+GCA_964251985.1	other	Podarcis erhardii	DToL		PMID: 40574743	453
+GCA_964252035.1	main	Podarcis erhardii	DToL		PMID: 40574743	453
+GCA_964258895.1	alternate	Lissotriton helveticus	DToL			507
+GCA_964261385.2	alternate	Lissotriton vulgaris	DToL			506
+GCA_964261635.1	main	Lissotriton helveticus	DToL			507
+GCA_964263255.2	main	Lissotriton vulgaris	DToL			506
+GCA_964263835.1	other	Coregonus lavaretus	DToL			568
+GCA_964263955.1	main	Coregonus lavaretus	DToL			568
+GCA_964264875.2	main	Nyctalus leisleri	DToL			161
+GCA_964264895.2	other	Nyctalus leisleri	DToL			161
+GCA_964266705.1	alternate	Microstomus kitt	DToL			631
+GCA_964266715.1	main	Microstomus kitt	DToL			631
+GCA_964269795.2	main	Anthias anthias	ATLASea	Genoscope		723
+GCA_964270875.1	other	Podarcis filfolensis	DToL			455
+GCA_964270895.1	main	Podarcis filfolensis	DToL			455
+GCA_964270905.1	main	Lagenorhynchus acutus	DToL		PMID: 42116831	77
+GCA_964270935.1	other	Lagenorhynchus acutus	DToL		PMID: 42116831	77
+GCA_964271855.5	main	Acomys minous	ERGA			51
+GCA_964273445.1	main	Streptopelia decaocto	DToL		No PMID https://wellcomeopenresearch.org/articles/10-150	358
+GCA_964273585.1	other	Streptopelia decaocto	DToL		No PMID https://wellcomeopenresearch.org/articles/10-150	358
+GCA_964273705.1	main	Natrix helvetica	DToL			433
+GCA_964273795.1	other	Natrix helvetica	DToL			433
+GCA_964276385.1	other	Gasterosteus aculeatus	DToL			788
+GCA_964276395.1	main	Gasterosteus aculeatus	DToL			788
+GCA_964289735.1	main	Phaethon aethereus	DToL			316
+GCA_964289755.1	other	Phaethon aethereus	DToL			316
+GCA_964339955.5	main	Pipistrellus hanaki	ERGA			152
+GCA_964341445.1	main	Mesoplodon mirus	DToL		PMID: 41625987	94
+GCA_964341485.1	other	Mesoplodon mirus	DToL		PMID: 41625987	94
+GCA_964374135.1	main	Grampus griseus	DToL		PMID: 41024935	81
+GCA_964374185.1	other	Grampus griseus	DToL		PMID: 41024935	81
+GCA_964374285.1	alternate	Astatotilapia calliptera	DToL		PMID: 33911273	648
+GCA_964374335.1	main	Astatotilapia calliptera	DToL		PMID: 33911273	648
+GCA_964417125.1	other	Larus argentatus	DToL			327
+GCA_964417175.1	main	Larus argentatus	DToL			327
+GCA_964638095.1	main	Poromitra crassiceps	DToL			594
+GCA_964638665.1	other	Poromitra crassiceps	DToL			594
+GCA_964656075.2	other	Pipistrellus nathusii	DToL		PMID: 38847751	151
+GCA_964656225.2	main	Pipistrellus nathusii	DToL		PMID: 38847751	151
+GCA_964656455.1	main	Halichoerus grypus	DToL			197
+GCA_964656465.1	other	Halichoerus grypus	DToL			197
+GCA_964662095.1	other	Mustela nivalis vulgaris	DToL			189
+GCA_964662115.1	main	Mustela nivalis vulgaris	DToL			189
+GCA_965112155.1	main	Podarcis liolepis	DToL		PMID: 41179920	456
+GCA_965113295.1	main	Leuciscus leuciscus	DToL			545
+GCA_965113305.1	other	Podarcis vaucheri	DToL		PMID: 41458310	457
+GCA_965113315.1	main	Podarcis vaucheri	DToL		PMID: 41458310	457
+GCA_965113325.1	other	Leuciscus leuciscus	DToL			545
+GCA_965115925.2	main	Myotis emarginatus	DToL			143
+GCA_965115945.2	other	Myotis emarginatus	DToL			143
+GCA_965119305.1	main	Pelophylax lessonae	DToL			498
+GCA_965119315.1	other	Pelophylax lessonae	DToL			498
+GCA_965140185.1	other	Athene noctua	DToL		PMID: 41244034	294
+GCA_965140235.1	main	Caretta caretta	VGP		PMID:  40971593	405
+GCA_965140245.1	main	Athene noctua	DToL		PMID: 41244034	294
+GCA_965140255.1	other	Lepidochelys olivacea	VGP		PMID:  40971593	407
+GCA_965140265.1	other	Lepidochelys kempii	VGP		PMID:  40971593	406
+GCA_965140275.1	other	Caretta caretta	VGP		PMID:  40971593	405
+GCA_965140285.1	main	Lepidochelys kempii	VGP		PMID:  40971593	406
+GCA_965140295.1	main	Lepidochelys olivacea	VGP		PMID:  40971593	407
+GCA_965140915.1	main	Aythya marila	DToL			372
+GCA_965140925.1	other	Aythya marila	DToL			372
+GCA_965151615.1	alternate	Cygnus columbianus	DToL			390
+GCA_965151615.1	main	Cygnus columbianus	DToL			390
+GCA_965152195.1	other	Natator depressus	VGP		PMID:  40971593	408
+GCA_965152235.1	main	Eretmochelys imbricata	VGP		PMID:  40971593	409
+GCA_965152275.1	main	Natator depressus	VGP		PMID:  40971593	408
+GCA_965152285.1	other	Eretmochelys imbricata	VGP		PMID:  40971593	409
+GCA_965153285.1	main	Podarcis tiliguerta	DToL		PMID: 41079486	458
+GCA_965153305.2	other	Podarcis tiliguerta	DToL		PMID: 41079486	458
+GCA_965178375.1	other	Podarcis liolepis	DToL		PMID: 41179920	456
+GCA_965178535.1	other	Coloeus monedula	DToL			265
+GCA_965178545.1	main	Coloeus monedula	DToL			265
+GCA_965183785.1	other	Platalea leucorodia	DToL		PMID: 41112845	307
+GCA_965183815.1	main	Platalea leucorodia	DToL		PMID: 41112845	307
+GCA_965194725.1	other	Balaenoptera borealis	DToL			91
+GCA_965194765.1	other	Balaenoptera physalus	DToL		PMID: 41657664	90
+GCA_965194805.1	main	Balaenoptera borealis	DToL			91
+GCA_965194825.1	main	Balaenoptera physalus	DToL		PMID: 41657664	90
+GCA_965202575.1	other	Thalia democratica	DToL			835
+GCA_965202585.1	main	Thalia democratica	DToL			835
+GCA_965203405.1	other	Pipistrellus pipistrellus	Sanger 25G		No PMID https://wellcomeopenresearch.org/articles/6-117	149
+GCA_965204225.1	other	Pipistrellus pipistrellus	Sanger 25G		No PMID https://wellcomeopenresearch.org/articles/6-117	149
+GCA_965207765.1	other	Zootoca vivipara	DToL			445
+GCA_965208345.1	other	Zootoca vivipara	DToL			445
+GCA_965225695.1	other	Pagrus pagrus	DToL			751
+GCA_965226115.1	main	Aulonocara stuartgranti	DToL			652
+GCA_965226575.1	main	Pagrus pagrus	DToL			751
+GCA_965229965.1	main	Coryphoblennius galerita	ATLASea	Genoscope		674
+GCA_965231245.1	other	Zosterops lateralis	DToL			241
+GCA_965231255.1	main	Vanellus vanellus	DToL			319
+GCA_965231275.1	main	Zosterops lateralis	DToL			241
+GCA_965231325.1	alternate	Branta canadensis	DToL			379
+GCA_965231335.1	main	Branta canadensis	DToL			379
+GCA_965243705.1	main	Spondyliosoma cantharus	ATLASea			757
+GCA_965246675.1	main	Lepidorhombus whiffiagonis	ATLASea	Genoscope		638
+GCA_965250365.1	main	Rallus aquaticus	DToL			339
+GCA_965250375.1	main	Columba palumbus	DToL			363
+GCA_965250395.1	main	Anser fabalis	DToL			384
+GCA_965250405.1	alternate	Columba palumbus	DToL			363
+GCA_965250415.1	alternate	Rallus aquaticus	DToL			339
+GCA_965250455.1	alternate	Anser fabalis	DToL			384
+GCA_965260895.1	main	Arnoglossus laterna	ATLASea	Genoscope		639
+GCA_965263715.1	main	Hippocampus hippocampus	ATLASea	Genoscope		613
+GCA_965274325.2	main	Lepadogaster purpurea	ATLASea	Genoscope		683
+GCA_965276375.1	main	Pomatoschistus minutus	ATLASea	Genoscope		607
+GCA_965276695.1	main	Mullus surmuletus	DToL			615
+GCA_965276725.1	other	Mullus surmuletus	DToL			615
+GCA_965277975.1	other	Anser erythropus	DToL			386
+GCA_965277985.1	main	Anser erythropus	DToL			386
+GCA_965278125.1	other	Alopochen aegyptiaca	DToL			387
+GCA_965278175.1	main	Alopochen aegyptiaca	DToL			387
+GCA_965278345.1	main	Gobius paganellus	ATLASea	Genoscope		603
+GCA_965278395.1	main	Parablennius gattorugine	ATLASea	Genoscope		676
+GCA_965278445.2	main	Lepadogaster candolii	ATLASea	Genoscope		682
+GCA_965278735.1	other	Cygnus cygnus	DToL			377
+GCA_965278775.1	main	Cygnus cygnus	DToL			377
+GCA_965278785.1	main	Mareca strepera	DToL			375
+GCA_965278795.1	other	Mareca strepera	DToL			375
+GCA_965279225.1	main	Bathysaurus mollis	DToL		PMID: 41287795	575
+GCA_965279235.1	alternate	Bathysaurus mollis	DToL		PMID: 41287795	575
+GCA_965282525.1	other	Falco peregrinus	VGP	Qatar Falcon Genome Project		278
+GCA_965282645.1	other	Falco peregrinus	VGP	Qatar Falcon Genome Project		278
+GCA_965295175.1	main	Atherina presbyter	ATLASea	Genoscope		663
+GCA_965358205.2	main	Ctenolabrus rupestris	ATLASea	Genoscope		702
+GCA_965364685.1	main	Capros aper	ATLASea	Genoscope		749
+GCA_965366085.1	main	Thorogobius ephippiatus	ATLASea	Genoscope		606
+GCA_965542115.1	main	Apletodon dentatus	ATLASea	Genoscope		776
+GCA_965636855.1	other	Mustela erminea	VGP			187
+GCA_965636865.1	other	Mustela erminea	VGP			187
+GCA_965637525.1	other	Phallusia mammillata	DToL			833
+GCA_965637545.1	main	Phallusia mammillata	DToL			833
+GCA_965642265.1	main	Branta leucopsis	DToL			380
+GCA_965642325.1	main	Zeugopterus regius	ATLASea	Genoscope		637
+GCA_965643125.1	main	Tripterygion delaisi	ATLASea	Genoscope		678
+GCA_965643135.1	main	Leucoraja naevus	ATLASea	Genoscope		813
+GCA_965643205.1	main	Serranus cabrilla	ATLASea	Genoscope		720
+GCA_965643225.1	main	Syngnathus rostellatus	ATLASea	Genoscope		612
+GCA_965643245.1	main	Pagellus erythrinus	ATLASea			755
+GCA_965644425.1	other	Chelidonichthys lucerna	DToL		PMID: 41625984	715
+GCA_965644535.1	main	Chelidonichthys lucerna	DToL		PMID: 41625984	715
+GCA_965645315.1	main	Halichoeres poeyi	ATLASea	Genoscope		703
+GCA_965649785.1	main	Larus marinus	DToL			328
+GCA_965649815.1	other	Larus marinus	DToL			328
+GCA_965654215.1	main	Larus hyperboreus	DToL			331
+GCA_965654385.1	main	Larus glaucescens	DToL			329
+GCA_965654415.1	other	Larus hyperboreus	DToL			331
+GCA_965654445.1	other	Larus michahellis	DToL		PMID: 40386543	326
+GCA_965654445.1	other	Larus occidentalis	DToL			330
+GCA_965654455.1	main	Larus occidentalis	DToL			330
+GCA_965654465.1	other	Larus glaucescens	DToL			329
+GCA_966204495.1	main	Larus canus	DToL			332
+GCA_966207165.1	other	Larus canus	DToL			332
+GCA_971782555.1	other	Chelidonichthys cuculus	DToL			716
+GCA_971798655.1	main	Chelidonichthys cuculus	DToL			716
+GCA_971803275.1	main	Cyanistes caeruleus	DToL			260
+GCA_971808865.1	other	Cyanistes caeruleus	DToL			260
+GCA_971812175.1	other	Mergellus albellus	DToL			394
+GCA_971847395.1	main	Mergellus albellus	DToL			394
+GCA_975146105.1	main	Myrichthys ocellatus	ATLASea	Genoscope		523
+GCA_975147505.1	other	Aulostomus maculatus	Yggdrasil			614
+GCA_975247245.1	main	Agonus cataphractus	ATLASea	Genoscope		731
+GCA_976225255.1	main	Trisopterus luscus	DToL			589
+GCA_976225395.1	other	Trisopterus luscus	DToL			589
+GCA_976225485.1	other	Aythya fuligula	VGP			370
+GCA_976913865.1	main	Anser albifrons	DToL			385
+GCA_976916555.1	other	Diplecogaster bimaculata	DToL			777
+GCA_976916765.1	other	Anser albifrons	DToL			385
+GCA_976919225.1	main	Diplecogaster bimaculata	DToL			777
+GCA_976974455.1	main	Falco tinnunculus	DToL			284
+GCA_976974655.1	other	Falco tinnunculus	DToL			284
+GCA_976988755.1	other	Haematopus ostralegus	DToL			333
+GCA_976988815.1	main	Haematopus ostralegus	DToL			333
+GCA_976988855.1	other	Tadarida teniotis	DtoL			138
+GCA_976988885.1	main	Tadarida teniotis	DtoL			138
+GCA_977007045.1	main	Sarpa salpa	ATLASea			754
+GCA_977007055.1	main	Zeugopterus punctatus	ATLASea	Genoscope		636
+GCA_977007065.1	main	Gobioclinus haitiensis	ATLASea	Genoscope		680
+GCA_977007615.1	main	Trachinus draco	ATLASea	Genoscope		729
+GCA_977007655.1	other	Thalassoma bifasciatum	VGP			699
+GCA_977007755.1	main	Symphodus bailloni	ATLASea	Genoscope		697
+GCA_977007755.1	other	Symphodus melops	DToL			693
+GCA_977009285.1	main	Aidablennius sphynx	ATLASea	Genoscope		675
+GCA_977009785.1	main	Heteropriacanthus cruentatus	ATLASea	Genoscope		747
+GCA_977012325.1	other	Myoxocephalus scorpius	Individual			785
+GCA_977014485.1	main	Astrapogon puncticulatus	ATLASea	Genoscope		774
+GCA_977014745.1	main	Haemulon aurolineatum	ATLASea	Genoscope		742
+GCA_977017485.1	main	Gobiesox punctulatus	ATLASea	Genoscope		681
+GCA_977017645.1	main	Torpedo marmorata	ATLASea			807
+GCA_977018155.1	main	Monacanthus ciliatus	ATLASea			767
+GCA_977019275.1	main	Ocyurus chrysurus	ATLASea	Genoscope		740
+GCA_977019285.1	main	Cephalopholis fulva	ATLASea	Genoscope		719
+GCA_977020125.1	main	Atherina hepsetus	ATLASea	Genoscope		664
+GCA_977035955.1	alternate	Castor fiber	DToL			67
+GCA_977036005.1	main	Castor fiber	DToL			67
+GCA_977040325.1	main	Dicentrarchus labrax	ATLASea	Genoscope		745
+GCA_977062895.1	main	Acanthurus coeruleus	ATLASea	Genoscope		743
+GCA_977063065.1	main	Coryphopterus venezuelae	ATLASea	Genoscope		605
+GCA_977064505.1	main	Gobius cobitis	ATLASea	Genoscope		604
+GCA_977066225.1	other	Spatula clypeata	DToL			393
+GCA_977066235.1	other	Aegithalos caudatus	DToL			261
+GCA_977066295.1	main	Aegithalos caudatus	DToL			261
+GCA_977066335.1	main	Spatula clypeata	DToL			393
+GCA_977071325.1	main	Chaunax flavomaculatus	ATLASea			763
+GCA_977076405.1	main	Haemulon flavolineatum	ATLASea	Genoscope		741
+GCA_977090075.1	main	Rhinesomus triqueter	ATLASea			766
+GCA_977109165.1	main	Scorpaena plumieri	ATLASea	Genoscope		724
+GCA_977110885.1	main	Diplodus annularis 	ATLASea			752
+GCA_977110895.1	main	Pterois volitans	ATLASea	Genoscope		726
+GCA_977118025.1	main	Serranus scriba	ATLASea	Genoscope		721
+GCA_977120785.1	main	Alphestes afer	ATLASea	Genoscope		722
+GCA_977872305.1	main	Myripristis jacobus	ATLASea	Genoscope		597
+GCA_977927475.1	main	Symphodus cinereus	ATLASea	Genoscope		694
+GCA_977929225.1	main	Halichoeres bivittatus	ATLASea	Genoscope		704
+GCA_977929305.1	main	Abudefduf saxatilis	ATLASea			647
+GCA_977964035.1	main	Mergus serrator	DToL			392
+GCA_977964335.1	other	Mergus serrator	DToL			392
+GCA_977964395.1	main	Halichoeres radiatus	ATLASea	Genoscope		705
+GCA_977971305.1	main	Polyprion americanus	ATLASea			771
+GCA_978012005.1	main	Physeter macrocephalus	DToL			99
+GCA_978015425.1	other	Cepola macrophthalma	DToL			748
+GCA_978015445.1	main	Cepola macrophthalma	DToL			748
+GCA_978019495.1	main	Atherina boyeri	ATLASea	Genoscope		665
+GCA_978019815.1	other	Accipiter nisus	DToL			300
+GCA_978019825.1	main	Accipiter nisus	DToL			300
+GCA_978019835.1	main	Gymnothorax moringa	ATLASea	Genoscope		525
+GCA_978019965.1	main	Muraena helena	ATLASea	Genoscope		524
+GCA_978019975.1	main	Kaupichthys nuchalis	ATLASea	Genoscope		526
+GCA_978019985.1	main	Trachinus radiatus	ATLASea	Genoscope		730
+GCA_978021955.1	main	Diplodus vulgaris	ATLASea			753
+GCA_978041805.1	other	Epidalea calamita	DToL			483
+GCA_978041865.1	main	Epidalea calamita	DToL			483
+GCA_978045295.1	main	Spicara maena	ATLASea			761
+GCA_978045325.1	alternate	Buglossidium luteum	DToL			634
+GCA_978045355.1	main	Buglossidium luteum	DToL			634
+GCA_978046085.1	alternate	Saccoglossus kowalevskii	DToL			838
+GCA_978046115.1	main	Saccoglossus kowalevskii	DToL			838
+GCA_978163275.1	main	Elacatinus chancei	ATLASea	Genoscope		608
+GCA_978264465.1	main	Scorpaenodes tredecimspinosus	ATLASea	Genoscope		727
+GCA_978406735.1	main	Scorpaena notata	ATLASea	Genoscope		725
+GCA_978484525.1	main	Phycis phycis	ATLASea			591
+GCA_978836905.1	main	Holocentrus rufus	ATLASea	Genoscope		598
+GCA_979616585.1	main	Symphodus doderleini	ATLASea	Genoscope		695
+GCA_979666705.1	main	Pagellus bogaraveo	ATLASea			756
+GCA_980250545.1	main	Raja montagui	DToL			812
+GCA_980432155.1	other	Raja clavata	DToL			811
+GCA_980434695.1	main	Raja clavata	DToL			811
+GCA_980436725.1	main	Raja undulata 	ATLASea	Genoscope		810
+GCA_980438365.1	main	Acanthurus tractus	ATLASea	Genoscope		744
+GCA_980909795.1	main	Labrus viridis	ATLASea	Genoscope		692
+GCA_980914855.1	main	Symphodus mediterraneus	ATLASea	Genoscope		696
+GCA_981148845.1	main	Helicolenus dactylopterus	ATLASea			783
+GCA_982192425.1	main	Myodes glareolus	DToL			59
+GCA_982192455.1	alternate	Myodes glareolus	DToL			59
+GCA_982266815.1	main	Bothus lunatus	ATLASea	Genoscope		640
+GCA_982319585.1	main	Raja microocellata	DToL			814
+GCA_982374735.1	main	Scorpaena scrofa	ATLASea	Genoscope		728
+GCA_982529875.1	main	Corcyrogobius liechtensteini	ATLASea	Genoscope		609
+GCA_982582535.1	main	Symphodus rostratus	ATLASea	Genoscope		698
+GCA_982586725.1	main	Parablennius zvonimiri	ATLASea	Genoscope		677
+GCA_982589965.1	main	Chelon auratus	ATLASea			658
+GCF_000001405.40	other	Homo sapiens	VGP	HPRC	PMID: 35357919	16
+GCF_008822105.2	other	Taeniopygia guttata	VGP			221
+GCF_011100685.1	other	Canis lupus baileyi	Revive & Restore		PMID: 34926833	193
+GCF_015476345.1	other	Anas platyrhynchos	DToL		No PMID https://wellcomeopenresearch.org/articles/10-94	374
+GCF_016699485.2	other	Gallus gallus	VGP			366
+GCF_024256425.1	other	Clarias gariepinus	Individual		PMID: 39375414	560
+GCF_040869285.1	other	Myxine glutinosa	VGP			821
+GCF_041296265.1	other	Equus caballus	VGP	Qatar, RU-COVID19		117
+GCF_047663525.1	other	Anas platyrhynchos	DToL		No PMID https://wellcomeopenresearch.org/articles/10-94	374
+GCF_049306965.1	other	Danio rerio	VGP		PMID: 40909362; PMID: 41783605	536
+GCF_922984935.2	main	Meles meles	DToL		No PMID https://wellcomeopenresearch.org/articles/7-239	192

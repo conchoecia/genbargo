@@ -24,7 +24,7 @@ def parse_args():
     )
     parser.add_argument("-t", "--tsvs", nargs="+", required=True,
                         help="List of TSVs that contain the genome assemblies.")
-    parser.add_argument("-e", "--email", required=True,
+    parser.add_argument("-e", "--email",
                         help="Email address for NCBI Entrez API.")
     parser.add_argument("--api-key", default=None,
                         help="NCBI Entrez API key (optional, raises the rate limit).")
