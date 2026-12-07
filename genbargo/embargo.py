@@ -22,6 +22,8 @@ Behaviour is unchanged from the original ``filter_assemblies.py`` except that:
 import argparse
 import os
 import shutil
+from contextvars import ContextVar
+from datetime import date
 
 import pandas as pd
 
@@ -31,18 +33,17 @@ from genbargo import report as _report
 # --------------------------------------------------------------------------- #
 # Date injection (so the embargo-date logic is testable with a pinned "today")
 # --------------------------------------------------------------------------- #
-_NOW = None
+_NOW = ContextVar("genbargo_date", default=None)
 
 
 def now():
     """Return the reference "today". Pinned via ``set_now`` in tests."""
-    return _NOW if _NOW is not None else pd.Timestamp.today()
+    return _NOW.get() if _NOW.get() is not None else pd.Timestamp.today()
 
 
 def set_now(timestamp):
     """Pin (or, with ``None``, unpin) the reference date used by the annotator."""
-    global _NOW
-    _NOW = None if timestamp is None else pd.Timestamp(timestamp)
+    _NOW.set(None if timestamp is None else pd.Timestamp(timestamp))
 
 
 # --------------------------------------------------------------------------- #
@@ -66,9 +67,7 @@ def data_path(relpath):
 
 
 DEFAULT_SANGER_TSV = data_path("assembly_specifications/Sanger_25_genomes.tsv")
-DEFAULT_MANUAL_PUBS = os.path.join(
-    _REPO_ROOT, "assembly_specifications", "publications_manual.tsv"
-)
+DEFAULT_MANUAL_PUBS = data_path("assembly_specifications/publications_manual.tsv")
 DEFAULT_CACHE_PUBS = os.path.join(
     _REPO_ROOT, "assembly_specifications", "publications_cache.tsv"
 )
@@ -171,7 +170,7 @@ def _row_helper_VPG(df, index, row, conservative=False):
     daysuntil = timestamp - now()
     df.at[index, "EmbargoDaysUntil"] = int(daysuntil.days)
 
-    if now() > timestamp:
+    if now() >= timestamp:
         df.at[index, "Embargo"] = "Not Embargoed"
         embargo_reason_message += " This report was generated on {}, {} years and {} days after the Embargo Lift Date, and therefore the genome is no longer embargoed.".format(
             now().strftime("%Y-%m-%d"), -1 * int(daysuntil.days) // 365, -1 * int(daysuntil.days) % 365)
@@ -486,6 +485,7 @@ def generate_report(output_filepath, df, files_not_in_spreadsheet=None, accessio
 def parse_args():
     """Parse command-line arguments."""
     parser = argparse.ArgumentParser(description="Filter assemblies based on their embargo status.")
+    parser.add_argument("--as-of", type=date.fromisoformat, help="Evaluate policy and name outputs using this ISO date.")
     parser.add_argument("-t", "--tsvs", nargs="+",
                         help="List of tsvs that contain the annotated and unannotated genomes.")
     parser.add_argument("-c", "--conservative", action="store_true", default=False,
@@ -515,7 +515,6 @@ def parse_args():
     parser.add_argument("--no-dashboard", action="store_true", default=False,
                         help="Do not write the Markdown dashboard.")
     args = parser.parse_args()
-    print(args)
 
     for tsv in args.tsvs:
         if not os.path.exists(tsv):
@@ -529,6 +528,15 @@ def parse_args():
 def main(args=None):
     if args is None:
         args = parse_args()
+    day = getattr(args, "as_of", None)
+    token = _NOW.set(pd.Timestamp(day) if day is not None else now())
+    try:
+        return _filter(args)
+    finally:
+        _NOW.reset(token)
+
+
+def _filter(args):
     list_of_ncbi_tsvs = args.tsvs
     directory_of_rbh_files = args.rbh_directory
 

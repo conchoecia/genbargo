@@ -154,6 +154,12 @@ genbargo filter -t input/7742_<date>.tsv -c -d output   # re-run
 Keep `assembly_specifications/publications_manual.tsv` sorted/clean and commit in
 reasonably sized batches with plain messages (no AI attribution).
 
+## Verified release of the Darwin’s frog genome
+
+Formenti et al. presented the Darwin’s frog (*Rhinoderma darwinii*) assembly in their VGP Phase I preprint on June 25, 2026 (PMID 42395566). Supplementary Table 1, row 481, identifies haplotype `aRhiDar2.hap1` by both its GenBank accession `GCA_050947455.1` and its RefSeq accession `GCF_050947455.1`. It gives VGP as the primary project. Supplementary Table 2, row 393, includes that haplotype in the 579-species analysis cohort and reports its assembly method and span of 3,657,511,227 bp. The curated row uses the exact RefSeq accession in the September 2025 annotated-assembly snapshot. [Preprint](https://pmc.ncbi.nlm.nih.gov/articles/PMC13320880/) · [Supplementary tables](https://pmc-oa-opendata.s3.amazonaws.com/PMC13320880.1/media-4.xlsx)
+
+The assembly was deposited June 17, 2025, and the annotation was released July 30, 2025. The VGP policy recognizes producer preprints as first presentations and releases a genome early when the producers publish it. The June 25 publication preceded the July 30, 2026 time-based deadline by 35 days. [NCBI assembly](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_050947455.1/) · [NCBI annotation](https://www.ncbi.nlm.nih.gov/refseq/annotation_euk/Rhinoderma_darwinii/GCF_050947455.1-RS_2025_07/) · [VGP data-use policy](https://vertebrategenomesproject.org/data-use-policies)
+
 ## Notes
 
 - Entrez needs a contact email; the pipeline reads it from the `ENTREZ_EMAIL`

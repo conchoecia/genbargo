@@ -175,6 +175,8 @@ def build_lookup(candidate_accessions, manual_df, cache_df, email, api_key,
     # Cache first (may be overwritten by manual below).
     for acc, row in cache_map.items():
         lookup[acc] = row
+    if manual_df["Assembly Accession"].duplicated().any():
+        raise ValueError("Duplicate assembly accession in curated publication table")
     # Manual overrides.
     for _, row in manual_df.iterrows():
         acc = str(row["Assembly Accession"]).strip()
@@ -187,11 +189,19 @@ def build_lookup(candidate_accessions, manual_df, cache_df, email, api_key,
     if query_api:
         if not email:
             raise ValueError("An email address is required for NCBI Entrez queries.")
-        to_query = [
-            acc for acc in candidate_accessions
-            if acc not in lookup  # unknown = never checked (manual or cached)
-        ]
-        print("  Querying NCBI for {} uncached accession(s)...".format(len(to_query)))
+        evaluation = pd.Timestamp(today_string) if today_string else pd.Timestamp.today()
+        today_string = evaluation.strftime("%Y-%m-%d")
+        def needs_lookup(acc):
+            if acc not in lookup:
+                return True
+            row = lookup[acc]
+            if row.get("Source") == "manual" or _has_publication(row):
+                return False
+            checked = pd.to_datetime(row.get("LastChecked"), errors="coerce")
+            return pd.isna(checked) or evaluation - checked >= pd.Timedelta(days=30)
+
+        to_query = [acc for acc in dict.fromkeys(candidate_accessions) if needs_lookup(acc)]
+        print("  Checking {} new or previously negative accession(s).".format(len(to_query)))
         for i, acc in enumerate(to_query, 1):
             entry = query_accession(acc, email, api_key, today_string)
             lookup[acc] = entry
@@ -212,16 +222,13 @@ def build_lookup(candidate_accessions, manual_df, cache_df, email, api_key,
 # --------------------------------------------------------------------------- #
 def merge_publications(df, manual_path=None, cache_path=None, email=None,
                        api_key=None, query_api=False, today=None):
-    """Lift the embargo on any embargoed assembly that has been published.
+    """Apply an earlier, reviewed VGP publication as of the evaluation date.
 
-    For every currently-embargoed row with a known publication, set
-    ``Embargo`` to "Not Embargoed", fill the ``EmbargoLift*`` columns, set the
-    lift date to the publication date and recompute ``EmbargoDaysUntil``.
+    Keep the release date and citation even after the scheduled embargo lapses.
     When ``query_api`` is True the cache is refreshed and written back to
     ``cache_path``.
     """
-    if today is None:
-        today = pd.Timestamp.today()
+    today = (pd.Timestamp.today() if today is None else pd.Timestamp(today)).normalize()
     today_string = today.strftime("%Y-%m-%d")
 
     manual_df = load_pub_table(manual_path)
@@ -238,20 +245,28 @@ def merge_publications(df, manual_path=None, cache_path=None, email=None,
     if query_api and cache_path is not None:
         save_pub_table(updated_cache, cache_path)
 
+    reviewed = set(manual_df["Assembly Accession"].str.strip())
     n_lifted = 0
-    for index, row in df.iterrows():
-        if row["Embargo"] not in _EMBARGOED_STATES:
-            continue
+    for index, row in df[df["Assembly Accession"].isin(reviewed)].iterrows():
         acc = str(row["Assembly Accession"])
         pub = lookup.get(acc)
+        # A linked publication can concern a project or reuse these data. Only
+        # the reviewed table establishes express publication of this assembly.
+        if row["Embargo"] not in ("Embargoed", "Not Embargoed") or not str(row.get("EmbargoPolicy", "")).startswith("VGP,"):
+            continue
+        if "embargo" in str(row.get("Assembly BioSample Description Comment", "")).lower():
+            continue
         if pub is None or not _has_publication(pub):
             continue
 
         pub_date = str(pub.get("PublicationDate", "")).strip()
-        lift_date = today
-        parsed = pd.to_datetime(pub_date, errors="coerce")
-        if pd.notna(parsed):
-            lift_date = parsed
+        lift_date = pd.to_datetime(pub_date, format="%Y-%m-%d", errors="coerce")
+        deposited = pd.to_datetime(row.get("Assembly Release Date"), errors="coerce")
+        scheduled = pd.to_datetime(row.get("EmbargoLiftDate"), errors="coerce")
+        if pd.isna(deposited) or pd.isna(scheduled) or pd.isna(lift_date):
+            continue
+        if not (deposited <= lift_date <= today and lift_date < scheduled):
+            continue
         days_until = int((lift_date - today).days)
 
         df.at[index, "Embargo"] = "Not Embargoed"
@@ -261,16 +276,11 @@ def merge_publications(df, manual_path=None, cache_path=None, email=None,
         df.at[index, "EmbargoLiftDate"] = lift_date.strftime("%Y-%m-%d")
         df.at[index, "EmbargoDaysUntil"] = days_until
 
-        reason = str(df.at[index, "EmbargoReason"])
-        reason += (
-            " However, this assembly has been expressly published"
-            + (" on {}".format(pub_date) if pub_date else "")
-            + (" ({})".format(pub["Publication"]) if pub.get("Publication") else "")
-            + ". Under the VGP data-use policy an assembly is released from its"
-            + " embargo when it is expressly published, so it is no longer"
-            + " embargoed (source: {}).".format(pub.get("Source", "lookup"))
+        df.at[index, "EmbargoReason"] = (
+            f"The time-based VGP embargo was scheduled to end on {scheduled:%Y-%m-%d}. "
+            f"The data producers expressly published this assembly on {pub_date}, "
+            "releasing it from embargo on that date."
         )
-        df.at[index, "EmbargoReason"] = reason
         n_lifted += 1
 
     print("Publication linking lifted the embargo on {} assemblies.".format(n_lifted))

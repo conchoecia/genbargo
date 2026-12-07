@@ -29,7 +29,11 @@ Repository = "https://github.com/conchoecia/genbargo"
 genbargo = "genbargo.cli:main"
 
 [tool.setuptools]
-packages = ["genbargo"]
+packages = ["genbargo", "genbargo.assembly_specifications"]
+package-dir = { "genbargo.assembly_specifications" = "assembly_specifications" }
+
+[tool.setuptools.package-data]
+"genbargo.assembly_specifications" = ["publications_manual.tsv", "Sanger_25_genomes.tsv"]
 
 [tool.ruff]
 line-length = 120
