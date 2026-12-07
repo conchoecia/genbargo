@@ -19,16 +19,16 @@ from datetime import date
 
 import pandas as pd
 
-from genbargo import __version__, embargo, publications, report, scrape
+from genbargo import __version__, embargo, publications, report, scope, scrape
 
 DEFAULT_CONFIG = {
-    "taxon": 33208,
+    "taxon": scope.EUKARYOTA,
     "input_dir": "input",
     "output_dir": "output",
     "dashboard_dir": "dashboard",
     "prefix": "spreadsheet_genomes",
     "conservative": True,
-    "query_publications": True,
+    "query_publications": False,
     "email": "dts@lehigh.edu",
     "api_key": None,
 }
@@ -161,7 +161,7 @@ def build_parser():
     sub = parser.add_subparsers(dest="command", required=True)
 
     p = sub.add_parser("scrape", help="Download NCBI assembly metadata into a TSV.")
-    p.add_argument("--taxon", default="33208", help="NCBI taxon id (default 33208 = Metazoa).")
+    p.add_argument("--taxon", default=str(scope.EUKARYOTA), help="NCBI taxon ID (default 2759 = Eukaryota).")
     p.add_argument("--outdir", default="input", help="Output directory for the TSV.")
     p.add_argument("--no-lineage", action="store_true", help="Skip the ete4 Lineage column.")
     p.add_argument("--datasets-bin", default=None, help="Path to the `datasets` binary.")

@@ -36,9 +36,7 @@ def add_scholarly_options(parser):
     )
 
 
-def search(client, accession, paper_limit=100, context_limit=3):
-    from pilot_publication_links import retrieve_links
-
+def exact_records(client, accession):
     search_term = f'"{accession}"[Assembly Accession]'
     hits = client.search_ids(search_term, retmax=100)
     if int(hits["count"]) != len(hits["idlist"]):
@@ -46,13 +44,21 @@ def search(client, accession, paper_limit=100, context_limit=3):
     summaries = client.summaries(hits["idlist"])
     if set(summaries) != set(hits["idlist"]):
         raise ValueError("Incomplete Assembly summaries")
+    return {
+        uid: record for uid, record in summaries.items()
+        if accession in (record.get("assemblyaccession"), (record.get("synonym") or {}).get("genbank"),
+                         (record.get("synonym") or {}).get("refseq"))
+    }
+
+
+def search(client, accession, paper_limit=100, context_limit=3):
+    from pilot_publication_links import retrieve_links
+
     records = {}
     projects = {}
     samples = {}
-    for uid, record in summaries.items():
+    for uid, record in exact_records(client, accession).items():
         synonyms = record.get("synonym") or {}
-        if accession not in (record.get("assemblyaccession"), synonyms.get("genbank"), synonyms.get("refseq")):
-            continue
         project_ids = set()
         for field in ("gb_bioprojects", "rs_bioprojects"):
             for project in record.get(field) or []:

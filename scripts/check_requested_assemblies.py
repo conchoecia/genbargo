@@ -15,7 +15,10 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from find_assembly_papers import add_scholarly_options, search, version
+from find_assembly_papers import add_scholarly_options, exact_records, search, version
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from genbargo import scope  # noqa: E402
 
 SCHEMA = """CREATE TABLE IF NOT EXISTS genbargo_decisions (
     accession TEXT, evaluated_on TEXT, status TEXT, basis TEXT, policy TEXT, source TEXT,
@@ -149,20 +152,26 @@ def read_targets(path):
         rows = csv.reader(stream, delimiter="\t")
         first = next((row for row in rows if any(cell.strip() for cell in row)), [])
         if not first:
-            return []
+            return {}
         if "Assembly Accession" in first:
             column = first.index("Assembly Accession")
-            accessions = []
+            accessions = {}
         else:
             if len(first) != 1:
                 raise ValueError("Use a single accession column or a TSV with an Assembly Accession header")
             column = 0
-            accessions = [version(first[0].strip())]
+            acc = version(first[0].strip())
+            accessions = {acc: scope.membership(acc)}
         for row in rows:
             if row and any(cell.strip() for cell in row):
                 if len(row) <= column:
                     raise ValueError("Requested build row is missing the accession column")
-                accessions.append(version(row[column].strip()))
+                acc = version(row[column].strip())
+                status = scope.membership(acc, dict(zip(first, row)) if "Assembly Accession" in first else None)
+                prior = accessions.get(acc, scope.UNKNOWN)
+                if status != scope.UNKNOWN and prior not in (scope.UNKNOWN, status):
+                    raise ValueError(f"Conflicting scope metadata for {acc}")
+                accessions[acc] = prior if status == scope.UNKNOWN else status
         return accessions
 
 
@@ -175,20 +184,64 @@ def open_index(path, tmp, stack):
     return stack.enter_context(closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)))
 
 
-def run(db, accessions, args):
+def live_membership(client, acc):
+    records = exact_records(client, acc)
+    if not records:
+        return scope.UNKNOWN
+    if all(record.get("assemblystatus") in {"Contig", "Scaffold"} for record in records.values()):
+        return scope.OUTSIDE
+    pending = {uid for uid, rec in records.items() if rec.get("assemblystatus") not in {"Contig", "Scaffold"}}
+    uid_terms = " OR ".join(f"{int(uid)}[UID]" for uid in sorted(pending))
+
+    def matching(cohort):
+        result = client.search_ids(f"({uid_terms}) AND ({cohort})", retmax=len(pending))
+        found = set(result["idlist"])
+        if int(result["count"]) != len(found) or not found <= pending:
+            raise ValueError("Incomplete or inconsistent scope query")
+        if any(result.get("errorlist", {}).values()):
+            raise ValueError("NCBI could not interpret the scope query")
+        return found
+
+    if matching(scope.ENTREZ_SCOPE):
+        return scope.IN_SCOPE
+    excluded = matching("txid2[Organism:exp] OR txid2157[Organism:exp] OR txid10239[Organism:exp]")
+    return scope.OUTSIDE if excluded == pending else scope.UNKNOWN
+
+
+def run(db, accessions, args, target_scope=None):
     failed = False
     with TemporaryDirectory() as work, ExitStack() as stack:
         tmp = Path(work)
         client = None
         index = None
+        def http_client():
+            nonlocal client
+            if client is None:
+                from pilot_publication_links import Client
+
+                client = Client(args.cache or tmp / "http_cache")
+            return client
+
         for acc in dict.fromkeys(accessions):
-            decision = previous(db, acc, args.as_of)
+            membership = (target_scope or {}).get(acc) or scope.membership(acc)
             packet = {
                 "accession": acc,
                 "intended_use": "third-party genome-wide publication using the assembly",
                 "as_of": args.as_of.isoformat(),
-                "last_evaluation": decision,
             }
+            if membership == scope.UNKNOWN and not args.offline:
+                try:
+                    membership = live_membership(http_client(), acc)
+                except (OSError, ValueError, RuntimeError, KeyError) as exc:
+                    packet["error"] = str(exc)
+                    failed = True
+            packet["scope"] = membership
+            if membership != scope.IN_SCOPE:
+                packet.update(action="not_assessed", reason=scope.REASONS[membership])
+                print(json.dumps(packet, ensure_ascii=False), flush=True)
+                continue
+            decision = previous(db, acc, args.as_of)
+            packet["last_evaluation"] = decision
             if clear(decision) and not args.recheck:
                 packet["action"] = "reused_clearance"
             else:
@@ -207,12 +260,8 @@ def run(db, accessions, args):
                     ]
                 packet["action"] = "needs_search"
                 if not args.offline:
-                    from pilot_publication_links import Client
-
-                    if client is None:
-                        client = Client(args.cache or tmp / "http_cache")
                     try:
-                        packet["public_evidence"] = search(client, acc, args.paper_limit, args.context_limit)
+                        packet["public_evidence"] = search(http_client(), acc, args.paper_limit, args.context_limit)
                         store_policy_check(db, acc, packet["public_evidence"])
                         if packet["public_evidence"]["search_errors"]:
                             packet["action"] = "partial_search"
@@ -290,7 +339,8 @@ def main():
     add_scholarly_options(check)
     args = parser.parse_args()
     if args.task == "check":
-        accessions = args.accessions + (read_targets(args.targets) if args.targets else [])
+        target_scope = read_targets(args.targets) if args.targets else {}
+        accessions = args.accessions + list(target_scope)
         if not accessions:
             parser.error("Supply at least one versioned accession or a nonempty --targets file")
     with closing(open_registry(args.registry)) as db:
@@ -303,7 +353,7 @@ def main():
         if args.task == "record-review":
             record_review(db, args)
             return 0
-        return run(db, accessions, args)
+        return run(db, accessions, args, target_scope)
 
 
 if __name__ == "__main__":

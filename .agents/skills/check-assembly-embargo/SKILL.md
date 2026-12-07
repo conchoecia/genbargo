@@ -5,6 +5,8 @@ description: Check third-party genome-wide publication priority for requested pu
 
 The registry covers third-party genome-wide publication using the assembly. Evaluate raw-read use, annotations or other purposes separately. The optional animal evidence index catalogs papers. A paper in that index is one input into a clearance decision. Scope each run to the versions the user is considering building.
 
+Routine review covers Eukaryota (NCBI taxid 2759) at Chromosome or Complete Genome level, including previous assembly versions. Check the exact version against the bundled inventory or public lineage and level before reusing a clearance. Known viral, bacterial, archaeal, contig and scaffold builds receive `not_assessed` with `outside_routine_scope`. An unverified scope also receives `not_assessed`, with `scope_unverified`. On a snapshot miss, an online run can verify membership at NCBI before any BioProject or literature search.
+
 1. Import a full Genbargo decision report using the date it was evaluated. Include holds and unresolved rows so a later review can supersede an earlier clearance. The default registry is private to the local user, under the user state directory (`genbargo/decisions.sqlite`). Use `--registry PATH` to select another database. Keep target lists and optional HTTP caches outside the checkout in a private directory.
 
    ```sh

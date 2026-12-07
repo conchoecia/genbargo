@@ -9,8 +9,8 @@ command-line tools (no sequence or annotation downloads), plus an ete4 step that
 adds the ``Lineage`` column (the semicolon-delimited taxid path, e.g. ``;7742;``,
 that the embargo report uses to detect vertebrates).
 
-Recipe (mirrors the chrombase scrape):
-    datasets summary genome taxon --as-json-lines <taxid> > <taxid>.json
+Metadata collection:
+    datasets summary genome taxon <taxid> --assembly-level chromosome,complete --assembly-version all --as-json-lines > <taxid>.json
     dataformat tsv genome --inputfile <taxid>.json --fields <FIELDS> > <taxid>.tsv
     (+ add the Lineage column via ete4 NCBITaxa)
 """
@@ -113,7 +113,8 @@ def download_summary_json(taxon, out_json, datasets_bin=None):
     datasets_bin = _resolve_binary("datasets", datasets_bin)
     with open(out_json, "w") as fh:
         subprocess.run(
-            [datasets_bin, "summary", "genome", "taxon", "--as-json-lines", str(taxon)],
+            [datasets_bin, "summary", "genome", "taxon", str(taxon), "--as-json-lines",
+             "--assembly-level", "chromosome,complete", "--assembly-version", "all"],
             stdout=fh, check=True,
         )
     return out_json
@@ -198,7 +199,8 @@ def scrape(taxon, outdir, datestamp, datasets_bin=None, dataformat_bin=None,
     format_json_to_tsv(json_path, tsv_path, dataformat_bin=dataformat_bin)
 
     df = pd.read_csv(tsv_path, sep="\t", dtype=str)
-    print("  {} assemblies retrieved.".format(len(df)))
+    print(f"  {df['Assembly Accession'].nunique():,} distinct assembly versions in {len(df):,} metadata rows.")
+    df["Assembly Query Taxon"] = str(taxon)
     df["Assembly BioProject Lineage Accession"] = df["Assembly Accession"].map(assembly_projects(json_path))
     if add_lineage:
         print("Adding Lineage column via ete4 (this can be slow on first run)...")

@@ -2,6 +2,8 @@
 
 Genbargo evaluates public assembly builds for third-party genome-wide first presentation. A depositor can reserve first publication while making sequence files public. INSDC's own policy gives access to its public records. An unknown producer policy is reported as requiring review. [INSDC policy](https://www.insdc.org/policy/)
 
+Routine review covers eukaryotic Chromosome and Complete Genome assemblies. Mixed input tables retain known exclusions as `Not assessed` with basis `outside_routine_scope`. Entries with insufficient scope evidence use `scope_unverified`. These rows appear in the full table and are excluded from the active, review and cleared sets.
+
 ## Vertebrate Genomes Project
 
 The VGP's operative transition date is **May 1, 2024**, announced in a revision last updated July 8, 2024. The project uses the start of work on the genome. A deposit before the transition establishes the old cohort. A later deposit supplies an upper bound on the start date. The VGP website footer also mentions June 30, while the operative paragraph explicitly identifies May 1 and defines the cohort. [VGP policy](https://vertebrategenomesproject.org/data-use-policies)
@@ -33,7 +35,7 @@ The VGP umbrella includes contributing projects with their own terms. A sole umb
 
 ## Checking a decision
 
-`EmbargoBasis`, `PolicyMembershipEvidence`, `PolicyCohortEvidence` and `EmbargoReason` record the decision. Unknown deadlines stay blank. `Embargo Ambiguous` includes missing policy evidence, unresolved producer publication and accession-specific comments that require interpretation. The legacy filter's `*_embargoed_*` files include everything withheld from the cleared set. The dashboard counts active and review cases separately and exports `embargoed.tsv` and `review.tsv`. Historical runs need period-appropriate metadata and policy evidence.
+`EmbargoBasis`, `PolicyMembershipEvidence`, `PolicyCohortEvidence` and `EmbargoReason` record the decision. Unknown deadlines stay blank. `Embargo Ambiguous` includes missing policy evidence, unresolved producer publication and accession-specific comments that require interpretation. The legacy filter's `*_embargoed_*` files contain active embargoes and unresolved policy or publication decisions. The dashboard counts active and review cases separately and exports `embargoed.tsv` and `review.tsv`. Historical runs need period-appropriate metadata and policy evidence.
 
 The scraper puts assembly-level BioProject ancestry in one field per build. BioSample parentage alone cannot identify which project produced a particular assembly. The bundled Sanger table records the direct ENA study and its last update. The classifier uses that declaration on or after the recorded update. The script below repeats both the NCBI and ENA lookups. Its output can also be joined to a new input TSV by exact accession to supply `Study`, `DeclaredPolicy` and `StudyLastUpdated`. Review changed records before replacing a saved snapshot.
 

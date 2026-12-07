@@ -24,7 +24,8 @@ def make_df(rows):
         "Assembly Release Date": pd.Timestamp("2020-01-01"),
         "Annotation Release Date": pd.NaT,
         "Assembly BioSample Description Comment": "",
-        "Lineage": ";7742;",
+        "Lineage": ";2759;7742;",
+        "Assembly Level": "Chromosome",
     }
     records = []
     for r in rows:
@@ -262,7 +263,8 @@ def test_asg_project_has_its_own_open_policy():
 def test_conflicting_rows_stay_out_of_cli_clearance(tmp_path):
     from genbargo import cli
 
-    base = {"Assembly Accession": "GCA_999999999.1", "Assembly Release Date": "2024-01-01"}
+    base = {"Assembly Accession": "GCA_999999999.1", "Assembly Release Date": "2024-01-01",
+            "Lineage": ";2759;", "Assembly Level": "Chromosome"}
     path = tmp_path / "input.tsv"
     pd.DataFrame([dict(base, **{"Assembly BioProject Lineage Accession": "PRJEB40665"}), base]).to_csv(path, sep="\t", index=False)
     cli.main(["filter", "-t", str(path), "--as-of", "2026-08-10", "-d", str(tmp_path), "--no-dashboard"])

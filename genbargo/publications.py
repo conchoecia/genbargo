@@ -25,7 +25,7 @@ from functools import lru_cache
 
 import pandas as pd
 
-from genbargo import data_path, vgp
+from genbargo import data_path, scope, vgp
 
 # Columns used for both the manual and cache tables.
 PUB_COLUMNS = [
@@ -329,6 +329,8 @@ def merge_publications(df, manual_path=None, cache_path=None, email=None,
     eligible = {"start_date_missing", "initial_deposit_missing", "first_publication", "overlapping_first_publication",
                 "legacy_release_unverified", "policy_clock", "missing_annotation_date", "annotation_window_unverified"}
     for index, row in df.iterrows():
+        if row["Embargo"] == scope.NOT_ASSESSED:
+            continue
         acc = str(row["Assembly Accession"])
         approval = approvals.get(acc)
         if approval and approval["PublicationDate"] <= today_string:
