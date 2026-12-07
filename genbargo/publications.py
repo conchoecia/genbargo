@@ -292,7 +292,7 @@ def attach_citation_claims(df, path):
 # --------------------------------------------------------------------------- #
 def merge_publications(df, manual_path=None, cache_path=None, email=None,
                        api_key=None, query_api=False, today=None):
-    """Lift the embargo on any embargoed assembly that has been published.
+    """Apply dated, exact-build producer evidence to publication priority.
 
     For every currently-embargoed row with a known publication, set
     ``Embargo`` to "Not Embargoed", fill the ``EmbargoLift*`` columns, set the
@@ -300,8 +300,7 @@ def merge_publications(df, manual_path=None, cache_path=None, email=None,
     When ``query_api`` is True the cache is refreshed and written back to
     ``cache_path``.
     """
-    if today is None:
-        today = pd.Timestamp.today()
+    today = (pd.Timestamp.today() if today is None else pd.Timestamp(today)).normalize()
     today_string = today.strftime("%Y-%m-%d")
 
     manual_df = load_pub_table(manual_path)
@@ -354,7 +353,8 @@ def merge_publications(df, manual_path=None, cache_path=None, email=None,
         if paper is None:
             continue
         date = pd.Timestamp(paper["PublicationDate"])
-        if date > today:
+        deposited = pd.to_datetime(row.get("Assembly Release Date"), errors="coerce")
+        if date > today or pd.isna(deposited) or date < deposited:
             continue
         df.at[index, "AssemblyPublicationDOI"] = paper["DOI"]
         df.at[index, "AssemblyPublicationDate"] = paper["PublicationDate"]

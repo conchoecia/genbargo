@@ -30,7 +30,11 @@ Repository = "https://github.com/conchoecia/genbargo"
 genbargo = "genbargo.cli:main"
 
 [tool.setuptools]
-packages = ["genbargo"]
+packages = ["genbargo", "genbargo.assembly_specifications"]
+package-dir = { "genbargo.assembly_specifications" = "assembly_specifications" }
+
+[tool.setuptools.package-data]
+"genbargo.assembly_specifications" = ["Sanger_25_genomes.tsv", "publications_manual.tsv", "vgp_phase1.tsv", "study_policies.tsv", "publication_approvals.tsv", "animal_journal_approvals.tsv"]
 
 [tool.ruff]
 line-length = 120
@@ -43,6 +47,3 @@ ignore = ["E501", "E741"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-
-[tool.setuptools.data-files]
-"share/genbargo/assembly_specifications" = ["assembly_specifications/Sanger_25_genomes.tsv", "assembly_specifications/publications_manual.tsv", "assembly_specifications/vgp_phase1.tsv", "assembly_specifications/study_policies.tsv", "assembly_specifications/publication_approvals.tsv", "assembly_specifications/animal_journal_approvals.tsv"]

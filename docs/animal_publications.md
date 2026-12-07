@@ -4,7 +4,7 @@ The December 7, 2026 snapshot covers the public records returned by NCBI Assembl
 
 The animal journal approval table ships with Genbargo. The filter and publication builder consult it offline alongside the original approvals and VGP preprints. The earliest documented qualifying paper date for each build applies to historical queries. The publication builder prefers an eligible journal citation. Separate project rules and record-specific notices still govern the embargo decision. An unresolved publication search leaves the existing policy decision in effect.
 
-Of 38,147 exact versions, 3,942 have a producer journal article, 287 have a producer preprint only, 14,547 have assembly- or project-level leads, 7,784 have only a species-title lead and 11,587 have no mapped candidate. The journal approvals cover 2,149 distinct article identifiers, counting version-specific DOIs separately.
+Of 38,147 exact versions, 3,942 have a producer journal article, 288 have a producer preprint only, 14,546 have assembly- or project-level leads, 7,784 have only a species-title lead and 11,587 have no mapped candidate. The journal approvals cover 2,149 distinct article identifiers, counting version-specific DOIs separately.
 
 ## Look up a build
 

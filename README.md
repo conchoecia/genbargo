@@ -8,7 +8,7 @@
 
 The filter handles VGP, Sanger 25, Darwin Tree of Life, Aquatic Symbiosis Genomics and DNA Zoo, and flags affiliate terms for review. The VGP policy changed on May 1, 2024 according to when work on the genome started. A public deposit before the cutoff establishes the older cohort. Later deposits sometimes need a start date. [Policy history and input fields](docs/embargo_policies.md)
 
-The offline publication lookup covers 3,942 exact versions with producer journal papers. The animal-wide search added 2,224 versions to the original approvals and established earlier journal dates for 70 builds. Both commands resolve approved builds before contacting Entrez. Each approval includes the DOI, article date and evidence locator. The lookup also covers 303 exact builds from two VGP preprints. The publication builder prefers a journal record when both exist for a build. [Animal index and lookup examples](docs/animal_publications.md) · [Animal journal approvals](assembly_specifications/animal_journal_approvals.tsv) · [Original journal approvals](assembly_specifications/publication_approvals.tsv)
+The offline publication lookup covers 3,942 exact versions with producer journal papers. The animal-wide search added 2,224 versions to the original approvals and established earlier journal dates for 70 builds. Both commands resolve approved builds before contacting Entrez. Each approval includes the DOI, article date and evidence locator. The lookup also covers 304 exact builds from two VGP preprints. The publication builder prefers a journal record when both exist for a build. [Animal index and lookup examples](docs/animal_publications.md) · [Animal journal approvals](assembly_specifications/animal_journal_approvals.tsv) · [Original journal approvals](assembly_specifications/publication_approvals.tsv)
 
 The source tables include exact ENA declarations for the 55 bundled Sanger builds, curated producer papers and the VGP Phase I accession supplement. Pass a Chrombase validation table with `--citation-claims assembly_claims.tsv` to display additional producer and reuse candidates. [Publication evidence and refresh commands](docs/publication_curation_handoff.md)
 
@@ -68,3 +68,14 @@ MIT — see [LICENSE](LICENSE). If you use genbargo, please cite it
 Use `filter_assemblies.py --as-of YYYY-MM-DD` or `genbargo filter --as-of YYYY-MM-DD` to evaluate a dated metadata snapshot. The date governs both the policy calculation and output filenames. Archive the input metadata, policy revision and publication evidence used for each run. Entries in the automatic publication cache are curation candidates. For express publication under a VGP policy, add the exact assembly accession.version, publication date, DOI or PMID, and title to the reviewed manual table. A missing date, a future publication, or a link found only in the automatic cache cannot lift an embargo.
 
 An online publication refresh retries negative lookups after 30 days. Previously identified papers remain available for review in the publication cache.
+
+## Citing genbargo
+
+If you use `genbargo` in your work, please cite the following paper:
+
+> Schultz, D.T., Blümel, A., Destanović, D., Sarigol, F., & Simakov, O. (2026).
+> Topological mixing and irreversibility in animal chromosome evolution.
+> *Science Advances*, **12**(34), eadz5561.
+> [https://doi.org/10.1126/sciadv.adz5561](https://doi.org/10.1126/sciadv.adz5561)
+
+See also [`CITATION.cff`](CITATION.cff).
