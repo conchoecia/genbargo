@@ -82,3 +82,14 @@ MIT — see [LICENSE](LICENSE). If you use genbargo, please cite it
 Use `filter_assemblies.py --as-of YYYY-MM-DD` or `genbargo filter --as-of YYYY-MM-DD` to evaluate a dated metadata snapshot. The date governs both the policy calculation and output filenames. Archive the input metadata, policy revision and publication evidence used for each run. Entries in the automatic publication cache are curation candidates. For express publication under a VGP policy, add the exact assembly accession.version, publication date, DOI or PMID, and title to the reviewed manual table. A missing date, a future publication, or a link found only in the automatic cache cannot lift an embargo.
 
 An online publication refresh retries negative lookups after 30 days. Previously identified papers remain available for review in the publication cache.
+
+## Citing genbargo
+
+If you use `genbargo` in your work, please cite the following paper:
+
+> Schultz, D.T., Blümel, A., Destanović, D., Sarigol, F., & Simakov, O. (2026).
+> Topological mixing and irreversibility in animal chromosome evolution.
+> *Science Advances*, **12**(34), eadz5561.
+> [https://doi.org/10.1126/sciadv.adz5561](https://doi.org/10.1126/sciadv.adz5561)
+
+See also [`CITATION.cff`](CITATION.cff).
