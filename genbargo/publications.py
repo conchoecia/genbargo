@@ -52,15 +52,20 @@ def _empty_pub_frame() -> pd.DataFrame:
 def journal_approvals():
     """Index the shipped journal publications once, preserving accession and version."""
     approvals = {}
-    with open(data_path("assembly_specifications/publication_approvals.tsv")) as source:
-        for row in csv.DictReader(source, delimiter="\t"):
-            acc = row["Assembly Accession"]
-            if not re.fullmatch(r"GC[AF]_\d{9}\.\d+", acc) or acc in approvals or not row["DOI"]:
-                raise ValueError(f"Invalid journal approval for {acc!r}")
-            date.fromisoformat(row["PublicationDate"])
-            row["ReviewedSource"] = row["Source"] + " " + row["EvidenceLocator"]
-            row["Source"] = "journal approval"
-            approvals[acc] = row
+    for filename in ("publication_approvals.tsv", "animal_journal_approvals.tsv"):
+        seen = set()
+        with open(data_path("assembly_specifications/" + filename)) as source:
+            for row in csv.DictReader(source, delimiter="\t"):
+                acc = row["Assembly Accession"]
+                if not re.fullmatch(r"GC[AF]_\d{9}\.\d+", acc) or acc in seen or not row["DOI"]:
+                    raise ValueError(f"Invalid journal approval for {acc!r} in {filename}")
+                seen.add(acc)
+                date.fromisoformat(row["PublicationDate"])
+                if acc in approvals and approvals[acc]["PublicationDate"] <= row["PublicationDate"]:
+                    continue
+                row["ReviewedSource"] = row["Source"] + " " + row["EvidenceLocator"]
+                row["Source"] = "journal approval"
+                approvals[acc] = row
     return approvals
 
 

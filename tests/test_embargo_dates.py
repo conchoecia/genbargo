@@ -291,10 +291,14 @@ def test_vgp_preprints_resolve_offline_in_both_publication_commands(tmp_path, mo
             build_publication_database.main()
         rows = publications.load_pub_table(output).set_index("Assembly Accession")
         assert set(rows.index) == rhie | {phase, both}
-        assert set(rows.loc[sorted(rhie), "DOI"]) == {"10.1101/2020.05.22.110833"}
-        assert set(rows.loc[sorted(rhie), "PublicationDate"]) == {"2020-05-23"}
+        journal_pairs = {"GCF_003957555.1", "GCF_008822105.2"}  # Named in the 2021 paper's submitted-build table.
+        preprint_only = rhie - journal_pairs
+        assert set(rows.loc[sorted(journal_pairs), "DOI"]) == {"10.1038/s41586-021-03451-0"}
+        assert set(rows.loc[sorted(journal_pairs), "PublicationDate"]) == {"2021-04-28"}
+        assert set(rows.loc[sorted(preprint_only), "DOI"]) == {"10.1101/2020.05.22.110833"}
+        assert set(rows.loc[sorted(preprint_only), "PublicationDate"]) == {"2020-05-23"}
         assert rows.at[phase, "DOI"] == "10.64898/2026.06.24.732306"
-        assert set(rows.loc[sorted(rhie | {phase}), "Source"]) == {"producer preprint"}
+        assert set(rows.loc[sorted(preprint_only | {phase}), "Source"]) == {"producer preprint"}
         assert rows.at[both, "Source"] == "journal approval"
 
 
