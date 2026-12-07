@@ -35,6 +35,8 @@ python scripts/check_requested_assemblies.py check --targets "$targets"
 
 The [embargo review skill](.agents/skills/check-assembly-embargo/SKILL.md) explains how to assess an old BioProject notice, record a release and keep the target list private. The [paper search](.agents/skills/find-assembly-papers/SKILL.md) and [paper review](.agents/skills/review-assembly-paper/SKILL.md) skills cover producer publications and their evidence.
 
+Searches for an unresolved assembly also query Europe PMC full text and indexed accession IDs, and PubMed’s Secondary Source ID field. Results include article identifiers, the route that found each paper, and exact-version passages from available open articles. Three additional skills cover [archive refresh](.agents/skills/refresh-assembly-index/SKILL.md), [supplementary tables and haplotypes](.agents/skills/review-assembly-supplement/SKILL.md), and [public-export review](.agents/skills/review-public-export/SKILL.md).
+
 ## Usage
 
 ```bash

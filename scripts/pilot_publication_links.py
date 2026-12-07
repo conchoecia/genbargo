@@ -59,6 +59,12 @@ def chunks(items, size):
         yield items[start : start + size]
 
 
+def api_error(data):
+    if isinstance(data, dict):
+        return data.get("error") or data.get("ERROR") or data.get("esearchresult", {}).get("error")
+    return None
+
+
 class Client:
     def __init__(self, output):
         self.cache = output / "http"
@@ -70,7 +76,9 @@ class Client:
         key = json.dumps([url, params], sort_keys=True)
         file = self.cache / (hashlib.sha256(key.encode()).hexdigest() + ".json")
         if file.exists():
-            return json.loads(file.read_text())
+            cached = json.loads(file.read_text())
+            if not api_error(cached):
+                return cached
         started = time.monotonic()
         for attempt in range(5):
             time.sleep(0.36 if attempt == 0 else 2**attempt)
@@ -78,10 +86,9 @@ class Client:
                 response = self.session.get(url, params=params, timeout=35)
                 response.raise_for_status()
                 data = response.text if xml else response.json()
-                if not xml and (
-                    "error" in data or "error" in data.get("esearchresult", {})
-                ):
-                    raise ValueError(str(data)[:200])
+                error = api_error(data)
+                if error:
+                    raise ValueError(str(error)[:200])
                 break
             except (requests.RequestException, ValueError):
                 if attempt == 4:
