@@ -14,11 +14,12 @@ from collections import defaultdict
 from datetime import date
 from pathlib import Path
 
+from animal_paper_evidence import ACCESSION as ACC
+from animal_paper_evidence import Observation, excerpt, license_and_credit, mention_contexts
 from animal_publication_snapshot import table
 from lxml import etree
 
 SPEC = Path(__file__).resolve().parents[1] / "assembly_specifications"
-ACC = re.compile(r"\bGC[AF]_\d{9}\.\d+(?!\d)")
 LABELS = {
     "genbank assembly accession",
     "genbank accession",
@@ -84,7 +85,7 @@ def article_evidence(root, meta, title, found, inventory):
         return {}
     if not re.search(r"\b(?:genomes?|assembl(?:y|ies))\b", title, re.I):
         return {}
-    evidence = {}
+    evidence = defaultdict(list)
     if re.search(r"\b(?:genome sequences? of|genome assembl(?:y|ies)|de novo genome|reference genome)\b", title, re.I):
         for tab in root.xpath("./body//table-wrap"):
             caption = words(tab.find("caption")).lower()
@@ -98,7 +99,8 @@ def article_evidence(root, meta, title, found, inventory):
                     for cell in cells[1:]:
                         acc = cell.strip(" .")
                         if acc in unique_taxa:
-                            evidence[acc] = f"{words(tab.find('label')) or 'Genome data table'}, {cells[0]}"
+                            loc = f"{words(tab.find('label')) or 'Genome data table'}, {cells[0]}"
+                            evidence[acc].append(Observation("producer_table_row", loc, " ".join(cells), acc))
     for par in root.xpath("./body//p | ./back//sec//p | ./front/article-meta/abstract//p"):
         para = " ".join(" ".join(par.itertext()).split())
         if par.xpath(".//table|ancestor::table-wrap"):
@@ -132,9 +134,8 @@ def article_evidence(root, meta, title, found, inventory):
             ownership = OWNERSHIP.search(sent)
             if not ownership and (not in_deposition or len(unique_taxa) > 1):
                 continue
-            evidence.setdefault(
-                acc, (words(section[0]) if section else "Article text") + ", genome deposition statement naming " + acc
-            )
+            loc = (words(section[0]) if section else "Article text") + ", genome deposition statement naming " + acc
+            evidence[acc].append(Observation("deposition_statement", loc, sent, acc))
     # Scientific Data often links the deposit using a numbered data reference.
     # Resolve only an explicit producer deposit in Data Availability and only its cited reference.
     for sec in root.xpath("./body//sec | ./back//sec"):
@@ -160,10 +161,9 @@ def article_evidence(root, meta, title, found, inventory):
                     continue
                 targets = set(ACC.findall(etree.tostring(refs[0], encoding="unicode")))
                 if len(targets) == 1 and targets <= unique_taxa:
-                    evidence.setdefault(
-                        next(iter(targets)),
-                        f"{words(sec.find('title'))}, producer deposition and data reference {refid}",
-                    )
+                    acc = next(iter(targets))
+                    loc = f"{words(sec.find('title'))}, producer deposition and data reference {refid}"
+                    evidence[acc].append(Observation("deposition_reference", loc, para, DEPOSIT.search(para).group()))
     return evidence
 
 
@@ -187,7 +187,7 @@ def named_deposits(root, meta, title, inventory, index):
         " ".join(words(x) for x in meta.findall("abstract"))
     ):
         return {}
-    result = {}
+    result = defaultdict(list)
     for sec in root.xpath("./body//sec | ./back//sec"):
         label = words(sec.find("title"))
         if not re.search(r"^data (?:availab|records|access)|^availability of data", label, re.I):
@@ -240,7 +240,8 @@ def named_deposits(root, meta, title, inventory, index):
                     if len(matches) == 1:
                         acc, anchor = matches[0]
                         if title_matches(title, inventory[acc]["species"]):
-                            result[acc] = f"{label}, deposited {key}, {anchor}, unique matching GenBank version"
+                            loc = f"{label}, deposited {key}, {anchor}, unique matching GenBank version"
+                            result[acc].append(Observation("deposit_identity_match", loc, passage, key))
     return result
 
 
@@ -276,6 +277,7 @@ def verify(snapshot, out, folders):
             date.fromisoformat(row["PublicationDate"])
             validated[acc, doi] = tuple(row[field] for field in FIELDS)
     mentions = set()
+    observations = set()
     artifacts = {}
     bodies = set()
     for folder in folders:
@@ -324,6 +326,22 @@ def verify(snapshot, out, folders):
                 day,
             )
             mentions.update((acc, paper) for acc in found)
+            license_url, credit = license_and_credit(meta)
+            article_url = (
+                "https://pmc.ncbi.nlm.nih.gov/articles/" + pmc + "/"
+                if pmc
+                else "https://doi.org/" + doi
+                if doi
+                else "https://pubmed.ncbi.nlm.nih.gov/" + pmid + "/"
+            )
+
+            def record(acc, obs):
+                snippet = excerpt(obs.passage, obs.anchor) if license_url else ""
+                observations.add((acc, paper, obs.kind, obs.locator, article_url, snippet, license_url, credit))
+
+            if found:
+                for acc, obs in mention_contexts(root, found):
+                    record(acc, obs)
             if (
                 not day
                 or not doi.startswith("10.")
@@ -342,8 +360,16 @@ def verify(snapshot, out, folders):
                 or re.search(r"biorxiv|medrxiv|preprint", journal, re.I)
             ):
                 continue
-            verified = article_evidence(root, meta, title, found, inventory)
-            verified.update(named_deposits(root, meta, title, inventory, identifiers))
+            verified = {}
+            for acc, matches in article_evidence(root, meta, title, found, inventory).items():
+                for obs in matches:
+                    record(acc, obs)
+                    if acc not in verified or obs.kind == "producer_table_row":
+                        verified[acc] = obs.locator
+            for acc, matches in named_deposits(root, meta, title, inventory, identifiers).items():
+                for obs in matches:
+                    record(acc, obs)
+                    verified[acc] = obs.locator
             verified.update(reviewed.get(doi, {}))
             for acc, loc in verified.items():
                 if acc in inventory:
@@ -360,6 +386,11 @@ def verify(snapshot, out, folders):
     table(out / "animal_journal_approvals.tsv", FIELDS, (first[a] for a in sorted(first)))
     gztable(out / "producer_evidence.tsv.gz", FIELDS, (validated[key] for key in sorted(validated)))
     gztable(out / "article_bodies.tsv.gz", ["pmcid"], ((pmc,) for pmc in sorted(bodies)))
+    gztable(
+        out / "article_observations.tsv.gz",
+        ["accession", "paper_id", "kind", "locator", "source_url", "excerpt", "license_url", "credit"],
+        sorted(observations),
+    )
     gztable(out / "article_mentions.tsv.gz", ["accession", "paper_id"], sorted(mentions))
     gztable(
         out / "article_metadata.tsv.gz",

@@ -9,6 +9,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+from animal_publication_supplements import FILES, supplement_url
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from genbargo import vgp  # noqa: E402
@@ -33,6 +35,36 @@ CREATE TABLE article_search(pmcid TEXT PRIMARY KEY,has_body INTEGER,archive_stat
 CREATE TABLE assembly_papers(accession TEXT REFERENCES assemblies,paper_id TEXT REFERENCES papers,
     relationship TEXT,locator TEXT,approval_date TEXT,
     PRIMARY KEY(accession,paper_id,relationship,locator));
+CREATE TABLE paper_observations(
+    accession TEXT NOT NULL REFERENCES assemblies, paper_id TEXT NOT NULL REFERENCES papers,
+    evidence_type TEXT NOT NULL, locator TEXT NOT NULL, source_url TEXT NOT NULL,
+    excerpt TEXT, license_url TEXT, credit TEXT,
+    UNIQUE(accession,paper_id,evidence_type,locator,source_url,excerpt));
+CREATE VIEW publication_evidence AS
+    SELECT accession,paper_id,evidence_type,
+           CASE WHEN evidence_type IN ('text_mention','table_mention','bibliography_mention')
+                THEN 'lead' ELSE 'producer' END AS role,
+           'assembly_version' AS scope,locator,source_url,excerpt,license_url,credit
+    FROM paper_observations
+    UNION ALL
+    SELECT a.accession,a.paper_id,a.relationship,
+           CASE WHEN a.relationship IN ('producer_journal','producer_preprint') THEN 'producer' ELSE 'lead' END,
+           CASE a.relationship WHEN 'assembly_pubmed' THEN 'assembly_record'
+                WHEN 'bioproject_pubmed' THEN 'bioproject'
+                WHEN 'supplement_lead' THEN 'sample_and_project' ELSE 'assembly_version' END,
+           a.locator,
+           CASE WHEN a.relationship='assembly_pubmed' THEN 'https://www.ncbi.nlm.nih.gov/datasets/genome/'||a.accession||'/'
+                WHEN a.relationship='bioproject_pubmed' THEN 'https://www.ncbi.nlm.nih.gov/bioproject/'||a.locator||'/'
+                WHEN a.locator LIKE 'https://%' THEN substr(a.locator,1,instr(a.locator||' ',' ')-1)
+                WHEN p.doi<>'' THEN 'https://doi.org/'||p.doi
+                WHEN p.pmcid<>'' THEN 'https://pmc.ncbi.nlm.nih.gov/articles/'||p.pmcid||'/'
+                WHEN p.pmid<>'' THEN 'https://pubmed.ncbi.nlm.nih.gov/'||p.pmid||'/' END,
+           NULL,NULL,NULL
+    FROM assembly_papers a JOIN papers p USING(paper_id)
+    UNION ALL
+    SELECT a.accession,s.paper_id,'species_title','lead','taxon',a.species,
+           'https://pubmed.ncbi.nlm.nih.gov/'||p.pmid||'/',NULL,NULL,NULL
+    FROM species_titles s JOIN assemblies a USING(taxid) JOIN papers p USING(paper_id);
 CREATE INDEX assembly_uid_members ON assembly_records(assembly_uid,accession);
 CREATE INDEX project_members ON projects(project_uid,assembly_uid);
 CREATE INDEX assembly_papers_type ON assembly_papers(relationship,accession);
@@ -62,7 +94,7 @@ def build(snapshot, verified, output, day):
         db.executescript(SCHEMA)
         db.executemany(
             "INSERT INTO metadata VALUES (?,?)",
-            [("snapshot_date", day), ("cohort_query", "txid33208[Organism:exp]"), ("schema_version", "1")],
+            [("snapshot_date", day), ("cohort_query", "txid33208[Organism:exp]"), ("schema_version", "2")],
         )
         inventory = set()
         for r in rows(snapshot / "assemblies.tsv"):
@@ -149,6 +181,23 @@ def build(snapshot, verified, output, day):
             ),
         )
 
+        db.executemany(
+            "INSERT INTO paper_observations VALUES (?,?,?,?,?,?,?,?)",
+            (
+                (
+                    r["accession"],
+                    article_keys[r["paper_id"]],
+                    r["kind"],
+                    r["locator"],
+                    r["source_url"],
+                    r["excerpt"] or None,
+                    r["license_url"] or None,
+                    r["credit"] or None,
+                )
+                for r in rows(verified / "article_observations.tsv.gz")
+            ),
+        )
+
         def evidence(r, kind, loc):
             acc = r["Assembly Accession"]
             if acc in inventory and r.get("PMID", "") not in retired:
@@ -161,6 +210,34 @@ def build(snapshot, verified, output, day):
         for path in [SPEC / "publication_approvals.tsv", verified / "producer_evidence.tsv.gz"]:
             for r in rows(path):
                 evidence(r, "producer_journal", r["Source"] + " " + r["EvidenceLocator"])
+        # Preserve reviewed source records independently of the preferred locator for a journal approval.
+        supplement_sources = {"10.1038/" + FILES[name][0]: name for name in ("mammals", "birds", "vertebrates")}
+        for filename, source_rows in (
+            ("supplement", rows(snapshot / "supplement_evidence.tsv")),
+            ("curation", rows(SPEC / "animal_reviewed_evidence.tsv")),
+        ):
+            for r in source_rows:
+                acc, doi, loc = r["Assembly Accession"], r["DOI"].lower(), r["EvidenceLocator"]
+                if not db.execute(
+                    "SELECT 1 FROM assembly_papers WHERE accession=? AND paper_id=? AND relationship='producer_journal'",
+                    (acc, doi),
+                ).fetchone():
+                    continue
+                if filename == "supplement":
+                    name = supplement_sources[doi]
+                    kind = "supplement_build_match" if name == "birds" else "producer_supplement_row"
+                    urls = [supplement_url(name)]
+                    if name == "birds":
+                        urls.extend(
+                            [supplement_url("original"), "https://www.ncbi.nlm.nih.gov/datasets/genome/" + acc + "/"]
+                        )
+                else:
+                    kind = "reviewed_build_identification"
+                    urls = [r["Source"]]
+                db.executemany(
+                    "INSERT INTO paper_observations VALUES (?,?,?,?,?,NULL,NULL,NULL)",
+                    [(acc, doi, kind, loc, url) for url in urls],
+                )
         for r in preprint_approvals().values():
             evidence(r, "producer_preprint", r["ReviewedSource"])
         for acc, r in vgp.phase1_assemblies().items():

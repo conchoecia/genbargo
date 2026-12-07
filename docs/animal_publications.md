@@ -39,6 +39,32 @@ WHERE a.accession = 'GCA_004027315.2' AND p.retracted = 0;
 
 The `coverage` view assigns each build to the strongest available category. A `no_candidate` result means the searches found no mapped candidate. Authors sometimes give only specimen identifiers, use a different taxonomic name, or publish a spreadsheet that is unindexed. A journal record can be a Genome Note published under an open peer-review model.
 
+## Inspect all the evidence for a paper
+
+The `publication_evidence` view returns one row per observation about a build and paper. Filter by versioned accession and DOI to see the source, its scope, the exact location, and any excerpt together. A pair can have both an NCBI Assembly link and a BioProject link, as well as a passage, a table row, or a supplement entry.
+
+```sql
+SELECT evidence_type, role, scope, locator, excerpt, source_url
+FROM publication_evidence
+WHERE accession = 'GCA_036417725.1'
+  AND paper_id = '10.1038/s41597-024-03853-5'
+ORDER BY role DESC, evidence_type, locator;
+```
+
+For this soybean hawkmoth example, the Data Records section names the deposited accession. NCBI also links the same paper to Assembly UID 21256271 and BioProject PRJNA1060222. Running the query returns those observations separately, alongside the text, table, bibliography and species-title matches. [Producer article](https://pmc.ncbi.nlm.nih.gov/articles/PMC11443141/) · [Assembly](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_036417725.1/) · [BioProject](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1060222/)
+
+| Source of evidence | Details retained |
+| --- | --- |
+| NCBI Assembly and BioProject | Separate `assembly_pubmed` and `bioproject_pubmed` rows with the archive UID or project accession and a public record link. These come from NCBI's Entrez links. An Assembly UID can cover a GenBank/RefSeq pair, and a project can cover several builds. |
+| Primary paper | `producer_table_row` for an exact assembly or haplotype in a producer's data table, `deposition_statement` for the authors' deposition sentence, and `deposit_identity_match` for an independently corroborated build name or metric. The verifier also supports a deposition statement linked to an accession through a numbered data reference. |
+| Supplement or reviewed identification | `producer_supplement_row` for a submitted or generated assembly, `supplement_build_match` for a specimen/WGS/assembly-metric match, and `reviewed_build_identification` for an individually checked paper-to-build identification. `supplement_lead` records partial matches. |
+| A paper that mentions the assembly | `text_mention`, `table_mention` and `bibliography_mention` locate representative visible occurrences. `exact_mention` records an accession anywhere in the XML, including a link. A paper can cite a genome for comparison or reuse. |
+| Taxon or consortium | `species_title` records a title match at taxon level. `consortium_listing` records a build's inclusion in a consortium supplement. The `scope` column shows how broadly each observation applies. |
+
+The view includes the existing journal and preprint decision records. Multiple rows can describe the same underlying evidence, especially when a paper appears in both PMC and a publisher archive. Row counts do not measure confidence. An absent archive-link row means the corresponding link was not found in this snapshot.
+
+A populated `excerpt` contains up to 24 consecutive words around the matched identifier or deposition phrase, with whitespace normalized. Table cells are read left to right. The extract carries the source, article-level license and available credit. This snapshot includes snippets for explicitly marked CC BY, CC0 and Public Domain Mark sources. Other sources retain their locators. Bibliography entries and archive links carry no excerpt.
+
 ## Rebuild
 
 Install Genbargo with its optional curation dependencies and install Poppler's `pdftotext`. From the checkout run the following command with the actual collection date.
