@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 from urllib.parse import urlencode
 
 from assembly_policy_metadata import observations, project_metadata, sample_metadata
+from scholarly_assembly_search import scholarly_search
 
 
 def version(value):
@@ -16,7 +17,26 @@ def version(value):
     return value
 
 
-def search(client, accession):
+def add_scholarly_options(parser):
+    parser.add_argument(
+        "--paper-limit",
+        type=int,
+        choices=range(1, 1001),
+        metavar="1..1000",
+        default=100,
+        help="maximum candidates per scholarly index query (default: 100)",
+    )
+    parser.add_argument(
+        "--context-limit",
+        type=int,
+        choices=range(0, 101),
+        metavar="0..100",
+        default=3,
+        help="maximum open articles to examine per build (default: 3)",
+    )
+
+
+def search(client, accession, paper_limit=100, context_limit=3):
     from pilot_publication_links import retrieve_links
 
     search_term = f'"{accession}"[Assembly Accession]'
@@ -82,7 +102,9 @@ def search(client, accession):
         if result and any(row["status"] == "record_unavailable" for row in result):
             errors[route] = "One or more linked records were unavailable"
 
+    literature = scholarly_search(client, accession, paper_limit, context_limit, errors) if records else None
     return {
+        "scholarly_literature": literature,
         "accession": accession,
         "matching_assembly_records": [records[uid] for uid in sorted(records)],
         "linked_bioprojects": [
@@ -114,9 +136,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("public_accession", type=version)
     parser.add_argument("--cache", type=Path, help="reuse a local cache to replay the same search")
+    add_scholarly_options(parser)
     args = parser.parse_args()
     with TemporaryDirectory() as tmp:
-        result = search(Client(args.cache or Path(tmp)), args.public_accession)
+        result = search(Client(args.cache or Path(tmp)), args.public_accession, args.paper_limit, args.context_limit)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return int(bool(result["search_errors"]))
 

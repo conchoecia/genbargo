@@ -15,7 +15,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from find_assembly_papers import search, version
+from find_assembly_papers import add_scholarly_options, search, version
 
 SCHEMA = """CREATE TABLE IF NOT EXISTS genbargo_decisions (
     accession TEXT, evaluated_on TEXT, status TEXT, basis TEXT, policy TEXT, source TEXT,
@@ -212,7 +212,7 @@ def run(db, accessions, args):
                     if client is None:
                         client = Client(args.cache or tmp / "http_cache")
                     try:
-                        packet["public_evidence"] = search(client, acc)
+                        packet["public_evidence"] = search(client, acc, args.paper_limit, args.context_limit)
                         store_policy_check(db, acc, packet["public_evidence"])
                         if packet["public_evidence"]["search_errors"]:
                             packet["action"] = "partial_search"
@@ -287,6 +287,7 @@ def main():
     )
     check.add_argument("--recheck", action="store_true", help="include previously cleared builds in the search")
     check.add_argument("--cache", type=Path, help="local HTTP cache for resuming or replaying the same search")
+    add_scholarly_options(check)
     args = parser.parse_args()
     if args.task == "check":
         accessions = args.accessions + (read_targets(args.targets) if args.targets else [])

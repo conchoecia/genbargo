@@ -11,7 +11,7 @@ The registry covers third-party genome-wide publication using the assembly. Eval
    python scripts/check_requested_assemblies.py import-report "$report" --evaluated-on "$report_date"
    ```
 
-2. Run the lookup on the requested TSV (`Assembly Accession` column) or one accession per line. Use `--offline` to plan an entirely local run. The command automatically uses the bundled animal evidence index when present. Use `--evidence-index PATH` for another local copy. With network access the command uses Python and `requests` to search only unresolved public builds. Supplying a fresh HTTP cache starts a new snapshot. `--recheck` also investigates previously cleared builds, for example after a correction or new policy notice.
+2. Run the lookup on the requested TSV (`Assembly Accession` column) or one accession per line. Use `--offline` to plan an entirely local run. The command automatically uses the bundled animal evidence index when present. Use `--evidence-index PATH` for another local copy. With network access the command uses Python and `requests` to search only unresolved public builds in NCBI and Europe PMC. The literature packet includes source-located accession mentions when open article text is available. Supplying a fresh HTTP cache starts a new snapshot. `--recheck` also investigates previously cleared builds, for example after a correction or new policy notice.
 
    ```sh
    python scripts/check_requested_assemblies.py check --targets "$targets" --as-of "$evaluation_date"
