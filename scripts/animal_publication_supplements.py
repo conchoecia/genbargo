@@ -22,13 +22,16 @@ FILES = {
 ACCESSION = re.compile(r"\bGC[AF]_\d{9}\.\d+\b")
 
 
-def supplement(cache, name):
+def supplement_url(name):
     slug, filename = FILES[name]
+    return f"https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2F{slug}/MediaObjects/{filename}"
+
+
+def supplement(cache, name):
+    _, filename = FILES[name]
     path = cache / (("birds" if name == "original" else name) + "-" + filename)
     if not path.exists():
-        url = (
-            f"https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2F{slug}/MediaObjects/{filename}"
-        )
+        url = supplement_url(name)
         response = requests.get(url, timeout=120)
         response.raise_for_status()
         path.write_bytes(response.content)

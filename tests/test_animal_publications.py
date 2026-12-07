@@ -83,3 +83,32 @@ def test_paper_reporting_an_old_and_a_new_assembly():
     meta = root.find("front/article-meta")
     assert set(article_evidence(root, meta, title, set(inv), inv)) == {new}
     assert set(named_deposits(root, meta, title, inv, deposit_index(inv))) == {new}
+
+
+def test_multiple_observations_for_one_version():
+    from animal_paper_evidence import excerpt, license_and_credit, mention_contexts
+
+    root = etree.fromstring(f"""<article><front><article-meta><abstract>We present a genome.</abstract>
+    <permissions><copyright-statement>Example authors</copyright-statement><license
+    xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://creativecommons.org/licenses/by/4.0/"/>
+    </permissions></article-meta></front><body><sec><title>Data availability</title>
+    <table-wrap><label>Table 1</label><caption>Genome assembly statistics</caption><table>
+    <tr><td>Assembly accession</td><td>{ACC}</td></tr></table></table-wrap>
+    <p>Our final genome assembly was deposited in GenBank under {ACC}.</p></sec></body>
+    <back><ref-list><ref id="r1"><label>4</label><mixed-citation>{ACC}</mixed-citation></ref></ref-list></back></article>""")
+    meta = root.find("front/article-meta")
+    inv = {ACC: {"species": TAXON}}
+    evidence = article_evidence(root, meta, "The genome sequence of " + TAXON, {ACC}, inv)
+    assert {obs.kind for obs in evidence[ACC]} == {"producer_table_row", "deposition_statement"}
+    assert {obs.kind for _, obs in mention_contexts(root, {ACC})} == {
+        "table_mention",
+        "text_mention",
+        "bibliography_mention",
+    }
+    for obs in evidence[ACC]:
+        assert ACC in excerpt(obs.passage, obs.anchor)
+    assert license_and_credit(meta) == ("https://creativecommons.org/licenses/by/4.0/", "Example authors")
+    license_node = meta.find("permissions/license")
+    license_node.set("{http://www.w3.org/1999/xlink}href", "https://creativecommons.org/licenses/by-nc/4.0/")
+    assert license_and_credit(meta) == ("", "")
+    assert excerpt("Unrelated words", ACC) == ""
