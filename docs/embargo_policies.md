@@ -33,6 +33,8 @@ The VGP umbrella includes contributing projects with their own terms. A sole umb
 | DOE Joint Genome Institute | The transition depends on proposal timing, sample receipt and product delivery. Current and legacy projects can have different access or use terms. Genbargo requires review of the project record. [Current policy and transition provisions](https://jgi.doe.gov/data-policy-support/data-policy) |
 | Other VGP affiliates | The revised VGP policy identifies exceptions, including DToL and Revive & Restore or Colossal-sponsored genomes. Bat1K, B10K, T2T, HPRC, ERGA, EBP affiliation or a sequencing centre alone supplies insufficient evidence of an accession's terms. [VGP exceptions and project list](https://vertebrategenomesproject.org/data-use-policies) |
 
+The [additional policy survey](additional_embargo_policies.md) documents Bat1K, Squalomix, GBB, i5k, plant genome projects and individual deposit terms. It includes release evidence and a reproducible cross-reference to the routine inventory.
+
 ## Checking a decision
 
 `EmbargoBasis`, `PolicyMembershipEvidence`, `PolicyCohortEvidence` and `EmbargoReason` record the decision. Unknown deadlines stay blank. `Embargo Ambiguous` includes missing policy evidence, unresolved producer publication and accession-specific comments that require interpretation. The legacy filter's `*_embargoed_*` files contain active embargoes and unresolved policy or publication decisions. The dashboard counts active and review cases separately and exports `embargoed.tsv` and `review.tsv`. Historical runs need period-appropriate metadata and policy evidence.
