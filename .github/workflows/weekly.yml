@@ -53,5 +53,15 @@ jobs:
           git switch -c "$branch"
           git commit -m "Refresh the weekly embargo dashboard"
           git push origin "HEAD:refs/heads/$branch"
-          gh pr create --base main --head "$branch" --title "Refresh the weekly embargo dashboard" \
-            --body "Updates the dashboard summary from the scheduled public NCBI assembly search."
+          review_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...${branch}?expand=1"
+          if result=$(gh pr create --base main --head "$branch" --title "Refresh the weekly embargo dashboard" \
+            --body "Updates the dashboard summary from the scheduled public NCBI assembly search." 2>&1); then
+            echo "Dashboard pull request: $result" >> "$GITHUB_STEP_SUMMARY"
+          elif [[ "$result" == *"GitHub Actions is not permitted to create or approve pull requests"* ]]; then
+            echo "::warning::GitHub blocked automatic pull request creation. The review branch is ready."
+            echo "[Open the dashboard pull request]($review_url)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "$result" >&2
+            echo "[Review the dashboard branch]($review_url)" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
