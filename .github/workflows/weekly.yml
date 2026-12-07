@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   update:
@@ -37,12 +38,20 @@ jobs:
         run: |
           genbargo all --config genbargo.config.yaml
 
-      - name: Commit the updated dashboard
+      - name: Open a pull request for the updated dashboard summary
         shell: bash -el {0}
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config --local user.email "actions@github.com"
           git config --local user.name "genbargo bot"
-          git add dashboard assembly_specifications/publications_cache.tsv
-          git commit -m "weekly: refresh embargo dashboard ($(date -u +%Y-%m-%d))" \
-            || echo "No changes to commit"
-          git push || echo "Nothing to push"
+          git add dashboard/README.md
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          branch="weekly-dashboard-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git commit -m "Refresh the weekly embargo dashboard"
+          git push origin "HEAD:refs/heads/$branch"
+          gh pr create --base main --head "$branch" --title "Refresh the weekly embargo dashboard" \
+            --body "Updates the dashboard summary from the scheduled public NCBI assembly search."

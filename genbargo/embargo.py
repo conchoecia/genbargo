@@ -23,7 +23,7 @@ from datetime import date
 
 import pandas as pd
 
-from genbargo import data_path, vgp
+from genbargo import data_path, scope, vgp
 from genbargo import publications as _publications
 from genbargo import report as _report
 
@@ -151,11 +151,23 @@ def annotate_embargo_status(df, conservative=False) -> pd.DataFrame:
                     PolicyMembershipEvidence="", PolicyCohortEvidence="", EmbargoLiftPublication="",
                     EmbargoLiftPublicationPMID="", EmbargoLiftPublicationDOI="", EmbargoLiftDate="", EmbargoDaysUntil=None,
                     AssemblyPublicationDOI="", AssemblyPublicationDate="", AssemblyPublicationEvidence="", AssemblyPublicationRole="", CitationGuidance="")
+    rows = df.to_dict("records")
+    memberships = {}
+    for row in rows:
+        accession = row["Assembly Accession"]
+        member = scope.membership(accession, row)
+        if accession in memberships and member != memberships[accession]:
+            member = scope.UNKNOWN
+        memberships[accession] = member
     results = []
-    for row in df.to_dict("records"):
+    for row in rows:
         result = defaults.copy()
         results.append(result)
         acc = row["Assembly Accession"]
+        membership = memberships[acc]
+        if membership != scope.IN_SCOPE:
+            result.update(Embargo=scope.NOT_ASSESSED, EmbargoBasis=membership, EmbargoReason=scope.REASONS[membership])
+            continue
         released = _date(row.get("Assembly Release Date"))
         if pd.isna(released) or released > today:
             result.update(EmbargoBasis="unavailable_release_date", EmbargoReason="No public release date on or before this evaluation date.")
@@ -426,7 +438,7 @@ def _filter(args):
                            "accession": x.split("_")[1].split("-")[2]}
                           for x in rbhlist}
 
-    list_of_dfs = [pd.read_csv(x, sep="\t") for x in list_of_ncbi_tsvs]
+    list_of_dfs = [pd.read_csv(x, sep="\t", low_memory=False, dtype={"Assembly Query Taxon": str, "Organism Taxonomic ID": str}) for x in list_of_ncbi_tsvs]
     df = pd.concat(list_of_dfs)
     df = df.reset_index(drop=True)
     for col in ["Assembly BioSample Description Comment", "Lineage", "Assembly Submitter"]:
@@ -502,11 +514,15 @@ def _filter(args):
                 else:
                     if correct_accession not in df["Assembly Accession"].tolist():
                         raise IOError("The accession {} is not in the dataframe, but we should have found it.".format(correct_accession))
+                    status = df.loc[df["Assembly Accession"] == correct_accession, "Embargo"].iloc[0]
+                    if status == scope.NOT_ASSESSED:
+                        dest = os.path.join(args.output_directory, f"genomes_not_assessed_rbh_files_{datetoday}")
+                        os.makedirs(dest, exist_ok=True)
+                    elif status == OPEN:
+                        dest = notembargodir
                     else:
-                        if df[df["Assembly Accession"] == correct_accession]["Embargo"].tolist()[0] == "Not Embargoed":
-                            shutil.copy(accession_dict[key]["filepath"], notembargodir)
-                        else:
-                            shutil.copy(accession_dict[key]["filepath"], embargodir)
+                        dest = embargodir
+                    shutil.copy(accession_dict[key]["filepath"], dest)
             print()
             print()
 
@@ -518,7 +534,7 @@ def _filter(args):
     notembargospreadsheet = os.path.join(args.output_directory, f"{args.prefix}_notembargoed_{datetoday}.tsv")
     df.to_csv(allspreadsheet, sep="\t", index=False)
     df[df["Embargo"] == "Not Embargoed"].to_csv(notembargospreadsheet, sep="\t", index=False)
-    df[~df["Embargo"].isin(["Not Embargoed"])].to_csv(embargospreadsheet, sep="\t", index=False)
+    df[df["Embargo"].isin(["Embargoed", REVIEW])].to_csv(embargospreadsheet, sep="\t", index=False)
 
     keep_columns = ["Assembly Accession", "Current Accession", "Organism Name", "Organism Common Name",
                     "Assembly Submitter", "Organism Taxonomic ID",
@@ -543,7 +559,7 @@ def _filter(args):
     notembargospreadsheet = os.path.join(args.output_directory, f"{args.prefix}_notembargoed_{datetoday}_fewerColumns.tsv")
     subdf.to_csv(allspreadsheet, sep="\t", index=False)
     subdf[subdf["Embargo"] == "Not Embargoed"].to_csv(notembargospreadsheet, sep="\t", index=False)
-    subdf[~subdf["Embargo"].isin(["Not Embargoed"])].to_csv(embargospreadsheet, sep="\t", index=False)
+    subdf[subdf["Embargo"].isin(["Embargoed", REVIEW])].to_csv(embargospreadsheet, sep="\t", index=False)
 
     reportfile = os.path.join(args.output_directory, f"{args.prefix}_report_{datetoday}.txt")
     generate_report(reportfile, df, files_missing_in_tsv, accession_dict)

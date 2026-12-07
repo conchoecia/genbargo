@@ -3,8 +3,8 @@
 # Used by `genbargo scrape` and the weekly GitHub Action. Command-line flags
 # override anything set here.
 
-# NCBI taxon to scrape. 33208 = Metazoa (all animals); 7742 = Vertebrata.
-taxon: 33208
+# Routine inventory: eukaryotic Chromosome and Complete Genome assemblies.
+taxon: 2759
 
 # Where scraped input TSVs are written.
 input_dir: input
@@ -22,8 +22,8 @@ prefix: spreadsheet_genomes
 conservative: true
 
 # --- Publication linking ---
-# Query NCBI Entrez for the publications of embargoed assemblies.
-query_publications: true
+# Routine refresh uses curated local citations. Search online for requested builds.
+query_publications: false
 # Contact email for NCBI Entrez (NCBI requires this). Override in CI via the
 # ENTREZ_EMAIL secret/env var.
 email: dts@lehigh.edu

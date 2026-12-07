@@ -3,6 +3,12 @@ name: refresh-assembly-index
 description: Refresh a dated NCBI assembly inventory or compare snapshots for new versions, changed records, and replacements. Use when maintaining archive coverage or selecting changed builds for review.
 ---
 
+For Genbargo’s routine inventory, fetch the public descendants of NCBI taxid 2759 at Chromosome or Complete Genome level. The command uses the NCBI `datasets` CLI and Entrez Assembly to refresh exact GCA/GCF versions. It retains both reported levels and the Entrez record ID where available. Use a new cache per dated snapshot. Producer papers and embargo decisions are reviewed separately for requested builds.
+
+```sh
+python scripts/refresh_eukaryote_inventory.py --cache "$cache_dir" --date "$snapshot_date"
+```
+
 Choose the archive and taxonomic scope of the existing inventory. For archive-wide work use the assembly summaries from the NCBI Genomes FTP service. Obtain matching GenBank and RefSeq *current and historical* files when that is the promised coverage. Full archives can be large. A requested build lookup can run against the current inventory without downloading the archive. [NCBI Genomes FTP](https://www.ncbi.nlm.nih.gov/datasets/docs/v2/data-processing/policies-annotation/genomeftp/) · [NCBI assembly summaries](https://ftp.ncbi.nlm.nih.gov/genomes/ASSEMBLY_REPORTS/)
 
 Keep each complete download in its own dated directory. Record the URLs, scope, retrieval times, SHA-256 digests and row counts. Verify the requested files finished and compare their headers and counts with the previous snapshot. Keep the previous inventory usable while building the next one.

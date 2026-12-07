@@ -78,27 +78,31 @@ def build_dashboard_markdown(df, today=None, repo_url=REPO_URL) -> str:
     embargoed = df[is_embargoed].copy()
     vert_mask = _is_vertebrate(df)
 
-    n_total = len(df)
+    skipped = df["Embargo"].eq("Not assessed")
+    n_skipped = int(skipped.sum())
+    n_total = len(df) - n_skipped
     n_embargoed = int(is_embargoed.sum())
     n_embargoed_vert = int((is_embargoed & vert_mask).sum())
     n_not_embargoed = int((df["Embargo"] == "Not Embargoed").sum())
-    n_vert = int(vert_mask.sum())
+    n_vert = int((vert_mask & ~skipped).sum())
 
     t = "# Embargoed Genome Assemblies Dashboard\n\n"
     t += "This page is generated automatically by "
     t += "[genbargo]({}). ".format(repo_url)
-    t += "It summarises the embargo status of genome assemblies deposited at "
-    t += "NCBI/ENA, based on the data-use policies of the submitting projects.\n\n"
+    t += "Routine review covers eukaryotic assemblies at NCBI’s Chromosome or Complete Genome level. "
+    t += "Counts use distinct accession versions. Builds with insufficient publication or policy evidence require review.\n\n"
     t += "**Last updated:** {}\n\n".format(today_string)
 
     t += "## Summary\n\n"
     t += "| Metric | Count |\n| --- | --- |\n"
     t += "| Assemblies analysed | {} |\n".format(n_total)
+    if n_skipped:
+        t += f"| Not assessed under routine scope | {n_skipped} |\n"
     t += "| Currently embargoed | {} |\n".format(n_embargoed)
     t += "| &nbsp;&nbsp;of which vertebrate (taxid 7742) | {} |\n".format(n_embargoed_vert)
     t += "| Require policy or publication review | {} |\n".format((df["Embargo"] == "Embargo Ambiguous").sum())
     t += "| Not embargoed | {} |\n".format(n_not_embargoed)
-    t += "| Vertebrate assemblies total | {} |\n".format(n_vert)
+    t += "| Vertebrate assemblies analysed | {} |\n".format(n_vert)
     t += "\n"
 
     # Counts of embargoed genomes by policy.
