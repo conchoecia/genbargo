@@ -36,9 +36,27 @@ Six July 2026 assemblies have direct BioProject descriptions tying the embargo t
 | B10K | Its access guide directs readers to NCBI for published assemblies and to an application for unpublished ones. A portal access gate supplies no general third-party deadline for a version already at NCBI. [B10K guide §1](https://b10k.com/uploads/files/20250930/0ba42e5ae228970ffc6d30e223ff37d8.pdf) |
 | Kākāpō125+ | Population data require approval from the Department of Conservation and Te Rūnanga o Ngāi Tahu. The project explicitly identifies the VGP reference assembly as outside that process. [Project's scope statement](https://www.doc.govt.nz/our-work/kakapo-recovery/what-we-do/research-for-the-future/kakapo125-gene-sequencing/) · [population data terms](https://www.doc.govt.nz/our-work/kakapo-recovery/what-we-do/research-for-the-future/kakapo125-gene-sequencing/request-kakapo125-data/) |
 
+## Using the rules
+
+`genbargo filter` and the public annotation builder evaluate these conditions for third-party genome-wide publication. An exact assembly version or an archive BioProject can identify a policy to investigate. A dated, build-specific event can settle it. The report gives the applicable initiatives, links to their terms, the decision basis, a source and the effective date when established. An independent hold, an unavailable record or conflicting evidence can keep a build in review.
+
+| Applicable policy | Evidence that settles publication priority |
+| --- | --- |
+| GBB, Squalomix | GBB accepts a `member_article` explicitly publishing the target data, a public release, or 36 calendar months from the confirmed planned consortium end. Squalomix accepts the producer's `first_presentation` of the build or a public release. A dated `active_reservation` can establish a hold for either. |
+| Bat projects | Use `flagship` or 18 calendar months from `data_freeze` for the early-access agreement. Use `named_paper` for the manuscript named by an archive notice, and `verified_removal` for an until-removal notice. The four notices observed on December 7 establish a hold on that date. A later evaluation requires a fresh record check. |
+| i5k and CSHL duckweed | An exact i5k producer publication or the CSHL team's comprehensive peer-reviewed analysis can clear its build. A confirmed pre-release reservation establishes a hold. A CSHL `partner_deposit` sends the decision to the originating producer. |
+| Kentucky, water buffalo and maize | Kentucky requires an `express_assembly_publication`. Buffalo and maize require the reserved `first_global_analysis` for the covered build or line. Match the notice to the actual material, especially on reused maize BioProjects. |
+| Wheat, CCGP and Canadian BioGenome | The wheat release covers the named Chinese Spring v1.0 resource. Its exact NCBI assembly was public on August 20, 2018. CCGP allows general use of its `completed_reference` once public at NCBI. For Canadian BioGenome, check the individual sample and public release terms. [Wheat release by July 18](https://www.ebi.ac.uk/about/news/technology-and-innovation/new-wheat-genome-assembly-ensembl/) · [Canadian sample guidance](https://earthbiogenome.ca/indigenous.mhtml) |
+| HPRC | A matched `published_release` includes producer preprints. A documented release-specific `data_freeze` also qualifies starting the day **after** its first anniversary. Earlier genome-wide publications require coordination. The decision covers publication priority only. [Publication protocol](https://humanpangenome.org/publication_protocol/) |
+| GAP, B10K and Kākāpō125+ | GAP's `portal_deposit` produces a 12-month portal access threshold. Check actual public release terms for publication. The B10K access guide distinguishes published and application-only products. The Kākāpō125+ `vgp_reference` exception delegates the reference to VGP. Neither an application requirement nor an NCBI deposit supplies a publication deadline. |
+
+For an additional reviewed build, supply a tab-separated file to `genbargo filter --initiative-evidence events.tsv`. The [bundled evidence](../assembly_specifications/initiative_evidence.tsv) gives working examples. Use the columns `accession`, `policy`, `event`, `date` (ISO calendar day), `source` (public URL) and `locator` (record field, table row or policy section). Use the policy names in the file or the [rule definitions](../genbargo/initiatives.py). Supply one row per fact. Use `active_reservation` for a producer restriction verified on the evaluation day. An older observation prompts a new check. Use `public_release` for an explicit release applicable to third parties. Permission granted to one researcher applies to that researcher. A source with only a month of precision cannot supply an exact clock start.
+
+The [HPRC2 preprint](https://doi.org/10.64898/2026.07.21.739710) describes the July 22, 2026 presentation of Release 2. Its [pinned manifest](https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/2a7e3a5b1ca10454762699176b1a0a1027ccbf21/data_tables/assemblies_release2_v1.0.index.csv) identifies producer, version and haplotype. The [426 reviewed rows](../assembly_specifications/hprc_release2.tsv) cover entries marked `hprc` with an archive haplotype match. Six entries with a documented haplotype swap, 28 partner-produced entries and six external references are outside this approval. To reproduce the list, pass the downloaded pinned CSV, a decompressed public annotation database, and the output path to [the importer](../scripts/import_hprc_release2.py).
+
 ## Matches in the December 7 inventory
 
-The [source list](policy_survey_sources.tsv) records 79 public project declarations, umbrella identifiers or exact producer-listed versions. They match **106 distinct accession versions** in the 24,147-version inventory. Rows were selected from explicit BioProject wording and producer-published identifiers. Portal policies without a verified project or build identifier are described above and excluded from this count. The counts measure evidence coverage. Only a scoped decision for the specific build establishes current priority.
+The [source list](../assembly_specifications/policy_survey_sources.tsv) records 79 public project declarations, umbrella identifiers or exact producer-listed versions. They match **106 distinct accession versions** in the 24,147-version inventory. Rows were selected from explicit BioProject wording and producer-published identifiers. Portal policies without a verified project or build identifier are described above and excluded from this count. The counts measure evidence coverage. Only a scoped decision for the specific build establishes current priority.
 
 | Source group | Exact versions | Evidence |
 | --- | ---: | --- |
@@ -55,7 +73,7 @@ For a reproducible count, decompress the [evidence index](../data/eukaryote_anno
 ```sql
 .mode tabs
 CREATE TEMP TABLE survey(policy TEXT, evidence TEXT, identifier TEXT, source_url TEXT);
-.import --skip 1 docs/policy_survey_sources.tsv survey
+.import --skip 1 assembly_specifications/policy_survey_sources.tsv survey
 CREATE TEMP VIEW policy_matches AS
 SELECT policy, accession FROM survey JOIN assembly_sources ON source_id='bioproject:' || identifier
 UNION

@@ -23,7 +23,7 @@ from datetime import date
 
 import pandas as pd
 
-from genbargo import annotations, data_path, scope, vgp
+from genbargo import annotations, data_path, initiatives, scope, vgp
 from genbargo import publications as _publications
 from genbargo import report as _report
 
@@ -136,7 +136,13 @@ def _vgp(row, result, released, today, conservative):
 
 
 def annotate_embargo_status(df, conservative=False) -> pd.DataFrame:
-    """Assess public assemblies for genome-wide first presentation as of the reference date."""
+    """Assess project terms and version-specific initiative evidence as of the reference date."""
+    annotated = _annotate_project_terms(df, conservative)
+    return initiatives.apply_frame(annotated, now(), annotations.snapshot())
+
+
+def _annotate_project_terms(df, conservative=False):
+    """Establish underlying project terms before combining publication and archive evidence."""
     if not isinstance(df, pd.DataFrame) or "Assembly Accession" not in df:
         raise ValueError("Expected an assembly table with an Assembly Accession column.")
     if not df.index.is_unique:
@@ -384,6 +390,7 @@ def parse_args():
     parser.add_argument("-n", "--no_transfer", action="store_true", default=False,
                         help="Do not transfer the rbh files.")
     # Publication linking (fills the former step-5 TODO).
+    parser.add_argument("--initiative-evidence", help="Reviewed exact-version policy events TSV")
     parser.add_argument("--citation-claims", help="Chrombase assembly_claims.tsv with exact-build literature leads")
     parser.add_argument("--publications-manual", default=DEFAULT_MANUAL_PUBS,
                         help="Curated TSV of assembly->publication mappings (manual overrides).")
@@ -420,6 +427,17 @@ def main(args=None):
         return _filter(args)
     finally:
         _NOW.reset(token)
+
+
+def _protect_conflicting_rows(df):
+    duplicate = df["Assembly Accession"].duplicated(keep=False)
+    if duplicate.any():
+        signatures = df.loc[duplicate].groupby("Assembly Accession")[["Embargo", "EmbargoPolicy", "EmbargoLiftDate"]].nunique()
+        conflicts = df["Assembly Accession"].isin(signatures.index[signatures.gt(1).any(axis=1)])
+        df.loc[conflicts, ["Embargo", "EmbargoBasis", "EmbargoReason"]] = [
+            REVIEW, "conflicting_records", "Input rows disagree on the policy, outcome or lift date for this exact build."]
+        df.loc[conflicts, ["EmbargoLiftDate", "EmbargoLiftPublication", "EmbargoLiftPublicationPMID", "EmbargoLiftPublicationDOI"]] = ""
+        df.loc[conflicts, "EmbargoDaysUntil"] = pd.NA
 
 
 def _filter(args):
@@ -459,7 +477,7 @@ def _filter(args):
                 print("    -", key, accession_dict[key]["filename"])
 
     # (4) Annotate embargo status by submitter/policy.
-    df = annotate_embargo_status(df, conservative=args.conservative)
+    df = _annotate_project_terms(df, conservative=args.conservative)
 
     # (5) Add publication information; an assembly released through publication
     #     is no longer under the VGP embargo.
@@ -475,16 +493,11 @@ def _filter(args):
 
     # NCBI exports can repeat a build across rows or across input files.
     # A contradictory row must not leak that build into the cleared TSV or RBH set.
-    duplicate = df["Assembly Accession"].duplicated(keep=False)
-    if duplicate.any():
-        signatures = df.loc[duplicate].groupby("Assembly Accession")[["Embargo", "EmbargoPolicy", "EmbargoLiftDate"]].nunique()
-        conflicts = df["Assembly Accession"].isin(signatures.index[signatures.gt(1).any(axis=1)])
-        df.loc[conflicts, ["Embargo", "EmbargoBasis", "EmbargoReason"]] = [
-            REVIEW, "conflicting_records", "Input rows disagree on the policy, outcome or lift date for this exact build."]
-        df.loc[conflicts, ["EmbargoLiftDate", "EmbargoLiftPublication", "EmbargoLiftPublicationPMID", "EmbargoLiftPublicationDOI"]] = ""
-        df.loc[conflicts, "EmbargoDaysUntil"] = pd.NA
-
+    _protect_conflicting_rows(df)
     df = annotations.apply_snapshot(df, now())
+    evidence = initiatives.read_evidence(args.initiative_evidence) if getattr(args, "initiative_evidence", None) else {}
+    df = initiatives.apply_frame(df, now(), annotations.snapshot(), evidence)
+    _protect_conflicting_rows(df)
 
     if getattr(args, "citation_claims", None):
         df = _publications.attach_citation_claims(df, args.citation_claims)

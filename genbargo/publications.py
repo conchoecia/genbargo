@@ -51,7 +51,7 @@ def _empty_pub_frame() -> pd.DataFrame:
 @lru_cache(maxsize=1)
 def journal_approvals():
     """Index the shipped journal publications once, preserving accession and version."""
-    filenames = ("publication_approvals.tsv", "animal_journal_approvals.tsv", "eukaryote_journal_approvals.tsv")
+    filenames = ("publication_approvals.tsv", "initiative_journal_approvals.tsv", "animal_journal_approvals.tsv", "eukaryote_journal_approvals.tsv")
     return read_journal_approvals([data_path("assembly_specifications/" + name) for name in filenames])
 
 
@@ -82,6 +82,12 @@ def preprint_approvals():
               "ReviewedSource": vgp.phase1_evidence(row)}
         for acc, row in vgp.phase1_assemblies().items() if vgp.is_phase1_producer_build(row)
     }
+    from genbargo.initiatives import hprc_preprints
+
+    for row in hprc_preprints():
+        acc = row["Assembly Accession"]
+        if acc not in approvals or row["PublicationDate"] < approvals[acc]["PublicationDate"]:
+            approvals[acc] = dict(row, ReviewedSource=row["Source"] + " " + row["EvidenceLocator"], Source="producer preprint")
     with open(data_path("assembly_specifications/publications_manual.tsv")) as source:
         for row in csv.DictReader(source, delimiter="\t"):
             if row["PublicationType"] == "preprint":
