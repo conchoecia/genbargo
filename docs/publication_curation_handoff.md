@@ -27,3 +27,18 @@ python scripts/import_vgp_phase1.py media-4.xlsx assembly_specifications/vgp_pha
 ```
 
 `AssemblyPublicationDOI`, `AssemblyPublicationDate`, `AssemblyPublicationRole` and `AssemblyPublicationEvidence` show the selected reviewed citation or consortium listing. `EmbargoLiftPublication*` identifies the publication used in a release decision. `CitationGuidance` records requests such as DNA Zoo's methods paper. The Phase I table also retains its row number, project assignments and original publication lead for auditing.
+
+## Checked-in journal approvals
+
+[publication_approvals.tsv](../assembly_specifications/publication_approvals.tsv) is the runtime list of published assembly versions. It contains 1,718 builds from 1,644 journal articles. Look up the entire accession including its version. Every approval records the article DOI, date of that article version, title, PMID when available, and an evidence locator. Open-review journal articles can be present before peer review is complete. The VGP Phase I preprint is tracked in its own table.
+
+The filter records eligible entries in `JournalPublicationDOI`, `JournalPublicationDate` and `JournalPublicationEvidence`. An approval establishes producer first presentation for an otherwise unmatched project. A dated open-deposition policy keeps its original release date. A separate record-level notice or unresolved affiliate terms still appear in the policy decision. The journal publication fields are available in both cases.
+
+The filter, `genbargo pubs` and the legacy publication builder consult the local dictionary before Entrez. A run containing only approved builds needs no network or contact email. An approval starts on its stored publication date in historical reports.
+
+To rebuild, use the three public validation tables at Chrombase commit `94701e041b61b046de8db993a8ec2b6696bb3ec7` and the article XML or HTML files identified by `source_document_id` in that snapshot. The importer uses lxml, verifies the document DOI and full date, and requires both a producer adjudication and the literal versioned accession in the article. Project-only, species-only, unversioned and paired-accession claims from the automated import remain leads. Manually adjudicated equivalences retain their explicit NCBI provenance. A linked retraction excludes the Arctic charr record GCF_002910315.2. [Source adjudications](https://github.com/conchoecia/chrombase/tree/94701e041b61b046de8db993a8ec2b6696bb3ec7/validation/schultz_2026) · [Retraction](https://doi.org/10.1371/journal.pone.0204076)
+
+```bash
+python scripts/build_publication_approvals.py VALIDATION_DIR ARTICLE_DIR \
+    assembly_specifications/publications_manual.tsv assembly_specifications/publication_approvals.tsv
+```

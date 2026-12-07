@@ -8,6 +8,8 @@
 
 The filter handles VGP, Sanger 25, Darwin Tree of Life, Aquatic Symbiosis Genomics and DNA Zoo, and flags affiliate terms for review. The VGP policy changed on May 1, 2024 according to when work on the genome started. A public deposit before the cutoff establishes the older cohort. Later deposits sometimes need a start date. [Policy history and input fields](docs/embargo_policies.md)
 
+The [published assembly list](assembly_specifications/publication_approvals.tsv) contains 1,718 exact accession versions from 1,644 journal articles. Each entry includes the DOI, article date and evidence locator. Both the filter and publication builder resolve listed versions locally before any Entrez query.
+
 The source tables include exact ENA declarations for the 55 bundled Sanger builds, curated producer papers and the VGP Phase I accession supplement. Pass a Chrombase validation table with `--citation-claims assembly_claims.tsv` to display additional producer and reuse candidates. [Publication evidence and refresh commands](docs/publication_curation_handoff.md)
 
 ## Install

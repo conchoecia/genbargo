@@ -15,15 +15,17 @@ is the reusable library function.
 """
 
 import argparse
+import csv
 import os
 import re
 import shutil
-import sysconfig
 from contextvars import ContextVar
 from datetime import date
+from functools import lru_cache
 
 import pandas as pd
 
+from genbargo import data_path
 from genbargo import publications as _publications
 from genbargo import report as _report
 
@@ -46,21 +48,7 @@ def set_now(timestamp):
 # --------------------------------------------------------------------------- #
 # Data-file resolution (assembly_specifications/ lives at the repo root)
 # --------------------------------------------------------------------------- #
-_PACKAGE_DIR = os.path.dirname(os.path.realpath(__file__))
-_REPO_ROOT = os.path.dirname(_PACKAGE_DIR)
-
-
-def data_path(relpath):
-    """Resolve a data file (e.g. ``assembly_specifications/x.tsv``).
-
-    Checks the repo root, then the package directory, then the CWD.
-    """
-    for base in (_REPO_ROOT, _PACKAGE_DIR, os.path.join(sysconfig.get_path("data"), "share", "genbargo"), os.getcwd()):
-        candidate = os.path.join(base, relpath)
-        if os.path.exists(candidate):
-            return candidate
-    # Fall back to the repo-root path so callers get a sensible error message.
-    return os.path.join(_REPO_ROOT, relpath)
+_REPO_ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 
 
 DEFAULT_SANGER_TSV = data_path("assembly_specifications/Sanger_25_genomes.tsv")
@@ -82,17 +70,19 @@ REVIEW = "Embargo Ambiguous"
 OPEN = "Not Embargoed"
 
 
+@lru_cache(maxsize=1)
 def _phase_index():
-    table = pd.read_csv(data_path("assembly_specifications/vgp_phase1.tsv"), sep="\t",
-                        dtype=str, keep_default_na=False)
     index = {}
-    for acc, group in table.groupby("Assembly Accession", sort=False):
-        # Repeated identical rows can describe more than one haplotype role.
-        # An accession assigned to different species in the supplement needs review.
-        if group["Organism"].nunique() == 1 and group["TableRow"].nunique() == 1:
-            main = group[group["Haplotype"] == "main"]
-            index[acc] = (main.iloc[0] if len(main) else group.iloc[0]).to_dict()
-    return index
+    conflicts = set()
+    with open(data_path("assembly_specifications/vgp_phase1.tsv")) as source:
+        for row in csv.DictReader(source, delimiter="\t"):
+            acc = row["Assembly Accession"]
+            first = index.get(acc)
+            if first and (first["TableRow"], first["Organism"]) != (row["TableRow"], row["Organism"]):
+                conflicts.add(acc)
+            elif first is None or row["Haplotype"] == "main":
+                index[acc] = row
+    return {acc: row for acc, row in index.items() if acc not in conflicts}
 
 
 def _date(value):
@@ -563,7 +553,8 @@ def _filter(args):
                     "Assembly Refseq Category", "Assembly Release Date"]
     keep_columns = [c for c in keep_columns if c in df.columns]
     keep_columns += ["EmbargoBasis", "PolicyMembershipEvidence", "PolicyCohortEvidence", "AssemblyPublicationDOI",
-                     "AssemblyPublicationDate", "AssemblyPublicationEvidence", "AssemblyPublicationRole", "CitationGuidance"]
+                     "AssemblyPublicationDate", "AssemblyPublicationEvidence", "AssemblyPublicationRole", "CitationGuidance",
+                     "JournalPublicationDOI", "JournalPublicationDate", "JournalPublicationEvidence"]
     keep_columns += [c for c in ["LiteratureLeadDOI", "LiteratureLeadPMID", "LiteratureLeadEvidence"] if c in df]
     subdf = df[keep_columns]
     allspreadsheet        = os.path.join(args.output_directory, f"{args.prefix}_all_{datetoday}_fewerColumns.tsv")

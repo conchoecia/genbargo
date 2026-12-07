@@ -178,7 +178,7 @@ def test_refresh_revisits_stale_negative_results(monkeypatch):
 
 def test_phase1_listing_does_not_publish_an_unrelated_build():
     rows = [{"Assembly Accession": a, "Assembly Submitter": "Genome centre", "Assembly Release Date": "2023-08-01"}
-            for a in ["GCA_028571685.1", "GCF_000001405.40", "GCA_949987685.1", "GCA_028571685.2"]]
+            for a in ["GCA_028571685.1", "GCF_000001405.40", "GCA_965654445.1", "GCA_028571685.2"]]
     for day, status in [("2026-06-24", "Embargo Ambiguous"), ("2026-06-25", "Not Embargoed")]:
         df = annotate(make_df(rows), day)
         out = publications.merge_publications(df, today=pd.Timestamp(day))
@@ -226,3 +226,40 @@ def test_conflicting_rows_stay_out_of_cli_clearance(tmp_path):
     assert pd.read_csv(tmp_path / "spreadsheet_genomes_notembargoed_20260810.tsv", sep="\t").empty
     held = pd.read_csv(tmp_path / "spreadsheet_genomes_all_20260810.tsv", sep="\t")
     assert set(held.EmbargoBasis) == {"conflicting_records"}
+
+
+def test_all_journal_approvals_bypass_entrez(monkeypatch):
+    approvals = publications.journal_approvals()
+    assert len(approvals) > 1600
+    assert "GCF_002910315.2" not in approvals  # Producer article was retracted.
+    monkeypatch.setattr(publications, "query_accession", lambda *a: pytest.fail("unexpected network lookup"))
+    lookup, export = publications.build_lookup(approvals, publications._empty_pub_frame(),
+                                               publications._empty_pub_frame(), None, None, query_api=True)
+    assert set(export["Assembly Accession"]) == set(approvals)
+    assert lookup["GCA_000978405.1"]["DOI"] == "10.1186/s12864-015-1606-1"
+
+
+def test_approval_is_exact_and_removed_entries_do_not_persist(monkeypatch):
+    valid, other = "GCA_000978405.1", "GCA_000978405.2"
+    withdrawn = pd.DataFrame([{"Assembly Accession": other, "DOI": "obsolete", "Source": "journal approval"}])
+    visited = []
+    def fetch(acc, *args):
+        visited.append(acc)
+        return {"Assembly Accession": acc, "DOI": "", "Source": "api"}
+    monkeypatch.setattr(publications, "query_accession", fetch)
+    hits, _ = publications.build_lookup([valid, other], publications._empty_pub_frame(), withdrawn,
+                                        "contact@example.org", None, query_api=True, delay=0)
+    assert visited == [other]
+    assert hits[other]["Source"] == "api" and hits[valid]["Source"] == "journal approval"
+
+
+def test_journal_publication_date_and_separate_notice():
+    acc = "GCA_000978405.1"
+    published = pd.Timestamp(publications.journal_approvals()[acc]["PublicationDate"])
+    base = {"Assembly Accession": acc, "Assembly Release Date": "2014-01-01", "Assembly Submitter": "Other"}
+    for day, expected in [(published-pd.Timedelta(days=1), "Embargo Ambiguous"), (published, "Not Embargoed")]:
+        df = annotate(make_df([base, dict(base, **{"Assembly BioSample Description Comment": "Embargo notice"})]), day)
+        out = publications.merge_publications(df, today=day)
+        assert out.loc[0, "Embargo"] == expected
+        assert out.loc[1, "EmbargoBasis"] == "record_notice"
+        assert bool(out.loc[1, "JournalPublicationDOI"]) == (day == published)

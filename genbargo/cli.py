@@ -185,7 +185,7 @@ def build_parser():
 
     p = sub.add_parser("pubs", help="Build/refresh the publication cache.")
     p.add_argument("-t", "--tsvs", nargs="+", required=True)
-    p.add_argument("-e", "--email", required=True)
+    p.add_argument("-e", "--email", help="NCBI contact email for uncached assemblies")
     p.add_argument("--api-key", default=None)
     p.add_argument("-o", "--output", default="assembly_specifications/publications_cache.tsv")
     p.set_defaults(func=cmd_pubs)

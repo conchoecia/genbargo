@@ -21,10 +21,16 @@ this module can be imported (and the manual/cache paths used) in a minimal
 environment without Biopython installed.
 """
 
+import csv
 import os
+import re
 import time
+from datetime import date
+from functools import lru_cache
 
 import pandas as pd
+
+from genbargo import data_path
 
 # Columns used for both the manual and cache tables.
 PUB_COLUMNS = [
@@ -45,6 +51,22 @@ _EMBARGOED_STATES = ["Embargoed", "Embargo Ambiguous"]
 # --------------------------------------------------------------------------- #
 def _empty_pub_frame() -> pd.DataFrame:
     return pd.DataFrame(columns=PUB_COLUMNS)
+
+
+@lru_cache(maxsize=1)
+def journal_approvals():
+    """Index the shipped journal publications once, preserving accession and version."""
+    approvals = {}
+    with open(data_path("assembly_specifications/publication_approvals.tsv")) as source:
+        for row in csv.DictReader(source, delimiter="\t"):
+            acc = row["Assembly Accession"]
+            if not re.fullmatch(r"GC[AF]_\d{9}\.\d+", acc) or acc in approvals or not row["DOI"]:
+                raise ValueError(f"Invalid journal approval for {acc!r}")
+            date.fromisoformat(row["PublicationDate"])
+            row["ReviewedSource"] = row["Source"] + " " + row["EvidenceLocator"]
+            row["Source"] = "journal approval"
+            approvals[acc] = row
+    return approvals
 
 
 def load_pub_table(path) -> pd.DataFrame:
@@ -175,12 +197,24 @@ def build_lookup(candidate_accessions, manual_df, cache_df, email, api_key,
     ``query_api`` is True, candidate accessions absent from both manual and
     cache tables are looked up via Entrez and appended to the cache.
     """
+    candidate_accessions = tuple(dict.fromkeys(candidate_accessions))
+    approvals = journal_approvals()
     lookup = {}
-    cache_map = {r["Assembly Accession"]: dict(r) for _, r in cache_df.iterrows()}
+    cache_map = {}
+    for row in cache_df.to_dict("records"):
+        acc = row["Assembly Accession"]
+        if row.get("Source") != "journal approval":
+            cache_map[acc] = row
+        elif acc in approvals:
+            cache_map[acc] = approvals[acc]
 
     # Cache first (may be overwritten by manual below).
     for acc, row in cache_map.items():
         lookup[acc] = row
+    for acc in candidate_accessions:
+        if acc in approvals:
+            lookup[acc] = approvals[acc]
+            cache_map[acc] = approvals[acc]
     if manual_df["Assembly Accession"].str.strip().duplicated().any():
         raise ValueError("Duplicate assembly accession in curated publication table")
     # Manual overrides.
@@ -194,8 +228,6 @@ def build_lookup(candidate_accessions, manual_df, cache_df, email, api_key,
             lookup[acc] = entry
 
     if query_api:
-        if not email:
-            raise ValueError("An email address is required for NCBI Entrez queries.")
         evaluation = pd.Timestamp(today_string) if today_string else pd.Timestamp.today()
         today_string = evaluation.strftime("%Y-%m-%d")
         def needs_lookup(acc):
@@ -207,7 +239,9 @@ def build_lookup(candidate_accessions, manual_df, cache_df, email, api_key,
             checked = pd.to_datetime(row.get("LastChecked"), errors="coerce")
             return pd.isna(checked) or evaluation - checked >= pd.Timedelta(days=30)
 
-        to_query = [acc for acc in dict.fromkeys(candidate_accessions) if needs_lookup(acc)]
+        to_query = [acc for acc in candidate_accessions if needs_lookup(acc)]
+        if to_query and not email:
+            raise ValueError("An email address is required to query NCBI for unresolved assemblies.")
         print("  Checking {} new or previously negative accession(s).".format(len(to_query)))
         for i, acc in enumerate(to_query, 1):
             entry = query_accession(acc, email, api_key, today_string)
@@ -258,7 +292,8 @@ def merge_publications(df, manual_path=None, cache_path=None, email=None,
 
     # A producer paper can resolve first-publication priority for these policies.
     # The standalone pubs command can retrieve candidates for any assembly.
-    candidates = df.loc[df["Embargo"].isin(_EMBARGOED_STATES) & (
+    phase_presented = df["AssemblyPublicationRole"].eq("consortium_primary") & df["EmbargoPolicy"].str.startswith("VGP,")
+    candidates = df.loc[~phase_presented & df["Embargo"].isin(_EMBARGOED_STATES) & (
         df["EmbargoPolicy"].str.startswith("VGP,") | df["EmbargoPolicy"].eq("Sanger 25 Genomes")
     ), "Assembly Accession"]
     candidate_accessions = sorted(set(candidates.astype(str)))
@@ -272,19 +307,29 @@ def merge_publications(df, manual_path=None, cache_path=None, email=None,
         save_pub_table(updated_cache, cache_path)
 
     reviewed = set(manual_df["Assembly Accession"].str.strip())
+    approvals = journal_approvals()
+    for column in ("JournalPublicationDOI", "JournalPublicationDate", "JournalPublicationEvidence"):
+        df[column] = ""
     eligible = {"start_date_missing", "initial_deposit_missing", "first_publication", "overlapping_first_publication",
                 "legacy_release_unverified", "policy_clock", "missing_annotation_date", "annotation_window_unverified"}
     for index, row in df.iterrows():
         acc = str(row["Assembly Accession"])
+        approval = approvals.get(acc)
+        if approval and approval["PublicationDate"] <= today_string:
+            df.at[index, "JournalPublicationDOI"] = approval["DOI"]
+            df.at[index, "JournalPublicationDate"] = approval["PublicationDate"]
+            df.at[index, "JournalPublicationEvidence"] = approval["ReviewedSource"]
+        else:
+            approval = None
         if row.get("EmbargoBasis") == "unavailable_release_date":
             continue
         paper = lookup.get(acc) if acc in reviewed else None
-        if paper and _has_publication(paper):
+        if paper:
             date = pd.to_datetime(paper["PublicationDate"], format="%Y-%m-%d", errors="coerce")
-            if pd.isna(date) or date > today:
+            if not _has_publication(paper) or pd.isna(date) or date > today:
                 paper = None
-        else:
-            paper = None
+        if approval and (paper is None or approval["PublicationDate"] < paper["PublicationDate"]):
+            paper = approval
         phase_primary = (row.get("AssemblyPublicationRole") == "consortium_primary"
                          and str(row["EmbargoPolicy"]).startswith("VGP,"))
         if phase_primary and (paper is None or row["AssemblyPublicationDate"] < paper["PublicationDate"]):
@@ -298,13 +343,17 @@ def merge_publications(df, manual_path=None, cache_path=None, email=None,
             continue
         df.at[index, "AssemblyPublicationDOI"] = paper["DOI"]
         df.at[index, "AssemblyPublicationDate"] = paper["PublicationDate"]
-        if paper.get("Source") == "manual":
+        if paper.get("Source") in {"manual", "journal approval"}:
             df.at[index, "AssemblyPublicationEvidence"] = paper.get("ReviewedSource") or "Reviewed exact assembly publication"
             df.at[index, "AssemblyPublicationRole"] = "producer"
-        if row.get("EmbargoBasis") not in eligible or not (
-            str(row["EmbargoPolicy"]).startswith("VGP,") or row["EmbargoPolicy"] == "Sanger 25 Genomes"
-        ):
+        known_priority = row.get("EmbargoBasis") in eligible and (
+            str(row["EmbargoPolicy"]).startswith("VGP,") or row["EmbargoPolicy"] == "Sanger 25 Genomes")
+        published_first = approval is not None and row.get("EmbargoBasis") == "no_matching_policy"
+        if not (known_priority or published_first):
             continue
+        if published_first:
+            df.at[index, "EmbargoPolicy"] = "Documented producer first presentation"
+            df.at[index, "EmbargoPolicyLink"] = approval["ReviewedSource"].split()[0]
         scheduled = pd.to_datetime(row["EmbargoLiftDate"], errors="coerce")
         if row.get("EmbargoBasis") == "policy_clock" and pd.notna(scheduled) and scheduled <= date:
             continue
