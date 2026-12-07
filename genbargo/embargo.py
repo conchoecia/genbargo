@@ -67,9 +67,7 @@ def data_path(relpath):
 
 
 DEFAULT_SANGER_TSV = data_path("assembly_specifications/Sanger_25_genomes.tsv")
-DEFAULT_MANUAL_PUBS = os.path.join(
-    _REPO_ROOT, "assembly_specifications", "publications_manual.tsv"
-)
+DEFAULT_MANUAL_PUBS = data_path("assembly_specifications/publications_manual.tsv")
 DEFAULT_CACHE_PUBS = os.path.join(
     _REPO_ROOT, "assembly_specifications", "publications_cache.tsv"
 )

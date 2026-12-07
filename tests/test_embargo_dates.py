@@ -100,13 +100,13 @@ def test_dnazoo_open_with_citation():
     assert out.loc[0, "EmbargoLiftPublicationPMID"] == "28336562"
 
 
-def test_publication_lifts_embargo(tmp_path):
+def test_later_publication_preserves_time_based_release(tmp_path):
     df = make_df([{
         "Assembly Accession": "GCA_123456789.1",
         "Assembly Release Date": pd.Timestamp("2020-01-01"),
     }])
-    out = annotate(df, today="2021-01-01")
-    assert out.loc[0, "Embargo"] == "Embargoed"
+    out = annotate(df, today="2026-06-01")
+    assert out.loc[0, "Embargo"] == "Not Embargoed"
 
     manual = tmp_path / "manual.tsv"
     pd.DataFrame([{
@@ -119,14 +119,52 @@ def test_publication_lifts_embargo(tmp_path):
         "LastChecked": "2026-01-01",
     }])[publications.PUB_COLUMNS].to_csv(manual, sep="\t", index=False)
 
-    embargo.set_now("2026-06-01")
     merged = publications.merge_publications(
         out, manual_path=str(manual), cache_path=None,
         query_api=False, today=pd.Timestamp("2026-06-01"),
     )
     assert merged.loc[0, "Embargo"] == "Not Embargoed"
-    assert merged.loc[0, "EmbargoLiftPublicationPMID"] == "12345678"
-    assert merged.loc[0, "EmbargoLiftDate"] == "2026-01-01"
+    assert merged.loc[0, "EmbargoLiftPublicationPMID"] == "No PMID assigned."
+    assert merged.loc[0, "EmbargoLiftDate"] == "2022-01-01"
+
+
+@pytest.mark.parametrize("day, published", [
+    ("2026-06-24", False), ("2026-06-25", True), ("2026-06-26", True),
+    ("2026-07-30", True), ("2026-07-31", True),
+])
+def test_reviewed_darwins_frog_retains_earliest_release(day, published):
+    df = make_df([{
+        "Assembly Accession": "GCF_050947455.1",
+        "Assembly Release Date": pd.Timestamp("2025-06-17"),
+        "Annotation Release Date": pd.Timestamp("2025-07-30"),
+    }])
+    row = publications.merge_publications(
+        annotate(df, day, conservative=True), embargo.DEFAULT_MANUAL_PUBS, today=day,
+    ).iloc[0]
+    deadline = "2026-06-25" if published else "2026-07-30"
+    assert row["EmbargoLiftDate"] == deadline
+    assert row["EmbargoDaysUntil"] == (pd.Timestamp(deadline) - pd.Timestamp(day)).days
+    assert row["Embargo"] == ("Not Embargoed" if published else "Embargoed")
+    assert row["EmbargoLiftPublicationPMID"] == ("42395566" if published else "No PMID assigned.")
+    assert row["EmbargoLiftPublicationDOI"] == ("10.64898/2026.06.24.732306" if published else "No DOI assigned.")
+
+
+@pytest.mark.parametrize("day, deposit, comment, expected", [
+    ("2026-07-31", "2026-06-26", "", "Embargoed"),
+    ("2026-06-26", "2025-06-17", "Additional submitter embargo applies.", "Embargoed"),
+    ("2026-07-31", "2025-06-17", "Additional submitter embargo applies.", "Embargo Ambiguous"),
+])
+def test_reviewed_publication_respects_deposit_and_submitter_hold(day, deposit, comment, expected):
+    df = make_df([{
+        "Assembly Accession": "GCF_050947455.1",
+        "Assembly Release Date": pd.Timestamp(deposit),
+        "Annotation Release Date": pd.Timestamp(deposit) + pd.Timedelta(days=43),
+        "Assembly BioSample Description Comment": comment,
+    }])
+    original = annotate(df, day, conservative=True)
+    result = publications.merge_publications(original.copy(), embargo.DEFAULT_MANUAL_PUBS, today=day)
+    assert result.loc[0, "Embargo"] == expected
+    pd.testing.assert_frame_equal(original, result)
 
 
 def test_conservative_doubles_unannotated_window():
