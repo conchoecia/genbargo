@@ -9,10 +9,10 @@ This page is generated automatically by [genbargo](https://github.com/conchoecia
 | Metric | Count |
 | --- | --- |
 | Assemblies analysed | 23460 |
-| Currently embargoed | 16 |
-| &nbsp;&nbsp;of which vertebrate (taxid 7742) | 16 |
-| Require policy or publication review | 17165 |
-| Not embargoed | 6279 |
+| Currently embargoed | 20 |
+| &nbsp;&nbsp;of which vertebrate (taxid 7742) | 20 |
+| Require policy or publication review | 16691 |
+| Not embargoed | 6749 |
 | Vertebrate assemblies analysed | 6842 |
 
 ## Embargoed assemblies by policy
@@ -20,12 +20,14 @@ This page is generated automatically by [genbargo](https://github.com/conchoecia
 | Policy | Count |
 | --- | --- |
 | VGP, direct BioProject declaration | 16 |
+| Bat1K archive notice | 4 |
 
 ## Embargoed assemblies by submitter
 
 | Submitter | Count |
 | --- | --- |
 | Bat1K Project | 16 |
+| Bat1K | 4 |
 
 ## Currently embargoed assemblies
 
@@ -49,3 +51,7 @@ Sorted by soonest embargo-lift date. A negative *Days until lift* means the emba
 | GCA_057888715.1 | Myotis pilosatibialis |  | Bat1K Project | VGP, direct BioProject declaration | 2027-06-03 | 178 |  |
 | GCA_062090816.1 | Phyllonycteris poeyi |  | Bat1K Project | VGP, direct BioProject declaration | 2027-11-18 | 346 |  |
 | GCA_062090815.1 | Phyllonycteris poeyi |  | Bat1K Project | VGP, direct BioProject declaration | 2027-11-18 | 346 |  |
+| GCA_014176215.2 | Rousettus aegyptiacus | Egyptian rousette | Bat1K | Bat1K archive notice |  |  |  |
+| GCA_014108245.2 | Pipistrellus kuhlii | Kuhl's pipistrelle | Bat1K | Bat1K archive notice |  |  |  |
+| GCA_014108235.2 | Myotis myotis |  | Bat1K | Bat1K archive notice |  |  |  |
+| GCA_014108415.2 | Molossus molossus | Pallas's mastiff bat | Bat1K | Bat1K archive notice |  |  |  |

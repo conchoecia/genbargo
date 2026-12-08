@@ -56,13 +56,14 @@ def import_report(db, path, day):
         for r in rows:
             acc = version(r["Assembly Accession"].strip())
             values = tuple(r[k].strip() for k in COLUMNS)
-            if acc in by_acc and by_acc[acc] != values:
-                values = ("Embargo Ambiguous", "conflicting_records", "", "", "", "", "")
-            by_acc[acc] = values
+            reason = (r.get("EmbargoReason") or "").strip()
+            if acc in by_acc and by_acc[acc][0] != values:
+                values, reason = ("Embargo Ambiguous", "conflicting_records", "", "", "", "", ""), ""
+            by_acc[acc] = values, reason
     with db:
         db.executemany(
-            """INSERT OR REPLACE INTO genbargo_decisions VALUES (?,?,?,?,?,?,?,?,?,?,'report','')""",
-            ((acc, day.isoformat(), *values, digest.hexdigest()) for acc, values in by_acc.items()),
+            """INSERT OR REPLACE INTO genbargo_decisions VALUES (?,?,?,?,?,?,?,?,?,?,'report',?)""",
+            ((acc, day.isoformat(), *values, digest.hexdigest(), reason) for acc, (values, reason) in by_acc.items()),
         )
     return len(by_acc)
 
@@ -91,6 +92,8 @@ def clear(row):
         return False
     if row["basis"] == "documented_publication":
         return bool(re.fullmatch(r"10\.\d{4,9}/\S+", row["doi"], re.I) or re.fullmatch(r"[1-9][0-9]*", row["pmid"]))
+    if row["basis"] == "initiative_release":
+        return bool(row["locator"]) and row["origin"] in {"review", "public_snapshot", "report"}
     if row["basis"] == "explicit_release":
         return row["origin"] in {"review", "public_snapshot"} and bool(row["locator"])
     return row["basis"] in {"policy_clock", "open_deposition"}

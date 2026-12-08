@@ -13,7 +13,7 @@ from animal_publication_database import rows
 from animal_publication_snapshot import Archive, chunks, table
 from verify_animal_publications import FIELDS
 
-from genbargo import embargo, publications
+from genbargo import embargo, initiatives, publications
 from genbargo.annotations import notice_digest
 
 SCHEMA = """
@@ -29,6 +29,12 @@ CREATE TABLE routine_annotations(accession TEXT PRIMARY KEY REFERENCES assemblie
 CREATE TABLE species_assembly_declarations(
     accession TEXT REFERENCES assemblies, child_id TEXT REFERENCES policy_sources, source_id TEXT REFERENCES policy_sources,
     taxid TEXT NOT NULL, PRIMARY KEY(accession,child_id,source_id));
+CREATE TABLE initiative_context(accession TEXT PRIMARY KEY REFERENCES assemblies, initiative_policies TEXT NOT NULL,
+    initiative_blocked INTEGER NOT NULL, removal_present INTEGER NOT NULL);
+CREATE TABLE initiative_followup_evidence(
+    accession TEXT NOT NULL REFERENCES assemblies, policy TEXT NOT NULL, event TEXT NOT NULL,
+    evidence_date TEXT NOT NULL, published_accession TEXT, doi TEXT, source TEXT NOT NULL, locator TEXT NOT NULL,
+    PRIMARY KEY(accession,policy,event,evidence_date,source));
 CREATE TABLE resolved_sample_notices(accession TEXT PRIMARY KEY REFERENCES assemblies, resolved_comment_digest TEXT NOT NULL);
 CREATE VIEW weighted_publication_evidence AS
     SELECT e.*, CASE WHEN role='producer' THEN 'producer_evidence'
@@ -64,6 +70,26 @@ OPEN_DECLARATIONS = {
 
 def policy_cue(notice):
     text = notice["notice_text"]
+    specific = initiatives.notice_policy(text) if not notice.get("truncated") else None
+    if specific:
+        return "bat_named_paper" if specific == initiatives.BAT else "bat_until_removed"
+    if (
+        not notice.get("truncated")
+        and text
+        == "The data under this project are made available subject to "
+        "the Canadian BioGenome Project Open Data Release Policy."
+    ):
+        return "cbp_policy_reference"
+    if (
+        not notice.get("truncated")
+        and re.fullmatch(
+            r".{0,250}Please check the GBB Data Use Policy on https://www\.itv\.org/wp-content/uploads/2024/11/"
+            r"Data-Use-Policy-GBB-v3\.2_oct24-1\.pdf for questions about the use of the data generated for this species\.",
+            text,
+        )
+        and not re.search(r"embargo|permi|priorit|restrict|right to", text.split("Please check")[0], re.I)
+    ):
+        return "gbb_policy_reference"
     if (
         "ocean genomes data use and sharing polic" in text.casefold()
         or "oceanomicscentre_data_use_sharing_policy" in text.casefold()
@@ -126,19 +152,71 @@ def policy_cue(notice):
     return "policy_language"
 
 
-def add_policy(db, scan):
+def reviewed_description(key, item, directory):
+    # The public jaguar project has a geography paragraph and one GBB policy pointer.
+    # The scan kept a fragment. Resolve it only against the reviewed, complete archive field.
+    if key != "bioproject:PRJNA1180971" or directory is None or item.get("uid") != "1180971":
+        return None
+    path = directory / "1180971.xml.gz"
+    if not path.exists():
+        return None
+    with gzip.open(path) as stream:
+        project = ET.parse(stream).find("Project")
+    if project is None or project.find("ProjectID/ArchiveID") is None:
+        return None
+    if project.find("ProjectID/ArchiveID").get("accession") != "PRJNA1180971":
+        return None
+    description = project.findtext("ProjectDescr/Description") or ""
+    if (
+        hashlib.sha256(description.encode()).hexdigest()
+        == "24b07a0a426af14d8709ce032ee7530c49908da4a24c87a231ac74e0d6aa8fb4"
+    ):
+        from assembly_policy_metadata import observations
+
+        return {n["notice_text"] for n in observations([("Description", description)])}
+    return None
+
+
+def add_policy(db, scan, project_records=None):
     db.executemany(
         "INSERT INTO policy_sources VALUES (?,?,?)",
         ((key, source_url(key), item["status"]) for key, item in sorted(scan["sources"].items())),
     )
     db.executemany("INSERT INTO assembly_sources VALUES (?,?,?)", scan["edges"])
+    db.executemany(
+        """INSERT INTO initiative_followup_evidence
+           SELECT accession,?,?,?,?,?,?,? FROM assemblies WHERE accession=?""",
+        (
+            (
+                r["policy"],
+                r["event"],
+                r["date"],
+                r["published_accession"] or None,
+                r["doi"] or None,
+                r["source"],
+                r["locator"],
+                r["accession"],
+            )
+            for r in initiatives.producer_followup()
+        ),
+    )
+    templates = {
+        (r["bioproject"], r["text_sha256"]): r["policy"]
+        for r in initiatives.read_rows(embargo.data_path("assembly_specifications/initiative_notice_templates.tsv"))
+    }
     for key, item in sorted(scan["sources"].items()):
         matches = set()
+        reviewed = reviewed_description(key, item, project_records) or set()
         for notice in item.get("notices", []):
             field = notice["field"]
             if not re.fullmatch(r"[\w ()/.:_-]{1,100}", field) or "@" in field:
                 field = "public record attribute"
-            matches.add((key, field, policy_cue(notice), hashlib.sha256(notice["notice_text"].encode()).hexdigest()))
+            digest = hashlib.sha256(notice["notice_text"].encode()).hexdigest()
+            scoped = templates.get((key.removeprefix("bioproject:"), digest)) if not notice.get("truncated") else None
+            if field == "Description" and notice["notice_text"] in reviewed:
+                scoped = "GBB"
+            cue = "initiative_declaration/" + scoped if scoped else policy_cue(notice)
+            matches.add((key, field, cue, digest))
         db.executemany("INSERT INTO policy_observations VALUES (?,?,?,?)", sorted(matches))
 
 
@@ -248,7 +326,7 @@ def add_indexed(db, work):
 
 def write_approvals(verified, output, spec):
     base = {}
-    for name in ("publication_approvals.tsv", "animal_journal_approvals.tsv"):
+    for name in ("publication_approvals.tsv", "initiative_journal_approvals.tsv", "animal_journal_approvals.tsv"):
         for row in rows(spec / name):
             acc, day = row["Assembly Accession"], row["PublicationDate"]
             base[acc] = min(base.get(acc, day), day)
@@ -258,7 +336,12 @@ def write_approvals(verified, output, spec):
             result.append([row[k] for k in FIELDS])
     table(output, FIELDS, result)
     return publications.read_journal_approvals(
-        [spec / "publication_approvals.tsv", spec / "animal_journal_approvals.tsv", output]
+        [
+            spec / "publication_approvals.tsv",
+            spec / "initiative_journal_approvals.tsv",
+            spec / "animal_journal_approvals.tsv",
+            output,
+        ]
     )
 
 
@@ -321,7 +404,7 @@ def decision_rows(db, work, datasets, day, approvals):
     )
     embargo.set_now(day)
     try:
-        df = embargo.annotate_embargo_status(df, conservative=True)
+        df = embargo._annotate_project_terms(df, conservative=True)
         df = publications.merge_publications(
             df, manual_path=embargo.DEFAULT_MANUAL_PUBS, today=day, approvals=approvals
         )
@@ -356,6 +439,11 @@ def annotate(db, work, datasets, day, approvals):
     scoped_parents = defaultdict(set)
     for acc, source in db.execute("SELECT accession,source_id FROM species_assembly_declarations"):
         scoped_parents[acc].add(source)
+    producer_pairs = set(
+        db.execute("""
+        SELECT a.accession,p.doi FROM assembly_papers a JOIN papers p USING(paper_id)
+        WHERE a.relationship IN ('producer_journal','producer_preprint') AND p.retracted=0""")
+    )
     checked = {}
     comment_digests = {}
     decisions = decision_rows(db, work, datasets, day, approvals)
@@ -433,8 +521,32 @@ def annotate(db, work, datasets, day, approvals):
                 "33911273",
             )
             locator = "Direct BioProject Description gives the release date. Rhie et al., Supplementary Table 10, identifies the exact submitted version."
+        project_ids = re.findall(r"PRJ[A-Z]+\d+", r["Assembly BioProject Lineage Accession"])
+        policy_matches = initiatives.matches(acc, project_ids)
+        curated = initiatives.curated().get(acc, ())
+        policy_matches.update(f["policy"] for f in curated)
+        facts = [
+            f for f in curated if not f.get("doi") or (f.get("published_accession") or acc, f["doi"]) in producer_pairs
+        ]
+        missing_producer_evidence = len(facts) != len(curated)
+        removal = sorted(
+            key
+            for rel, key, field, cue in active
+            if rel == "linked_project" and field == "Description" and cue == "bat_until_removed"
+        )
+        if removal:
+            facts.append(initiatives.removal_fact(day, source_url(removal[0])))
         unresolved = []
         for relation, key, field, cue in active:
+            if cue.startswith("initiative_declaration/") and cue.split("/", 1)[1] in policy_matches:
+                continue
+            if (
+                (cue == "bat_named_paper" and initiatives.BAT in policy_matches)
+                or (cue == "bat_until_removed" and initiatives.REMOVAL in policy_matches)
+                or (cue == "cbp_policy_reference" and initiatives.CBP in policy_matches)
+                or (cue == "gbb_policy_reference" and "GBB" in policy_matches)
+            ):
+                continue
             if corroborated and (
                 cue in {"rhie_2021_explicit_release", "vgp_policy_reference"}
                 or (relation == "biosample" and cue == "vgp_raw_data_notice")
@@ -490,7 +602,29 @@ def annotate(db, work, datasets, day, approvals):
                     f"Direct BioProject Description specifies one year from GenBank release. {gb} was released "
                     f"{start}. The first anniversary is {anniversary}. Recheck publications and applicable terms at release."
                 )
-        if basis in {"explicit_release", "genbank_notice_window"} and r["Assembly BioSample Description Comment"]:
+        if policy_matches:
+            blocked = bool(unresolved or bad or missing_producer_evidence)
+            db.execute(
+                "INSERT OR REPLACE INTO initiative_context VALUES (?,?,?,?)",
+                (acc, "|".join(sorted(policy_matches)), int(blocked), int(bool(removal))),
+            )
+            row = dict(r, Embargo=status, EmbargoBasis=basis, EmbargoPolicy=policy, EmbargoLiftDate=lift)
+            d = initiatives.decide(row, policy_matches, facts, day, blocked)
+            if d:
+                status, basis, policy, source, lift, doi, pmid, locator = (
+                    d.status,
+                    d.basis,
+                    d.policy,
+                    d.source,
+                    d.lift,
+                    d.doi,
+                    d.pmid,
+                    d.reason,
+                )
+        if (
+            basis in {"explicit_release", "genbank_notice_window", "initiative_release"}
+            and r["Assembly BioSample Description Comment"]
+        ):
             comment_digests[acc] = notice_digest(r["Assembly BioSample Description Comment"])
         values = (acc, day, status, basis, policy, source, lift, doi, pmid, locator, coverage[acc], n, bad, notices)
         if acc in checked and checked[acc] != values:
@@ -521,6 +655,6 @@ def annotate(db, work, datasets, day, approvals):
         (
             (acc, h)
             for acc, h in sorted(comment_digests.items())
-            if checked[acc][3] in {"explicit_release", "genbank_notice_window"}
+            if checked[acc][3] in {"explicit_release", "genbank_notice_window", "initiative_release"}
         ),
     )

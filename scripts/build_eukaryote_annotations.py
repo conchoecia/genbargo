@@ -192,7 +192,7 @@ def package(work, datasets, day):
     def enrich(db):
         db.executescript(SCHEMA)
         carry_animal_evidence(db, ROOT / "data/animal_publications.sqlite.gz", work)
-        for r in crop_rows:
+        for r in [*crop_rows, *records(ROOT / "assembly_specifications/initiative_journal_approvals.tsv")]:
             acc, doi, loc = r["Assembly Accession"], r["DOI"], r["EvidenceLocator"]
             if db.execute(
                 "SELECT 1 FROM assembly_papers WHERE accession=? AND paper_id=? AND relationship='producer_journal'",
@@ -203,14 +203,23 @@ def package(work, datasets, day):
                     [
                         (acc, doi, kind, loc, url)
                         for kind, url in (
-                            ("producer_supplement_row", r["Source"]),
+                            (r.get("EvidenceType", "producer_supplement_row"), r["Source"]),
                             ("archive_build_match", "https://www.ncbi.nlm.nih.gov/datasets/genome/" + acc + "/"),
                         )
                     ],
                 )
+        from genbargo.initiatives import hprc_preprints
+
+        for r in hprc_preprints():
+            db.execute(
+                """INSERT INTO paper_observations
+                SELECT accession,paper_id,'producer_release_manifest',?,?,NULL,NULL,NULL FROM assembly_papers
+                WHERE accession=? AND paper_id=? AND relationship='producer_preprint'""",
+                (r["EvidenceLocator"], r["Source"], r["Assembly Accession"], r["DOI"]),
+            )
         add_indexed(db, work)
         add_europe_evidence(db, work)
-        add_policy(db, scan)
+        add_policy(db, scan, work / "project_records")
         add_species_declarations(db, work, scan)
         producers = set(
             db.execute("""SELECT a.accession,p.doi FROM assembly_papers a JOIN papers p USING(paper_id)
@@ -228,7 +237,7 @@ def package(work, datasets, day):
         db.execute(
             "INSERT INTO metadata VALUES ('datasets_cohort','Eukaryota, Chromosome or Complete Genome, all versions')"
         )
-        db.execute("UPDATE metadata SET value='3' WHERE key='schema_version'")
+        db.execute("UPDATE metadata SET value='4' WHERE key='schema_version'")
         db.executemany(
             "INSERT INTO metadata VALUES (?,?)",
             [
@@ -249,8 +258,10 @@ def package(work, datasets, day):
         )
         from verify_animal_publications import gztable
 
-        summary = db.execute("""SELECT a.*,coalesce(r.resolved_comment_digest,'') AS resolved_comment_digest
-                              FROM routine_annotations a LEFT JOIN resolved_sample_notices r USING(accession) ORDER BY a.accession""")
+        summary = db.execute("""SELECT a.*,coalesce(r.resolved_comment_digest,'') AS resolved_comment_digest,
+                              coalesce(c.initiative_policies,'') AS initiative_policies,
+                              coalesce(c.initiative_blocked,0) AS initiative_blocked,coalesce(c.removal_present,0) AS removal_present
+                              FROM routine_annotations a LEFT JOIN resolved_sample_notices r USING(accession) LEFT JOIN initiative_context c USING(accession) ORDER BY a.accession""")
         scratch = work / "eukaryote_annotations.tsv.gz"
         gztable(scratch, [c[0] for c in summary.description], summary)
         print(
