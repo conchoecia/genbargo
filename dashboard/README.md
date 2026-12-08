@@ -11,8 +11,8 @@ This page is generated automatically by [genbargo](https://github.com/conchoecia
 | Assemblies analysed | 23460 |
 | Currently embargoed | 20 |
 | &nbsp;&nbsp;of which vertebrate (taxid 7742) | 20 |
-| Require policy or publication review | 16713 |
-| Not embargoed | 6727 |
+| Require policy or publication review | 16691 |
+| Not embargoed | 6749 |
 | Vertebrate assemblies analysed | 6842 |
 
 ## Embargoed assemblies by policy

@@ -203,7 +203,7 @@ def package(work, datasets, day):
                     [
                         (acc, doi, kind, loc, url)
                         for kind, url in (
-                            ("producer_supplement_row", r["Source"]),
+                            (r.get("EvidenceType", "producer_supplement_row"), r["Source"]),
                             ("archive_build_match", "https://www.ncbi.nlm.nih.gov/datasets/genome/" + acc + "/"),
                         )
                     ],
@@ -219,7 +219,7 @@ def package(work, datasets, day):
             )
         add_indexed(db, work)
         add_europe_evidence(db, work)
-        add_policy(db, scan)
+        add_policy(db, scan, work / "project_records")
         add_species_declarations(db, work, scan)
         producers = set(
             db.execute("""SELECT a.accession,p.doi FROM assembly_papers a JOIN papers p USING(paper_id)
@@ -237,7 +237,7 @@ def package(work, datasets, day):
         db.execute(
             "INSERT INTO metadata VALUES ('datasets_cohort','Eukaryota, Chromosome or Complete Genome, all versions')"
         )
-        db.execute("UPDATE metadata SET value='3' WHERE key='schema_version'")
+        db.execute("UPDATE metadata SET value='4' WHERE key='schema_version'")
         db.executemany(
             "INSERT INTO metadata VALUES (?,?)",
             [
