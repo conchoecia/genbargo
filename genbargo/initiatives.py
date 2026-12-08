@@ -201,14 +201,60 @@ def read_evidence(path):
     return result
 
 
+PAPER_EVENTS = {BAT: "named_paper", "GBB": "member_article", "Squalomix": "first_presentation"}
+
+
+@lru_cache(maxsize=1)
+def producer_followup():
+    rows = read_rows(data_path("assembly_specifications/producer_policy_followup.tsv"))
+    for r in rows:
+        event = r["event"]
+        acc = r["accession"]
+        matched = r["published_accession"]
+        if (
+            r["policy"] not in PAPER_EVENTS
+            or not re.fullmatch(r"GC[AF]_\d{9}\.\d+", acc)
+            or date.fromisoformat(r["date"]).isoformat() != r["date"]
+            or not r["source"].startswith("https://")
+            or not r["locator"].strip()
+        ):
+            raise ValueError(f"Invalid producer policy evidence for {acc}")
+        if event == "review_lead":
+            if matched or r["doi"]:
+                raise ValueError(f"Review lead for {acc} cannot establish a producer approval")
+        elif (
+            event not in {"producer_preprint", "published_sequence_match"}
+            or not re.fullmatch(r"GC[AF]_\d{9}\.\d+", matched)
+            or not r["doi"].startswith("10.")
+            or not r["title"].strip()
+            or (event == "producer_preprint") != (acc == matched)
+        ):
+            raise ValueError(f"Invalid producer publication match for {acc}")
+    return rows
+
+
+def followup_preprints():
+    for r in producer_followup():
+        if r["event"] == "producer_preprint":
+            yield {
+                "Assembly Accession": r["accession"],
+                "PublicationDate": r["date"],
+                "DOI": r["doi"],
+                "PMID": r["pmid"],
+                "Publication": r["title"],
+                "Source": r["source"],
+                "EvidenceLocator": r["locator"],
+            }
+
+
 @lru_cache(maxsize=1)
 def curated():
     facts = read_evidence(data_path("assembly_specifications/initiative_evidence.tsv"))
     for r in read_rows(data_path("assembly_specifications/initiative_journal_approvals.tsv")):
         facts[r["Assembly Accession"]].append(
             dict(
-                policy=BAT,
-                event="named_paper",
+                policy=r["Policy"],
+                event=PAPER_EVENTS[r["Policy"]],
                 date=r["PublicationDate"],
                 source=r["Source"],
                 locator=r["EvidenceLocator"],
@@ -218,6 +264,11 @@ def curated():
                 sample_digest=r["BioSampleCommentSHA256"],
             )
         )
+    for row in producer_followup():
+        event = row["event"]
+        if event in {"producer_preprint", "published_sequence_match"}:
+            event = PAPER_EVENTS[row["policy"]]
+        facts[row["accession"]].append(dict(row, event=event))
     for paper in hprc_preprints():
         facts[paper["Assembly Accession"]].append(
             dict(
@@ -290,6 +341,10 @@ def evaluate(policy, facts, deposit, day):
             "Verify the policy version in effect on this historical evaluation date.",
         )
     facts = [f for f in facts if f["policy"] == policy and f["date"] <= day]
+    leads = [f for f in facts if f["event"] == "review_lead"]
+    if leads:
+        lead = max(leads, key=lambda f: f["date"])
+        review = Decision(REVIEW, "initiative_review", policy, lead["source"], lead["locator"])
     releases = [f for f in facts if f["event"] in (*rule.releases, "public_release")]
     reservations = [f for f in facts if f["event"] == "active_reservation"]
     clocks = [f for f in facts if f["event"] == rule.clock]
@@ -429,7 +484,8 @@ def decide(row, policies, facts, day, archive_block=False):
                 "initiative_review",
                 d.policy,
                 d.source,
-                RULES[d.policy].review + " Also check the unresolved archive sources for this version.",
+                (d.reason if d.status == REVIEW else RULES[d.policy].review)
+                + " Also check the unresolved archive sources for this version.",
             )
         return None
     pending = [d for d in choices if d.status == REVIEW]

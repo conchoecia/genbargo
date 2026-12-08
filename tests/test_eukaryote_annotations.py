@@ -213,3 +213,48 @@ def test_public_files_reconcile_every_exact_version(tmp_path):
             ).fetchone()[0]
             == 0
         )
+
+
+def test_changed_complete_project_description_requires_new_review(tmp_path):
+    from eukaryote_annotation_database import reviewed_description
+
+    key = "bioproject:PRJNA1180971"
+    item = {"uid": "1180971"}
+    assert reviewed_description(key, item, tmp_path) is None
+    updated = b"""<DocumentSummary><Project><ProjectID><ArchiveID accession="PRJNA1180971"/></ProjectID>
+        <ProjectDescr><Description>New analyses require prior consent.</Description></ProjectDescr>
+        </Project></DocumentSummary>"""
+    (tmp_path / "1180971.xml.gz").write_bytes(gzip.compress(updated))
+    assert reviewed_description(key, item, tmp_path) is None
+
+
+def test_sequence_report_comparison_detects_changed_components_and_incomplete_inputs():
+    from compare_assembly_components import compare
+
+    def report(names):
+        rows = [
+            dict(
+                assembly_accession="GCA_000000001.1",
+                genbank_accession=acc,
+                length=100,
+                role="assembled-molecule",
+                assembly_unit="Primary Assembly",
+                chr_name=chrom,
+                assigned_molecule_location_type="Chromosome",
+            )
+            for acc, chrom in names
+        ]
+        return {"reports": rows, "total_count": len(rows)}
+
+    a = report([("AA1.1", "A"), ("AA2.1", "B")])
+    b = report([("AA1.1", "1"), ("AA2.1", "2")])
+    assert compare(a, b) == dict(
+        shared_components=2, added=[], removed=[], changed_metadata=[], one_to_one_chromosome_labels=True
+    )
+    b["reports"][1].update(length=101, chr_name="1")
+    result = compare(a, b)
+    assert result["changed_metadata"] == ["AA2.1"] and not result["one_to_one_chromosome_labels"]
+    b["reports"][1].update(genbank_accession="AA2.2")
+    assert compare(a, b)["removed"] == ["AA2.1"] and compare(a, b)["added"] == ["AA2.2"]
+    with pytest.raises(ValueError, match="complete"):
+        compare(a, dict(b, total_count=3))

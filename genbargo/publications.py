@@ -82,9 +82,11 @@ def preprint_approvals():
               "ReviewedSource": vgp.phase1_evidence(row)}
         for acc, row in vgp.phase1_assemblies().items() if vgp.is_phase1_producer_build(row)
     }
-    from genbargo.initiatives import hprc_preprints
+    from itertools import chain
 
-    for row in hprc_preprints():
+    from genbargo.initiatives import followup_preprints, hprc_preprints
+
+    for row in chain(hprc_preprints(), followup_preprints()):
         acc = row["Assembly Accession"]
         if acc not in approvals or row["PublicationDate"] < approvals[acc]["PublicationDate"]:
             approvals[acc] = dict(row, ReviewedSource=row["Source"] + " " + row["EvidenceLocator"], Source="producer preprint")

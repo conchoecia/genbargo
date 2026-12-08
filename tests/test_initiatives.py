@@ -123,7 +123,11 @@ def test_exact_bat_condition_and_new_independent_notice():
 
 def test_published_index_and_command_evaluate_the_same_specific_builds():
     snapshot = annotations.snapshot()
-    bats = initiatives.read_rows(ROOT / "assembly_specifications/initiative_journal_approvals.tsv")
+    bats = [
+        r
+        for r in initiatives.read_rows(ROOT / "assembly_specifications/initiative_journal_approvals.tsv")
+        if r["Policy"] == initiatives.BAT
+    ]
     for r in bats:
         a = r["Assembly Accession"]
         assert snapshot[a]["status"] == initiatives.OPEN and snapshot[a]["lift_date"] == "2026-09-23"
@@ -195,3 +199,47 @@ def test_filter_and_import_a_dated_initiative_clearance(tmp_path):
         assert checker.import_report(db, report, day) == 1
         saved = checker.previous(db, ACC, day)
         assert checker.clear(saved) and saved["pmid"] == "42778608" and "ST_4.1 row" in saved["locator"]
+
+
+def test_gbb_and_squalomix_release_and_open_evidence():
+    from collections import Counter
+
+    snapshot = annotations.snapshot()
+    results = Counter()
+    for acc, entry in snapshot.items():
+        if entry["initiative_policies"] in {"GBB", "Squalomix"}:
+            results[entry["initiative_policies"], entry["status"]] += 1
+    assert results == {
+        ("GBB", initiatives.OPEN): 6,
+        ("GBB", initiatives.REVIEW): 14,
+        ("Squalomix", initiatives.OPEN): 16,
+        ("Squalomix", initiatives.REVIEW): 5,
+    }
+    journal = publications.journal_approvals()
+    for stem in ("046562875", "046562885"):
+        published = f"GCA_{stem}.2"
+        assert journal[published]["DOI"] == "10.1038/s41597-026-08876-8"
+        for acc in (published, f"GCA_{stem}.1", f"GCF_{stem}.1"):
+            assert snapshot[acc]["lift_date"] == "2026-12-04"
+            assert (
+                initiatives.decide(record(acc), {"GBB"}, initiatives.curated()[acc], "2026-12-03").status
+                == initiatives.REVIEW
+            )
+            if acc != published:
+                assert acc not in journal
+                assert any(
+                    r["published_accession"] == published
+                    for r in initiatives.producer_followup()
+                    if r["accession"] == acc
+                )
+    for acc in ("GCA_040207305.1", "GCA_040207315.1"):
+        assert acc not in journal and "phased" in snapshot[acc]["locator"]
+    assert "3,696" in snapshot["GCA_057930315.1"]["locator"]
+    assert journal["GCF_033807715.1"]["DOI"] == "10.1093/dnares/dsae004"
+    assert publications.preprint_approvals()["GCA_021869965.2"]["PublicationDate"] == "2025-09-10"
+    killifish = "GCF_043380555.1"
+    assert snapshot[killifish]["publication_status"] == "preprint_only"
+    approval = initiatives.curated()[killifish]
+    assert initiatives.evaluate("Squalomix", approval, "2024-01-01", "2026-10-15").status == initiatives.REVIEW
+    assert initiatives.evaluate("Squalomix", approval, "2024-01-01", "2026-10-16").lift == "2026-10-16"
+    assert initiatives.evaluate("Squalomix", approval, "2026-11-12", "2026-12-07").lift == "2026-11-12"

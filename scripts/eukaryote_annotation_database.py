@@ -31,6 +31,10 @@ CREATE TABLE species_assembly_declarations(
     taxid TEXT NOT NULL, PRIMARY KEY(accession,child_id,source_id));
 CREATE TABLE initiative_context(accession TEXT PRIMARY KEY REFERENCES assemblies, initiative_policies TEXT NOT NULL,
     initiative_blocked INTEGER NOT NULL, removal_present INTEGER NOT NULL);
+CREATE TABLE initiative_followup_evidence(
+    accession TEXT NOT NULL REFERENCES assemblies, policy TEXT NOT NULL, event TEXT NOT NULL,
+    evidence_date TEXT NOT NULL, published_accession TEXT, doi TEXT, source TEXT NOT NULL, locator TEXT NOT NULL,
+    PRIMARY KEY(accession,policy,event,evidence_date,source));
 CREATE TABLE resolved_sample_notices(accession TEXT PRIMARY KEY REFERENCES assemblies, resolved_comment_digest TEXT NOT NULL);
 CREATE VIEW weighted_publication_evidence AS
     SELECT e.*, CASE WHEN role='producer' THEN 'producer_evidence'
@@ -148,24 +152,69 @@ def policy_cue(notice):
     return "policy_language"
 
 
-def add_policy(db, scan):
+def reviewed_description(key, item, directory):
+    # The public jaguar project has a geography paragraph and one GBB policy pointer.
+    # The scan kept a fragment. Resolve it only against the reviewed, complete archive field.
+    if key != "bioproject:PRJNA1180971" or directory is None or item.get("uid") != "1180971":
+        return None
+    path = directory / "1180971.xml.gz"
+    if not path.exists():
+        return None
+    with gzip.open(path) as stream:
+        project = ET.parse(stream).find("Project")
+    if project is None or project.find("ProjectID/ArchiveID") is None:
+        return None
+    if project.find("ProjectID/ArchiveID").get("accession") != "PRJNA1180971":
+        return None
+    description = project.findtext("ProjectDescr/Description") or ""
+    if (
+        hashlib.sha256(description.encode()).hexdigest()
+        == "24b07a0a426af14d8709ce032ee7530c49908da4a24c87a231ac74e0d6aa8fb4"
+    ):
+        from assembly_policy_metadata import observations
+
+        return {n["notice_text"] for n in observations([("Description", description)])}
+    return None
+
+
+def add_policy(db, scan, project_records=None):
     db.executemany(
         "INSERT INTO policy_sources VALUES (?,?,?)",
         ((key, source_url(key), item["status"]) for key, item in sorted(scan["sources"].items())),
     )
     db.executemany("INSERT INTO assembly_sources VALUES (?,?,?)", scan["edges"])
+    db.executemany(
+        """INSERT INTO initiative_followup_evidence
+           SELECT accession,?,?,?,?,?,?,? FROM assemblies WHERE accession=?""",
+        (
+            (
+                r["policy"],
+                r["event"],
+                r["date"],
+                r["published_accession"] or None,
+                r["doi"] or None,
+                r["source"],
+                r["locator"],
+                r["accession"],
+            )
+            for r in initiatives.producer_followup()
+        ),
+    )
     templates = {
         (r["bioproject"], r["text_sha256"]): r["policy"]
         for r in initiatives.read_rows(embargo.data_path("assembly_specifications/initiative_notice_templates.tsv"))
     }
     for key, item in sorted(scan["sources"].items()):
         matches = set()
+        reviewed = reviewed_description(key, item, project_records) or set()
         for notice in item.get("notices", []):
             field = notice["field"]
             if not re.fullmatch(r"[\w ()/.:_-]{1,100}", field) or "@" in field:
                 field = "public record attribute"
             digest = hashlib.sha256(notice["notice_text"].encode()).hexdigest()
             scoped = templates.get((key.removeprefix("bioproject:"), digest)) if not notice.get("truncated") else None
+            if field == "Description" and notice["notice_text"] in reviewed:
+                scoped = "GBB"
             cue = "initiative_declaration/" + scoped if scoped else policy_cue(notice)
             matches.add((key, field, cue, digest))
         db.executemany("INSERT INTO policy_observations VALUES (?,?,?,?)", sorted(matches))
@@ -476,7 +525,9 @@ def annotate(db, work, datasets, day, approvals):
         policy_matches = initiatives.matches(acc, project_ids)
         curated = initiatives.curated().get(acc, ())
         policy_matches.update(f["policy"] for f in curated)
-        facts = [f for f in curated if not f.get("doi") or (acc, f["doi"]) in producer_pairs]
+        facts = [
+            f for f in curated if not f.get("doi") or (f.get("published_accession") or acc, f["doi"]) in producer_pairs
+        ]
         missing_producer_evidence = len(facts) != len(curated)
         removal = sorted(
             key
