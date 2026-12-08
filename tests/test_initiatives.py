@@ -66,6 +66,8 @@ def test_portal_access_and_partner_data():
         ("i5k", "producer_publication"),
         (initiatives.DUCK, "comprehensive_journal"),
         (initiatives.REMOVAL, "verified_removal"),
+        (initiatives.CONTROLLED, "associated_study"),
+        (initiatives.OMG, "producer_publication"),
         ("Kentucky vertebrate assemblies", "express_assembly_publication"),
         ("Maize genome projects", "first_global_analysis"),
         ("Water buffalo genome projects", "first_global_analysis"),
@@ -80,6 +82,32 @@ def test_qualified_evidence_clears_only_its_policy(policy, event):
     assert initiatives.evaluate(policy, facts, "2024-02-12", "2026-06-01").lift == "2024-02-12"
     assert initiatives.evaluate(policy, facts, "2023-10-01", "2024-01-01").status == initiatives.REVIEW
     assert initiatives.decide(record(), {policy, initiatives.EARLY}, facts, "2026-06-01").status == initiatives.REVIEW
+
+
+def test_archive_notices_name_their_policy_and_its_release():
+    assert initiatives.notice_policy(initiatives.CONTROLLED_NOTICE) == initiatives.CONTROLLED
+    held = initiatives.decide(record(), {initiatives.CONTROLLED}, [], "2026-12-07")
+    assert (held.status, held.basis, held.policy) == (initiatives.REVIEW, "initiative_review", initiatives.CONTROLLED)
+    # The pilot caps its reservation at two years after data generation, which precedes public release.
+    pilot = record(EmbargoBasis="affiliate_terms", **{"Assembly Release Date": "2023-12-13"})
+    waiting = initiatives.decide(pilot, {initiatives.ERGA_PILOT}, [], "2025-12-12")
+    assert waiting.status == initiatives.REVIEW and "2025-12-13" in waiting.reason
+    cleared = initiatives.decide(pilot, {initiatives.ERGA_PILOT}, [], "2025-12-13")
+    assert (cleared.status, cleared.basis, cleared.lift) == (initiatives.OPEN, "initiative_release", "2025-12-13")
+    paper = dict(JournalPublicationDOI="10.1234/paper", JournalPublicationDate="2025-03-01")
+    early = initiatives.decide(dict(pilot, **paper), {initiatives.ERGA_PILOT}, [], "2025-04-01")
+    assert (early.status, early.lift, early.doi) == (initiatives.OPEN, "2025-03-01", "10.1234/paper")
+    # The institutional policy names no embargo. Only a producer paper or the project's own terms settle a build.
+    for policy in (initiatives.SANGER, initiatives.AUSARG, initiatives.GAP):
+        pending = initiatives.decide(record(), {policy}, [], "2026-12-07")
+        assert (pending.status, pending.policy) == (initiatives.REVIEW, policy)
+        published = initiatives.decide(record(**paper), {policy}, [], "2026-12-07")
+        assert (published.status, published.lift) == (initiatives.OPEN, "2025-03-01")
+    historical = initiatives.decide(record(**paper), {initiatives.SANGER}, [], "2025-01-31")
+    assert historical.status == initiatives.REVIEW and historical.reason.startswith("Verify the policy version")
+    # An open deposit elsewhere in the lineage does not discharge the producers' publication request.
+    open_row = record(Embargo=initiatives.OPEN, EmbargoBasis="open_deposition", EmbargoPolicy="Darwin Tree of Life")
+    assert initiatives.decide(open_row, {initiatives.GAP}, [], "2026-12-07").status == initiatives.REVIEW
 
 
 def test_reservation_publication_overlap_and_unknown_source():

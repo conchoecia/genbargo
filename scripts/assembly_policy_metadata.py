@@ -13,6 +13,8 @@ POLICY = re.compile(
     r"(?:restrictions?|moratorium) (?:was |were |has been |have been )?(?:lifted|ended|removed|expired)|"
     r"pre[ -]?publication|Fort Lauderdale|Toronto (?:statement|agreement)|"
     r"permission (?:to|from)|prior (?:approval|consent)|(?:not|do not) (?:publish|use)|"
+    r"controlled use|access[ -]polic|data[ -]sharing and management polic|prior to publication|"
+    r"released for reuse for any purpose|"
     r"released? (?:from|without) (?:an? |the )?(?:restriction|embargo)",
     re.I,
 )
