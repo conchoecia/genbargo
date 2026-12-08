@@ -6,7 +6,7 @@
 
 **genbargo** checks publication priority for third-party genome-wide analyses of public assemblies. Each versioned accession receives a status, decision basis and supporting evidence. The tool checks project membership, dated policy terms and papers that present the build. Missing evidence goes to review.
 
-The filter handles VGP, Sanger 25, Darwin Tree of Life, Aquatic Symbiosis Genomics and DNA Zoo, and flags affiliate terms for review. The VGP policy changed on May 1, 2024 according to when work on the genome started. A public deposit before the cutoff establishes the older cohort. Later deposits sometimes need a start date. [Policy history and input fields](docs/embargo_policies.md)
+The filter handles VGP, Sanger 25, Darwin Tree of Life, Aquatic Symbiosis Genomics and DNA Zoo, and flags affiliate terms for review. The VGP policy changed on May 1, 2024 according to when work on the genome started. A public deposit before the cutoff establishes the older cohort. Later deposits sometimes need a start date. [Policy history and input fields](embargo_policies/README.md)
 
 The offline publication lookup covers **4,434 exact versions** with producer journal approvals, each with a DOI, publication date and evidence locator. It also covers 304 exact builds from two VGP preprints. When a build has both, the publication builder prefers the journal record. [Eukaryote journal approvals](assembly_specifications/eukaryote_journal_approvals.tsv) · [Earlier animal approvals](assembly_specifications/animal_journal_approvals.tsv) · [Original journal approvals](assembly_specifications/publication_approvals.tsv)
 

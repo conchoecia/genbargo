@@ -2,6 +2,8 @@
 
 Genbargo evaluates public assembly builds for third-party genome-wide first presentation. A depositor can reserve first publication while making sequence files public. INSDC's own policy gives access to its public records. An unknown producer policy is reported as requiring review. [INSDC policy](https://www.insdc.org/policy/)
 
+The [additional policy survey](additional_embargo_policies.md) documents Bat1K, Squalomix, GBB, i5k, plant genome projects and individual deposit terms. It includes release evidence and a reproducible cross-reference to the routine inventory.
+
 Routine review covers eukaryotic Chromosome and Complete Genome assemblies. Mixed input tables retain known exclusions as `Not assessed` with basis `outside_routine_scope`. Entries with insufficient scope evidence use `scope_unverified`. These rows appear in the full table and are excluded from the active, review and cleared sets.
 
 ## Vertebrate Genomes Project
@@ -14,7 +16,7 @@ The VGP's operative transition date is **May 1, 2024**, announced in a revision 
 | May 1, 2024 or later | Producer publication can release the assembly early. Otherwise use one calendar year from the public annotation if it arrived within the first year. For an unannotated genome, the deposit supplies the clock origin. |
 | Start unknown, public release on or after May 1 | The release-date estimate points to the newer policy. The cohort remains unresolved until a start date or a release applicable under both policies is documented. |
 
-Sources include the [original January 2018 external policy](../embargo_policies/VGP_20180109.txt), [archived website](../embargo_policies/VGP_2018_policy_website.pdf), and [revised policy and hummingbird example](https://vertebrategenomesproject.org/data-use-policies).
+Sources include the [original January 2018 external policy](VGP_20180109.txt), [archived website](VGP_2018_policy_website.pdf), and [revised policy and hummingbird example](https://vertebrategenomesproject.org/data-use-policies).
 
 Supply a documented ISO date in `Genome Project Start Date` to resolve the cohort. `Genome First Assembly Release Date` identifies the first public deposit when the input describes a later version. Preserve where those dates came from. BioProject registration, sample collection, and RefSeq updates can describe different events. A current NCBI annotation date can also be a revision. Use the first applicable public annotation for the policy calculation. With missing annotation metadata, `-c` allows an additional year under the revised policy. Both versions exempt independent read mapping and certain small locus or gene-family studies. The permitted counts and within- versus across-species scope differ between versions. Consult the text for the proposed analysis.
 
