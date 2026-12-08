@@ -1,6 +1,6 @@
 {
-  "bytes": 30311106,
-  "compact_sha256": "2dee9a19da1735c56395de197bf1bebfaf0be71e48ad2f164f949cfabe92295e",
-  "sha256": "debe5008ef85dc2f6194fc3aabe0cb188f73667a496410438082f68887fbd23e",
-  "tag": "evidence-2026-12-07"
+  "bytes": 30326213,
+  "compact_sha256": "591831fbb33620e55f10050d3e10c12fdf2e1693a5518cd21f3327d06505abc0",
+  "sha256": "91471deaac87530465f970ade6a4e7596adb8c72acca0bd520db64d451e47ad0",
+  "tag": "evidence-2026-12-07-r2"
 }

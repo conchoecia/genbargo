@@ -9,10 +9,11 @@ from types import SimpleNamespace
 import pandas as pd
 import pytest
 
-from genbargo import annotations
+from genbargo import annotations, initiatives
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import check_requested_assemblies as checker  # noqa: E402
+from assembly_policy_metadata import observations  # noqa: E402
 from eukaryote_annotation_database import SCHEMA, add_policy, policy_cue  # noqa: E402
 
 ACC = "GCA_949782835.1"
@@ -96,6 +97,24 @@ def test_source_scope_and_cues_remain_distinct():
     )
     assert policy_cue({"notice_text": window}) == "one_year_from_genbank"
     assert policy_cue({"notice_text": window + " Extensions may be granted."}) != "one_year_from_genbank"
+    page = "https://www.sanger.ac.uk/about/who-we-are/research-policies/open-access-science/"
+    wording = {
+        "These data (including raw data and assemblies) are released for reuse for any purpose upon deposition "
+        "in ENA, and we encourage reuse.": "open_reuse_on_deposition",
+        f"More information on Sanger’s data release policy can be found here {page}.": "sanger_release_information",
+        "The data under this project are made available subject to the Wellcome Sanger Institute Data Sharing "
+        f"policy (see {page} ).": "sanger_policy_reference",
+        "Please see the ERGA Pilot Project Data Sharing and Management Policy "
+        "(https://doi.org/10.5281/ZENODO.8091290) prior to publication using this data.": "erga_pilot_policy",
+        initiatives.CONTROLLED_NOTICE: "bat1k_controlled_use",
+    }
+    for text, cue in wording.items():
+        assert observations([("Description", text)])[0]["notice_text"] == text
+        assert policy_cue({"notice_text": text}) == cue
+        assert policy_cue({"notice_text": text, "truncated": True}) != cue
+        assert policy_cue({"notice_text": text + " Contact the producers before publishing."}) != cue
+    psyche = "Please note that while these data are released openly for reuse, you are encouraged to approach us."
+    assert not observations([("Description", psyche)])
     with sqlite3.connect(":memory:") as db:
         db.execute("CREATE TABLE assemblies(accession TEXT PRIMARY KEY)")
         db.executescript(SCHEMA)
@@ -193,6 +212,20 @@ def test_public_files_reconcile_every_exact_version(tmp_path):
         assert "bioproject:PRJNA533106" in ancestry and "bioproject:PRJEB40665" not in ancestry
         assert rows["GCA_054644295.1"]["basis"] == "genbank_notice_window"
         assert rows["GCA_054644295.1"]["lift_date"] == "2027-01-22"
+        declared = {
+            "GCA_964417045.1": ("Not Embargoed", "open_deposition", "Anopheles Reference Genomes", "2024-12-05"),
+            "GCA_977926845.1": ("Not Embargoed", "open_deposition", "Depositor open-reuse declaration", "2025-12-12"),
+            "GCA_963853865.1": ("Not Embargoed", "initiative_release", initiatives.ERGA_PILOT, "2025-12-13"),
+            "GCA_990001253.1": ("Embargo Ambiguous", "initiative_review", initiatives.ERGA_PILOT, ""),
+            "GCA_988373915.1": ("Embargo Ambiguous", "initiative_review", initiatives.CONTROLLED, ""),
+            "GCA_965194785.1": ("Not Embargoed", "open_deposition", "Darwin Tree of Life", "2025-03-10"),
+        }
+        for acc, expected in declared.items():
+            assert tuple(rows[acc][k] for k in ("status", "basis", "policy", "lift_date")) == expected, acc
+        referenced = db.execute(
+            "SELECT status,count(*) FROM routine_annotations WHERE policy=? GROUP BY status", (initiatives.SANGER,)
+        )
+        assert [tuple(r) for r in referenced] == [("Embargo Ambiguous", 76), ("Not Embargoed", 1)]
         butterfly = "GCA_917862395.1"
         assert rows[butterfly]["basis"] == "open_deposition"
         parent = db.execute(

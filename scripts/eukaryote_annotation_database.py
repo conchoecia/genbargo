@@ -62,17 +62,57 @@ OCEAN_URL = (
     "OceanOmicsCentre_Data_Use_Sharing_Policy_v1.0.0.pdf"
 )
 AEGIS_URL = "https://www.sanger.ac.uk/wp-content/uploads/AEGIS-Open-Data-Release-Policy.pdf"
+ANOPHELES_URL = "https://www.sanger.ac.uk/collaboration/anopheles-reference-genomes-project/"
+# The umbrella's own Description states the terms for all of the project's data and assemblies.
+ANOPHELES_UMBRELLA = "bioproject:PRJEB51690"
+OPEN_REUSE = "open_reuse_on_deposition"
+OPEN_REUSE_NOTICE = (
+    "These data (including raw data and assemblies) are released for reuse for any purpose upon deposition "
+    "in ENA, and we encourage reuse."
+)
 OPEN_DECLARATIONS = {
     "dtol_open_deposition": ("Darwin Tree of Life", embargo.DTOL_URL, "2020-03-20"),
     "aegis_open_deposition": ("AEGIS", AEGIS_URL, "2024-11-12"),
+    # ENA made the umbrella public on March 16, 2022.
+    OPEN_REUSE: ("Anopheles Reference Genomes", ANOPHELES_URL, "2022-03-16"),
 }
+# Outside the Anopheles umbrella the same sentence is the depositor's own statement for that record.
+DEPOSITOR_OPEN = "Depositor open-reuse declaration"
+# A notice naming one of these terms identifies the policy to evaluate for the assembly.
+DECLARED_INITIATIVES = {
+    "bat1k_controlled_use": initiatives.CONTROLLED,
+    "erga_pilot_policy": initiatives.ERGA_PILOT,
+    "sanger_policy_reference": initiatives.SANGER,
+}
+SANGER_PAGE = r"https?://www\.sanger\.ac\.uk/about/(?:who-we-are/)?research-policies/open-access-science/?"
 
 
 def policy_cue(notice):
     text = notice["notice_text"]
     specific = initiatives.notice_policy(text) if not notice.get("truncated") else None
     if specific:
-        return "bat_named_paper" if specific == initiatives.BAT else "bat_until_removed"
+        return {
+            initiatives.BAT: "bat_named_paper",
+            initiatives.REMOVAL: "bat_until_removed",
+            initiatives.CONTROLLED: "bat1k_controlled_use",
+        }[specific]
+    if not notice.get("truncated") and text == OPEN_REUSE_NOTICE:
+        return OPEN_REUSE
+    if not notice.get("truncated") and re.fullmatch(
+        r"Please see the ERGA Pilot Project Data Sharing and Management Policy"
+        r"(?: \(https://doi\.org/10\.5281/ZENODO\.8091290\))? prior to publication using this data\.",
+        text,
+        re.I,
+    ):
+        return "erga_pilot_policy"
+    # This sentence follows the open-reuse declaration and adds a pointer, with no condition of its own.
+    if not notice.get("truncated") and re.fullmatch(
+        r"More information on Sanger(?:['’]s)? data release policy can be found here (?:"
+        + SANGER_PAGE
+        + r"|https)\.?",  # One record ends at the scheme.
+        text.replace("https: //", "https://"),
+    ):
+        return "sanger_release_information"
     if (
         not notice.get("truncated")
         and text
@@ -135,6 +175,10 @@ def policy_cue(notice):
             return "dtol_open_deposition"
         if tail == "aegisopendatareleasepolicy":
             return "aegis_open_deposition"
+        if re.fullmatch(
+            r"wellcomesangerinstitute(?:datasharingpolicy|datausepolicies)\((?:see)?" + SANGER_PAGE + r"\)", tail
+        ):
+            return "sanger_policy_reference"
         if re.fullmatch(r"genome10kdatausepolicies\(https?://genome10k\.soe\.ucsc\.edu/data-use-policies/?\)", tail):
             return "vgp_policy_reference"
     if re.search(
@@ -472,10 +516,15 @@ def annotate(db, work, datasets, day, approvals):
         declarations = {
             cue
             for relation, key, field, cue in active
-            if (relation == "linked_project" or key in scoped_parents[acc])
+            if (
+                relation == "linked_project"
+                or key in scoped_parents[acc]
+                or (key, cue) == (ANOPHELES_UMBRELLA, OPEN_REUSE)
+            )
             and field == "Description"
             and cue in OPEN_DECLARATIONS
         }
+        open_name, direct_open = "", False
         deposit = r["Assembly Release Date"]
         if (
             len(declarations) == 1
@@ -484,6 +533,14 @@ def annotate(db, work, datasets, day, approvals):
         ):
             declaration = next(iter(declarations))
             name, url, effective = OPEN_DECLARATIONS[declaration]
+            direct = sorted(
+                key
+                for rel, key, field, cue in active
+                if rel == "linked_project" and field == "Description" and cue == declaration
+            )
+            in_umbrella = any(key == ANOPHELES_UMBRELLA for _, key, _, _ in active)
+            if declaration == OPEN_REUSE and not in_umbrella:
+                name, url = DEPOSITOR_OPEN, source_url(direct[0])
             if effective <= deposit <= day:
                 status, basis, policy, source, lift, doi, pmid = (
                     "Not Embargoed",
@@ -494,16 +551,22 @@ def annotate(db, work, datasets, day, approvals):
                     "",
                     "",
                 )
-                direct = any(
-                    rel == "linked_project" and field == "Description" and cue == declaration
-                    for rel, _, field, cue in active
-                )
-                locator = (
-                    "Direct BioProject Description applies the named project's open-on-deposition terms."
-                    if direct
-                    else "Immediate parent BioProject Description explicitly covers assemblies generated "
-                    "for this taxon and names the open-release terms. See species_assembly_declarations."
-                )
+                open_name, direct_open = name, bool(direct)
+                if declaration == OPEN_REUSE:
+                    locator = (
+                        "Direct BioProject Description releases the data and assemblies for reuse for any purpose "
+                        "upon deposition."
+                        if direct
+                        else "Umbrella BioProject PRJEB51690 Description releases the project's data and assemblies "
+                        "for reuse for any purpose upon deposition."
+                    )
+                else:
+                    locator = (
+                        "Direct BioProject Description applies the named project's open-on-deposition terms."
+                        if direct
+                        else "Immediate parent BioProject Description explicitly covers assemblies generated "
+                        "for this taxon and names the open-release terms. See species_assembly_declarations."
+                    )
         rhie_sources = sorted(
             key
             for relation, key, field, cue in active
@@ -525,6 +588,15 @@ def annotate(db, work, datasets, day, approvals):
         policy_matches = initiatives.matches(acc, project_ids)
         curated = initiatives.curated().get(acc, ())
         policy_matches.update(f["policy"] for f in curated)
+        # The assembly's own project record governs where it declares open terms and only an ancestor
+        # cites the institutional policy.
+        policy_matches.update(
+            DECLARED_INITIATIVES[cue]
+            for relation, _, _, cue in active
+            if cue in DECLARED_INITIATIVES
+            and not (cue == "sanger_policy_reference" and relation == "umbrella_project" and direct_open)
+        )
+        open_records = {key for _, key, _, cue in active if cue == OPEN_REUSE}
         facts = [
             f for f in curated if not f.get("doi") or (f.get("published_accession") or acc, f["doi"]) in producer_pairs
         ]
@@ -552,7 +624,13 @@ def annotate(db, work, datasets, day, approvals):
                 or (relation == "biosample" and cue == "vgp_raw_data_notice")
             ):
                 continue
-            if cue in OPEN_DECLARATIONS and policy == OPEN_DECLARATIONS[cue][0]:
+            if cue in OPEN_DECLARATIONS and policy in (
+                {OPEN_DECLARATIONS[cue][0], DEPOSITOR_OPEN} if cue == OPEN_REUSE else {OPEN_DECLARATIONS[cue][0]}
+            ):
+                continue
+            if cue in DECLARED_INITIATIVES:
+                continue
+            if cue == "sanger_release_information" and open_name and key in open_records:
                 continue
             if (
                 cue == "vgp_policy_reference"
