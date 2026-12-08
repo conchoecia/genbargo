@@ -68,7 +68,7 @@ The [source list](../assembly_specifications/policy_survey_sources.tsv) records 
 | Kentucky vertebrate assemblies, maize and water buffalo | 15 | Seven, four and four respectively have a linked or parent project notice in the source list. |
 | IWGSC RefSeq v1.0 | 1 | Exact named release. |
 
-For a reproducible count, decompress the [evidence index](../data/eukaryote_annotations.sqlite.gz), open it with the SQLite command-line client from the checkout root, and run the following. Projects can appear on multiple paths to one version.
+For a reproducible count, decompress the [evidence index](../docs/eukaryote_annotations.md#download-the-evidence), open it with the SQLite command-line client from the checkout root, and run the following. Projects can appear on multiple paths to one version.
 
 ```sql
 .mode tabs

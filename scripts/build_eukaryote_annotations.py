@@ -14,6 +14,7 @@ from tempfile import NamedTemporaryFile
 
 from animal_publication_literature import records
 from animal_publication_snapshot import table
+from evidence_snapshots import snapshot as evidence_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -189,9 +190,13 @@ def package(work, datasets, day):
     approvals = write_approvals(verified, work / "eukaryote_journal_approvals.tsv", ROOT / "assembly_specifications")
     scan = json.loads((work / "policy_scan.json").read_text())
 
+    animal_archive = evidence_snapshot("animal")
+    if animal_archive is None:
+        raise FileNotFoundError("Fetch the pinned animal index with: python scripts/evidence_snapshots.py fetch animal")
+
     def enrich(db):
         db.executescript(SCHEMA)
-        carry_animal_evidence(db, ROOT / "data/animal_publications.sqlite.gz", work)
+        carry_animal_evidence(db, animal_archive, work)
         for r in [*crop_rows, *records(ROOT / "assembly_specifications/initiative_journal_approvals.tsv")]:
             acc, doi, loc = r["Assembly Accession"], r["DOI"], r["EvidenceLocator"]
             if db.execute(
@@ -272,7 +277,6 @@ def package(work, datasets, day):
 
     build(raw, verified, work / "eukaryote_annotations.sqlite.gz", day, cohort=scope.ENTREZ_SCOPE, enrich=enrich)
     for dest in (
-        ROOT / "data/eukaryote_annotations.sqlite.gz",
         ROOT / "assembly_specifications/eukaryote_annotations.tsv.gz",
         ROOT / "assembly_specifications/eukaryote_journal_approvals.tsv",
     ):

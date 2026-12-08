@@ -12,15 +12,15 @@ import sqlite3
 import sys
 from contextlib import ExitStack, closing
 from datetime import date, datetime, timezone
+from functools import lru_cache
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from evidence_snapshots import snapshot
 from find_assembly_papers import add_scholarly_options, exact_records, search, version
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from genbargo import annotations, scope  # noqa: E402
-
-BUNDLED_INDEX = Path(__file__).resolve().parents[1] / "data/eukaryote_annotations.sqlite.gz"
 
 SCHEMA = """CREATE TABLE IF NOT EXISTS genbargo_decisions (
     accession TEXT, evaluated_on TEXT, status TEXT, basis TEXT, policy TEXT, source TEXT,
@@ -242,18 +242,20 @@ def run(db, accessions, args, target_scope=None):
     with TemporaryDirectory() as work, ExitStack() as stack:
         tmp = Path(work)
         client = None
-        index = None
-        has_annotations = False
-
+        @lru_cache(maxsize=1)
         def evidence_db():
-            nonlocal index, has_annotations
-            if index is None:
-                index = open_index(args.evidence_index, tmp, stack)
-                index.row_factory = sqlite3.Row
-                has_annotations = index.execute(
-                    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='routine_annotations'"
-                ).fetchone() is not None
+            path = args.evidence_index or snapshot("eukaryote") or snapshot("animal")
+            if path is None:
+                return None
+            index = open_index(path, tmp, stack)
+            index.row_factory = sqlite3.Row
             return index
+
+        @lru_cache(maxsize=1)
+        def has_annotations():
+            return evidence_db().execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='routine_annotations'"
+            ).fetchone() is not None
 
         def http_client():
             nonlocal client
@@ -282,23 +284,21 @@ def run(db, accessions, args, target_scope=None):
                 print(json.dumps(packet, ensure_ascii=False), flush=True)
                 continue
             public = None
-            if args.evidence_index == BUNDLED_INDEX:
+            if args.evidence_index is None:
                 row = annotations.snapshot().get(acc)
                 if row and row["evaluated_on"] <= args.as_of.isoformat():
                     public = dict(row, origin="public_snapshot")
                     public.pop("resolved_comment_digest", None)
                     for field in ("policy_sources_checked", "policy_sources_unavailable", "notice_sources"):
                         public[field] = int(public[field])
-            elif args.evidence_index:
-                evidence_db()
-                if has_annotations:
-                    public = snapshot_decision(index, acc, args.as_of)
+            elif has_annotations():
+                public = snapshot_decision(evidence_db(), acc, args.as_of)
             decision = choose_decision(previous(db, acc, args.as_of), public)
             packet["last_evaluation"] = decision
             if clear(decision) and not args.recheck:
                 packet["action"] = "reused_clearance"
             else:
-                if args.evidence_index:
+                if evidence_db() is not None:
                     packet["known_producer_papers"] = [
                         dict(zip(("doi", "pmid", "relationship", "date", "locator"), r))
                         for r in evidence_db().execute(
@@ -309,6 +309,8 @@ def run(db, accessions, args, target_scope=None):
                             (acc, args.as_of.isoformat()),
                         )
                     ]
+                else:
+                    packet["evidence_index_status"] = "not_cached"
                 packet["action"] = "needs_search"
                 if not args.offline:
                     try:
@@ -375,15 +377,10 @@ def main():
     check.add_argument("accessions", type=version, nargs="*")
     check.add_argument("--targets", type=Path, help="local accession list or assembly TSV")
     check.add_argument("--as-of", type=date.fromisoformat, default=date.today())
-    bundled_index = Path(__file__).resolve().parents[1] / "data" / "animal_publications.sqlite.gz"
-    current_index = BUNDLED_INDEX
-    if current_index.is_file():
-        bundled_index = current_index
     check.add_argument(
         "--evidence-index",
         type=Path,
-        default=bundled_index if bundled_index.is_file() else None,
-        help="local evidence database (.sqlite or .sqlite.gz); defaults to the bundled eukaryote index when available",
+        help="override the compact decisions and cached evidence with a local .sqlite or .sqlite.gz index",
     )
     check.add_argument(
         "--offline", action="store_true", help="return known decisions and unresolved builds without querying NCBI"

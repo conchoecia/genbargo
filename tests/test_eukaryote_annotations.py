@@ -154,10 +154,15 @@ def test_archive_flags_do_not_backdate_or_clear_new_holds(monkeypatch):
 def test_public_files_reconcile_every_exact_version(tmp_path):
     import shutil
 
-    from genbargo import data_path, publications, scope
+    from evidence_snapshots import snapshot
+
+    from genbargo import publications, scope
 
     target = tmp_path / "annotations.sqlite"
-    with gzip.open(data_path("data/eukaryote_annotations.sqlite.gz"), "rb") as src, target.open("wb") as dest:
+    archive = snapshot("eukaryote")
+    if archive is None:
+        pytest.skip("Full evidence integration test requires: python scripts/evidence_snapshots.py fetch eukaryote")
+    with gzip.open(archive, "rb") as src, target.open("wb") as dest:
         shutil.copyfileobj(src, dest)
     with sqlite3.connect(target) as db:
         db.row_factory = sqlite3.Row

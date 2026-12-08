@@ -17,3 +17,8 @@ dist/
 # genbargo generated data (dashboard is committed; raw scrape/output are not)
 /input/
 /output/
+
+# Published as GitHub Release assets
+/data/*.sqlite
+animal_publications.sqlite.gz
+eukaryote_annotations.sqlite.gz
