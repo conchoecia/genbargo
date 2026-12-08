@@ -1,6 +1,6 @@
 # Additional genome publication policies
 
-Surveyed December 7, 2026, for third-party genome-wide publication using a public assembly. The existing [policy guide](embargo_policies.md) covers VGP, Sanger 25, DToL, ASG, DNA Zoo, ERGA, ATLASea, JGI, AEGIS and Ocean Genomes. The sources below add producer rules and dated release evidence for individual projects and builds.
+Surveyed December 7, 2026, for third-party genome-wide publication using a public assembly. The existing [policy guide](README.md) covers VGP, Sanger 25, DToL, ASG, DNA Zoo, ERGA, ATLASea, JGI, AEGIS and Ocean Genomes. The sources below add producer rules and dated release evidence for individual projects and builds.
 
 ## Where producers reserve first publication
 

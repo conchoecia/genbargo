@@ -6,13 +6,13 @@
 
 **genbargo** checks publication priority for third-party genome-wide analyses of public assemblies. Each versioned accession receives a status, decision basis and supporting evidence. The tool checks project membership, dated policy terms and papers that present the build. Missing evidence goes to review.
 
-The filter handles VGP, Sanger 25, Darwin Tree of Life, Aquatic Symbiosis Genomics and DNA Zoo, and flags affiliate terms for review. The VGP policy changed on May 1, 2024 according to when work on the genome started. A public deposit before the cutoff establishes the older cohort. Later deposits sometimes need a start date. [Policy history and input fields](docs/embargo_policies.md)
+The filter handles VGP, Sanger 25, Darwin Tree of Life, Aquatic Symbiosis Genomics and DNA Zoo, and flags affiliate terms for review. The VGP policy changed on May 1, 2024 according to when work on the genome started. A public deposit before the cutoff establishes the older cohort. Later deposits sometimes need a start date. [Policy history and input fields](embargo_policies/README.md)
 
 The offline publication lookup covers **4,451 exact versions** with producer journal approvals, each with a DOI, publication date and evidence locator. It also covers 739 exact builds from producer preprints, including 426 HPRC2 builds. When a build has both, the publication builder prefers the journal record. [Initiative journal approvals](assembly_specifications/initiative_journal_approvals.tsv) · [Eukaryote journal approvals](assembly_specifications/eukaryote_journal_approvals.tsv) · [Earlier animal approvals](assembly_specifications/animal_journal_approvals.tsv) · [Original journal approvals](assembly_specifications/publication_approvals.tsv)
 
 The source tables include exact ENA declarations for the 55 bundled Sanger builds, curated producer papers and the VGP Phase I accession supplement. Pass a Chrombase validation table with `--citation-claims assembly_claims.tsv` to display additional producer and reuse candidates. [Publication evidence and refresh commands](docs/publication_curation_handoff.md)
 
-The additional initiative rules cover HPRC, Bat1K, GBB, Squalomix, CCGP, plant projects and individual depositors. Use `--initiative-evidence` to evaluate additional dated, version-specific events such as a producer release or data freeze. [Rules and evidence format](docs/additional_embargo_policies.md#using-the-rules)
+The additional initiative rules cover HPRC, Bat1K, GBB, Squalomix, CCGP, plant projects and individual depositors. Use `--initiative-evidence` to evaluate additional dated, version-specific events such as a producer release or data freeze. [Rules and evidence format](embargo_policies/additional_embargo_policies.md#using-the-rules)
 
 ## Install
 

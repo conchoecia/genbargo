@@ -22,7 +22,7 @@ to [Semantic Versioning](https://semver.org/).
   (scheduled scrape → annotate → dashboard, committed back to the repo).
 - Packaging and project metadata: `pyproject.toml`, `environment.yml`,
   `genbargo.config.yaml`, `LICENSE` (MIT), `CITATION.cff`, tests, and
-  `docs/embargo_policies.md`.
+  `embargo_policies/README.md`.
 
 ### Changed
 - Core embargo logic moved from `filter_assemblies.py` into `genbargo/embargo.py`.
