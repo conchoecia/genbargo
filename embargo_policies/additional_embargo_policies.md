@@ -1,6 +1,6 @@
 # Additional genome publication policies
 
-Surveyed December 7, 2026, for third-party genome-wide publication using a public assembly. The existing [policy guide](embargo_policies.md) covers VGP, Sanger 25, DToL, ASG, DNA Zoo, ERGA, ATLASea, JGI, AEGIS and Ocean Genomes. The sources below add producer rules and dated release evidence for individual projects and builds.
+Surveyed December 7, 2026, for third-party genome-wide publication using a public assembly. The existing [policy guide](README.md) covers VGP, Sanger 25, DToL, ASG, DNA Zoo, ERGA, ATLASea, JGI, AEGIS and Ocean Genomes. The sources below add producer rules and dated release evidence for individual projects and builds.
 
 ## Where producers reserve first publication
 
@@ -38,7 +38,7 @@ Six July 2026 assemblies have direct BioProject descriptions tying the embargo t
 
 ## Matches in the December 7 inventory
 
-The [source list](policy_survey_sources.tsv) records 79 public project declarations, umbrella identifiers or exact producer-listed versions. They match **106 distinct accession versions** in the 24,147-version inventory. Rows were selected from explicit BioProject wording and producer-published identifiers. Portal policies without a verified project or build identifier are described above and excluded from this count. The counts measure evidence coverage. Only a scoped decision for the specific build establishes current priority.
+The [source list](../assembly_specifications/policy_survey_sources.tsv) records 79 public project declarations, umbrella identifiers or exact producer-listed versions. They match **106 distinct accession versions** in the 24,147-version inventory. Rows were selected from explicit BioProject wording and producer-published identifiers. Portal policies without a verified project or build identifier are described above and excluded from this count. The counts measure evidence coverage. Only a scoped decision for the specific build establishes current priority.
 
 | Source group | Exact versions | Evidence |
 | --- | ---: | --- |
@@ -55,7 +55,7 @@ For a reproducible count, decompress the [evidence index](../data/eukaryote_anno
 ```sql
 .mode tabs
 CREATE TEMP TABLE survey(policy TEXT, evidence TEXT, identifier TEXT, source_url TEXT);
-.import --skip 1 docs/policy_survey_sources.tsv survey
+.import --skip 1 assembly_specifications/policy_survey_sources.tsv survey
 CREATE TEMP VIEW policy_matches AS
 SELECT policy, accession FROM survey JOIN assembly_sources ON source_id='bioproject:' || identifier
 UNION
