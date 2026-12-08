@@ -102,6 +102,7 @@ def cmd_filter(args):
     )
     ns.as_of = args.as_of
     ns.citation_claims = args.citation_claims
+    ns.initiative_evidence = args.initiative_evidence
     for tsv in ns.tsvs:
         if not os.path.exists(tsv):
             raise IOError("The file {} does not exist.".format(tsv))
@@ -177,6 +178,7 @@ def build_parser():
     p.add_argument("-d", "--output_directory", default=os.getcwd())
     p.add_argument("--dashboard-dir", default=embargo.DEFAULT_DASHBOARD_DIR)
     p.add_argument("--no-dashboard", action="store_true", default=False)
+    p.add_argument("--initiative-evidence", help="Reviewed exact-version policy events TSV")
     p.add_argument("--citation-claims", help="Chrombase assembly_claims.tsv with exact-build literature leads")
     p.add_argument("--query-publications", action="store_true", default=False)
     p.add_argument("--email", default=None)

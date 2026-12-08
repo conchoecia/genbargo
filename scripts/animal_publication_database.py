@@ -218,7 +218,7 @@ def build(snapshot, verified, output, day, *, cohort="txid33208[Organism:exp]", 
                     (acc, key, kind, loc, r["PublicationDate"] if kind.startswith("producer_") else ""),
                 )
 
-        for path in [SPEC / "publication_approvals.tsv", verified / "producer_evidence.tsv.gz"]:
+        for path in [SPEC / "publication_approvals.tsv", SPEC / "initiative_journal_approvals.tsv", verified / "producer_evidence.tsv.gz"]:
             for r in rows(path):
                 evidence(r, "producer_journal", r["Source"] + " " + r["EvidenceLocator"])
         # Preserve reviewed source records independently of the preferred locator for a journal approval.

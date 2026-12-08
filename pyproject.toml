@@ -34,7 +34,7 @@ packages = ["genbargo", "genbargo.assembly_specifications"]
 package-dir = { "genbargo.assembly_specifications" = "assembly_specifications" }
 
 [tool.setuptools.package-data]
-"genbargo.assembly_specifications" = ["eukaryote_inventory.tsv.gz", "eukaryote_annotations.tsv.gz", "Sanger_25_genomes.tsv", "publications_manual.tsv", "vgp_phase1.tsv", "study_policies.tsv", "publication_approvals.tsv", "animal_journal_approvals.tsv", "eukaryote_journal_approvals.tsv"]
+"genbargo.assembly_specifications" = ["initiative_notice_templates.tsv", "hprc_release2.tsv", "initiative_evidence.tsv", "initiative_journal_approvals.tsv", "policy_survey_sources.tsv", "eukaryote_inventory.tsv.gz", "eukaryote_annotations.tsv.gz", "Sanger_25_genomes.tsv", "publications_manual.tsv", "vgp_phase1.tsv", "study_policies.tsv", "publication_approvals.tsv", "animal_journal_approvals.tsv", "eukaryote_journal_approvals.tsv"]
 
 [tool.ruff]
 line-length = 120
