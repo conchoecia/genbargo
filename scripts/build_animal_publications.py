@@ -35,7 +35,7 @@ def main():
         verified,
         [args.work / "articles", args.work / "title_articles", args.work / "publisher_articles", *args.articles],
     )
-    build(raw, verified, ROOT / "data/animal_publications.sqlite.gz", args.date.isoformat())
+    build(raw, verified, args.work / "animal_publications.sqlite.gz", args.date.isoformat())
     shutil.copyfile(
         verified / "animal_journal_approvals.tsv", ROOT / "assembly_specifications/animal_journal_approvals.tsv"
     )

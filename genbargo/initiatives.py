@@ -25,10 +25,18 @@ class Rule:
 
 BAT = "Bat manuscript notice"
 REMOVAL = "Bat1K archive notice"
+CONTROLLED = "Bat1K controlled-use notice"
 EARLY = "Bat1K early access"
+ERGA_PILOT = "ERGA Pilot Project"
+SANGER = "Wellcome Sanger Institute Data Sharing Policy"
 CCGP = "California Conservation Genomics Project"
 CBP = "Canadian BioGenome Project"
 GAP = "Genomics for Australian Plants"
+OMG = "Oz Mammals Genomics"
+AUSARG = "Australian Amphibians and Reptiles Genomics"
+FISH = "Australian Fish Genomics"
+AVIAN = "Australian Avian Genomics"
+TSI = "Threatened Species Initiative"
 HPRC = "Human Pangenome Reference Consortium"
 DUCK = "CSHL Lemnaceae Genome Project"
 KAKAPO = "Kākāpō125+"
@@ -42,9 +50,18 @@ REMOVAL_NOTICE = (
     "The raw data and assembly are currently under a Bat1K publication embargo until removed from "
     "this description, following the Bat1K data use policy at the following URL: https://bat1k.ucd.ie/about/"
 )
+CONTROLLED_NOTICE = (
+    "In accordance with Bat1K policies, these data are subject to controlled use prior to publication of "
+    "the associated study (https://bat1k.com/access-policy/)."
+)
+BIOPLATFORMS_REVIEW = (
+    "Bioplatforms Australia opens data 12 months after portal deposit and asks outside users to let the "
+    "producers publish first, with no end date. Check for the producers' paper on this build."
+)
 RULES = {
     "GBB": Rule(
-        "https://www.itv.org/wp-content/uploads/2024/11/Data-Use-Policy-GBB-v3.2_oct24-1.pdf",
+        "https://www.itv.org/projeto-genomica-da-biodiversidade-brasileira/wp-content/uploads/2025/11/"
+        "Data-Use-Policy-for-the-GBB-Consortium-.pdf",
         "Check the GBB member article, public release or consortium end. The October 2024 plan implies December 2030.",
         ("member_article",),
         "confirmed_planned_end",
@@ -71,6 +88,25 @@ RULES = {
         "https://www.ncbi.nlm.nih.gov/bioproject/628559",
         "Verify removal from the governing project record or an explicit superseding producer release.",
         ("verified_removal",),
+    ),
+    CONTROLLED: Rule(
+        BAT_URL,
+        "The archive notice restricts use until the associated Bat1K study is published. Identify that study.",
+        ("associated_study",),
+    ),
+    ERGA_PILOT: Rule(
+        "https://doi.org/10.5281/zenodo.8091290",
+        "The pilot policy reserves genome-scale analyses until the genome team's paper is accepted, "
+        "and for at most two years after data generation. Check for that paper.",
+        ("producer_publication",),
+        "archive_release",
+        24,
+    ),
+    SANGER: Rule(
+        "https://www.sanger.ac.uk/wp-content/uploads/WSI-Data-Sharing-Policy.pdf",
+        "The institutional policy covers release timing and credit. It sets no embargo period and grants no "
+        "clearance. Check the producing project's own terms or its first publication of this build.",
+        ("producer_publication",),
     ),
     "i5k": Rule(
         "https://i5k.nal.usda.gov/data-downloads",
@@ -113,12 +149,17 @@ RULES = {
         access_only=True,
     ),
     GAP: Rule(
-        "https://www.genomicsforaustralianplants.com/wp-content/uploads/2021/05/2021-05-11_GAP_webpage_FAQ.pdf",
-        "Check the Bioplatforms portal deposit and its open-access release. The clock concerns portal access.",
-        clock="portal_deposit",
-        months=12,
-        access_only=True,
+        "https://doi.org/10.5281/zenodo.16879785",
+        BIOPLATFORMS_REVIEW + " The portal_deposit clock concerns portal access.",
+        ("producer_publication",),
+        "portal_deposit",
+        12,
     ),
+    OMG: Rule("https://ozmammalsgenomics.com/protocols/data-policy/", BIOPLATFORMS_REVIEW, ("producer_publication",)),
+    AUSARG: Rule("https://doi.org/10.5281/zenodo.16879848", BIOPLATFORMS_REVIEW, ("producer_publication",)),
+    FISH: Rule("https://doi.org/10.5281/zenodo.23175129", BIOPLATFORMS_REVIEW, ("producer_publication",)),
+    AVIAN: Rule("https://doi.org/10.5281/zenodo.23175183", BIOPLATFORMS_REVIEW, ("producer_publication",)),
+    TSI: Rule("https://doi.org/10.5281/zenodo.23175093", BIOPLATFORMS_REVIEW, ("producer_publication",)),
     HPRC: Rule(
         "https://humanpangenome.org/publication_protocol/",
         "Verify the release-specific freeze or publication. Earlier genome-wide use calls for consortium coordination.",
@@ -144,12 +185,30 @@ EXTRA_PROJECTS = {
     "PRJNA163993": "i5k",
     "PRJNA163973": "i5k",
     "PRJNA712988": GAP,
+    "PRJNA1075707": OMG,
+    "PRJNA1075730": AUSARG,
+    "PRJNA1098053": FISH,
+    "PRJNA1098052": AVIAN,
     "PRJNA545868": "B10K",
     "PRJNA489244": "B10K",
 }
 # First day by which the cited policy version is known to apply. Month-only policy dates
 # use the following month's first day for retrospective evaluations.
-POLICY_CONFIRMED_BY = {"GBB": "2024-11-01", HPRC: "2022-12-01", "Squalomix": "2026-05-13", GAP: "2021-06-01"}
+POLICY_CONFIRMED_BY = {
+    "GBB": "2024-11-01",
+    HPRC: "2022-12-01",
+    "Squalomix": "2026-05-13",
+    GAP: "2019-01-07",
+    OMG: "2018-05-01",
+    AUSARG: "2020-04-28",
+    FISH: "2026-09-18",
+    AVIAN: "2026-09-17",
+    TSI: "2026-09-17",
+    ERGA_PILOT: "2021-12-27",
+    SANGER: "2025-02-01",
+}
+# A reviewed producer journal article for the exact build satisfies these first-publication terms.
+PRODUCER_PAPER = {"i5k", "B10K", ERGA_PILOT, SANGER, GAP, OMG, AUSARG, FISH, AVIAN, TSI}
 OPEN, REVIEW, HELD = "Not Embargoed", "Embargo Ambiguous", "Embargoed"
 
 
@@ -312,7 +371,7 @@ def normalize(text):
 
 
 def notice_policy(text):
-    return {NAMED_NOTICE: BAT, REMOVAL_NOTICE: REMOVAL}.get(normalize(text))
+    return {NAMED_NOTICE: BAT, REMOVAL_NOTICE: REMOVAL, CONTROLLED_NOTICE: CONTROLLED}.get(normalize(text))
 
 
 @dataclass(frozen=True)
@@ -419,7 +478,7 @@ def decide(row, policies, facts, day, archive_block=False):
     choices = []
     for policy in sorted(policies):
         selected = list(facts)
-        if policy in {"i5k", "B10K", HPRC} and row.get("JournalPublicationDOI") and row.get("JournalPublicationDate"):
+        if policy in {*PRODUCER_PAPER, HPRC} and row.get("JournalPublicationDOI") and row.get("JournalPublicationDate"):
             selected.append(
                 dict(
                     policy=policy,
@@ -428,6 +487,18 @@ def decide(row, policies, facts, day, archive_block=False):
                     source="https://doi.org/" + row["JournalPublicationDOI"],
                     doi=row["JournalPublicationDOI"],
                     locator="Reviewed producer journal article for this exact assembly.",
+                )
+            )
+        if policy == ERGA_PILOT:
+            # Keep the version’s observed deposit date even when an input supplies a competing archive date.
+            selected.append(
+                dict(
+                    policy=policy,
+                    event="archive_release",
+                    date=deposit,
+                    source=RULES[policy].url,
+                    locator="The policy caps the reservation at two years after data generation. "
+                    "Public release of this version is the latest possible start.",
                 )
             )
         if sample_policy == BAT and any(

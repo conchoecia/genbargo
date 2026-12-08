@@ -8,10 +8,11 @@ Of 38,147 exact versions, 3,942 have a producer journal article, 288 have a prod
 
 ## Look up a build
 
-Download the [compressed SQLite index](../data/animal_publications.sqlite.gz) from the repository. The database includes the full cohort, candidate papers, the source of each link and the evidence for each approval. Repeated papers and earlier article versions are retained.
+Fetch the gzip archive identified in the [animal snapshot manifest](../data/animal_publications.json). The command verifies its size and SHA-256 and prints its local cache path. The database includes the full cohort, candidate papers, the source of each link and the evidence for each approval. Repeated papers and earlier article versions are retained.
 
 ```sh
-gzip -dc data/animal_publications.sqlite.gz > animal_publications.sqlite
+archive=$(python scripts/evidence_snapshots.py fetch animal)
+gzip -dc "$archive" > animal_publications.sqlite
 sqlite3 -header -column animal_publications.sqlite
 ```
 
@@ -74,7 +75,7 @@ python -m pip install -e '.[curation]'
 python scripts/build_animal_publications.py /path/to/work --date YYYY-MM-DD
 ```
 
-Use an empty working directory for a new snapshot. Reuse the same directory to resume interrupted downloads. The command rebuilds the SQLite file and animal approval table. Intermediate records and article texts stay in the working directory.
+Use an empty working directory for a new snapshot. Reuse the same directory to resume interrupted downloads. The command writes `animal_publications.sqlite.gz` to that working directory and rebuilds the tracked animal approval table. Publish an updated archive using the [dated release procedure](eukaryote_annotations.md#publish-a-snapshot). Intermediate records and article texts stay in the working directory.
 
 The search covers Assembly-to-PubMed, linked GenBank and RefSeq BioProjects, exact accession-version searches in PMC, species-name title searches in PubMed and versioned Genome Note XML from Wellcome Open Research and F1000Research. The publisher search uses version-specific links in Crossref’s two journal catalogs. The verifier checks the article version, a complete publication date and the location of the producer claim. The named-deposit rule requires an independent build identifier and one matching GenBank version. A paper link never propagates an approval automatically to a paired accession, a later assembly version or a project sibling. Indexed PubMed retractions are screened during collection. [NCBI link definitions](https://www.ncbi.nlm.nih.gov/corehtml/query/static/entrezlinks.html) · [Publisher API](https://f1000research.com/developers)
 
