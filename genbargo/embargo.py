@@ -5,7 +5,7 @@ Embargo annotation for genome assemblies.
 
 This is the core of genbargo. It takes one or more NCBI-Datasets-style TSVs of
 genome assemblies and annotates each with its embargo status, based on the
-data-use policy of the submitting project. See ``docs/embargo_policies.md`` for
+data-use policy of the submitting project. See ``embargo_policies/README.md`` for
 the full text and provenance of every policy encoded here.
 
 The public entry point is ``main`` (exposed on the command line as
